@@ -1,0 +1,24 @@
+﻿# Python environment and cache
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Downloaded models and large artifacts
+models/
+checkpoints/
+.cache/
+*.safetensors
+*.pt
+*.pth
+
+# Editor and operating system
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
