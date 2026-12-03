@@ -4,8 +4,9 @@
 
 ## 当前状态
 
-开发中。目前已完成 Python 环境配置和 PyTorch GPU 运算验证。
-推测解码与性能评测尚未实现，暂无加速效果结论。
+开发中。目前已完成 GPU 验证，并使用 Transformers 的 generate 接口，
+在 GPU 上运行 Qwen2.5-0.5B-Instruct，实现贪心文本生成。
+推测解码和性能评测尚未实现，暂无加速效果结论。
 
 ## 项目目标
 
@@ -61,3 +62,31 @@ tensor([[14., 32.],
 - check_gpu.py：GPU 可用性与矩阵计算检查
 - requirements.txt：当前环境依赖版本
 - .gitignore：忽略虚拟环境、模型权重和本地敏感配置
+
+## 文本生成示例
+
+运行：
+
+```powershell
+.\.venv\Scripts\python.exe generate.py
+```
+
+首次运行需要从 Hugging Face 下载模型。
+模型文件缓存于 `.cache/huggingface`，不提交到 Git。
+
+当前配置：
+
+- 模型：Qwen/Qwen2.5-0.5B-Instruct
+- 精度：FP16
+- 设备：CUDA GPU
+- 解码方式：贪心解码
+- 最大新增 token 数：128
+
+### 兼容性记录
+
+本机环境曾在加载 Liger Hub 内核时出现缺少 Triton 的错误。
+模型加载时设置 `use_kernels=False`，使用标准 PyTorch 运算。
+
+已验证能够生成中文回答；尚未进行正式性能评测。
+
+模型来源：https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct
