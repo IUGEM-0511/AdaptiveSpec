@@ -1,5 +1,5 @@
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache
 
 MODEL_ID = "Qwen/Qwen2.5-0.5B-Instruct"
 CACHE_DIR = ".cache/huggingface"
@@ -46,6 +46,50 @@ def greedy_decode(model, input_ids, attention_mask, eos_ids):
 
     return ids
 
+@torch.inference_mode()
+def greedy_decode_cached(model, input_ids, attention_mask, eos_ids):
+    """单条、无 padding 输入的 KV 缓存贪心解码。"""
+    ids = input_ids.clone()
+    mask = attention_mask.clone()
+
+    # 每次调用都创建独立缓存，避免不同请求混用历史。
+    cache = DynamicCache(config=model.config)
+    current_input = input_ids
+
+    for step in range(MAX_NEW_TOKENS):
+        # 模型会直接更新传入的 cache 对象。
+        outputs = model(
+            input_ids=current_input,
+            attention_mask=mask,
+            cache=cache,
+            use_cache=True,
+        )
+
+        next_token = outputs.logits[:, -1, :].argmax(
+            dim=-1,
+            keepdim=True,
+        )
+
+        if step < 3:
+            print(
+                f"缓存版第 {step + 1} 步："
+                f"本次输入 {current_input.shape[1]} 个 token，"
+                f"缓存长度 {cache.get_seq_length()}，"
+                f"mask 长度 {mask.shape[1]}"
+            )
+
+        ids = torch.cat([ids, next_token], dim=1)
+
+        if next_token.item() in eos_ids:
+            break
+
+        current_input = next_token
+        mask = torch.cat(
+            [mask, torch.ones_like(next_token)],
+            dim=1,
+        )
+
+    return ids
 
 def main():
     if not torch.cuda.is_available():
@@ -133,6 +177,43 @@ def main():
 
     if not matched:
         raise AssertionError("两种实现输出不同，需要检查差异。")
+    print("\n开始 KV 缓存版生成……")
+    cached_ids = greedy_decode_cached(
+        model,
+        inputs["input_ids"],
+        inputs["attention_mask"],
+        eos_ids,
+    )
+
+    print("\nKV 缓存版回答:")
+    print(tokenizer.decode(
+        cached_ids[0, prompt_length:],
+        skip_special_tokens=True,
+    ))
+
+    cache_matched = torch.equal(manual_ids, cached_ids)
+    print("\n缓存版与无缓存版 token 是否完全一致:", cache_matched)
+
+    if not cache_matched:
+        # 找到首次不同的位置，方便后续定位。
+        common_length = min(
+            manual_ids.shape[1],
+            cached_ids.shape[1],
+        )
+        differences = (
+            manual_ids[0, :common_length]
+            != cached_ids[0, :common_length]
+        ).nonzero(as_tuple=True)[0]
+
+        if differences.numel() > 0:
+            position = differences[0].item()
+            print("首次不同的新 token 序号:", position - prompt_length + 1)
+            print("无缓存 token ID:", manual_ids[0, position].item())
+            print("有缓存 token ID:", cached_ids[0, position].item())
+        else:
+            print("公共部分一致，但序列长度不同。")
+
+        raise AssertionError("缓存版与无缓存版输出不同，需要进一步检查。")
 
 
 if __name__ == "__main__":
