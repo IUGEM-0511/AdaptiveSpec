@@ -123,3 +123,22 @@ tensor([[14., 32.],
 的完整 token 序列一致。尚未完成多输入验证和正式性能评测。
 
 缓存接口使用 cache，避免使用已弃用的 past_key_values 参数。
+
+## 多输入正确性验证
+
+运行：
+
+```powershell
+.\.venv\Scripts\python.exe validate_decoding.py
+```
+
+当前测试包含中文、英文、代码、算术和较长上下文，共 5 条输入。
+
+在当前记录的环境中：
+- 手写缓存版与无缓存版：5/5 完整 token 序列一致。
+- 手写缓存版与开启缓存的 generate()：5/5 完整 token 序列一致。
+
+环境版本、输入内容和结果保存在：
+`results/decoding_validation.json`
+
+这些测试验证生成实现的一致性，不评估回答质量，也不保证所有输入都一致。

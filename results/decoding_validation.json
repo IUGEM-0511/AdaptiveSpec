@@ -1,0 +1,72 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "torch_version": "2.11.0+cu128",
+  "transformers_version": "5.25.1",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "dtype": "float16",
+  "max_new_tokens": 64,
+  "passed": 5,
+  "total": 5,
+  "cases": [
+    {
+      "name": "chinese",
+      "prompt": "请用一句话解释什么是机器学习。",
+      "input_tokens": 29,
+      "cached_vs_uncached": {
+        "match": true
+      },
+      "cached_vs_generate": {
+        "match": true
+      },
+      "cached_answer": "机器学习是一种人工智能的分支，它使计算机系统能够通过数据学习和改进，从而在没有明确编程的情况下执行任务。"
+    },
+    {
+      "name": "english",
+      "prompt": "Explain what a GPU does in one sentence.",
+      "input_tokens": 31,
+      "cached_vs_uncached": {
+        "match": true
+      },
+      "cached_vs_generate": {
+        "match": true
+      },
+      "cached_answer": "A GPU is a type of computer processing unit that can perform multiple tasks simultaneously, allowing it to handle complex calculations and data processing tasks more efficiently than a CPU."
+    },
+    {
+      "name": "code",
+      "prompt": "写一个 Python 函数，返回两个整数的最大值。",
+      "input_tokens": 34,
+      "cached_vs_uncached": {
+        "match": true
+      },
+      "cached_vs_generate": {
+        "match": true
+      },
+      "cached_answer": "当然可以！以下是一个简单的 Python 函数，用于返回两个整数的最大值：\n\n```python\ndef find_max(a, b):\n    \"\"\"\n    返回两个整数的最大值。\n\n    参数:\n    a (int): 第一个整数\n    b (int): 第二个整数\n\n    返回"
+    },
+    {
+      "name": "arithmetic",
+      "prompt": "计算 17 + 25，只输出结果。",
+      "input_tokens": 34,
+      "cached_vs_uncached": {
+        "match": true
+      },
+      "cached_vs_generate": {
+        "match": true
+      },
+      "cached_answer": "32"
+    },
+    {
+      "name": "longer_context",
+      "prompt": "项目记录：第一天配置 Python 环境；第二天验证 GPU；第三天加载语言模型；第四天实现贪心解码；第五天加入 KV 缓存。请根据记录回答：第三天和第五天分别完成了什么？",
+      "input_tokens": 72,
+      "cached_vs_uncached": {
+        "match": true
+      },
+      "cached_vs_generate": {
+        "match": true
+      },
+      "cached_answer": "第三天完成了加载语言模型的任务。第五天完成了加入 KV 缓存的任务。"
+    }
+  ]
+}
