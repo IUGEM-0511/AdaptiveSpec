@@ -251,3 +251,28 @@ tensor([[14., 32.],
 目前只验证了一条提示，不代表边界条件已全部通过。
 
 原始结果：results/speculative_first_run.json
+
+## 推测解码边界测试
+
+运行：
+
+    .\.venv\Scripts\python.exe -m unittest -v test_speculative_decode
+
+使用 CPU 上的模拟模型，直接测试项目中的 speculative_greedy 函数。
+无需下载模型或使用 GPU。
+
+当前 9 项测试全部通过：
+- 零接受时仍能前进
+- 部分接受后丢弃被拒绝的草稿后缀
+- 全部接受后添加 bonus token
+- 接受草稿中的 EOS 后停止
+- 拒绝草稿中的 EOS 后继续
+- 纠正 token 为 EOS 时停止
+- bonus token 为 EOS 时停止
+- 长度预算耗尽时不添加 bonus
+- 连续拒绝时仍遵守输出长度上限
+
+测试检查手工预期输出、目标模型逐步生成结果、
+每轮接受与输出数量，以及模型调用次数。
+
+这些测试覆盖控制逻辑，不验证真实模型的浮点数值误差或性能。
