@@ -7,7 +7,7 @@ MAX_NEW_TOKENS = 64
 
 
 @torch.inference_mode()
-def greedy_decode(model, input_ids, attention_mask, eos_ids):
+def greedy_decode(model, input_ids, attention_mask, eos_ids, verbose=False):
     """只支持单条输入的教学版贪心解码，不使用 KV 缓存。"""
     ids = input_ids.clone()
     mask = attention_mask.clone()
@@ -29,7 +29,7 @@ def greedy_decode(model, input_ids, attention_mask, eos_ids):
             keepdim=True,
         )
 
-        if step == 0:
+        if verbose and step == 0:
             print("第一次前向计算的 logits 形状:", outputs.logits.shape)
             print("下一个 token 的形状:", next_token.shape)
 
@@ -47,7 +47,7 @@ def greedy_decode(model, input_ids, attention_mask, eos_ids):
     return ids
 
 @torch.inference_mode()
-def greedy_decode_cached(model, input_ids, attention_mask, eos_ids):
+def greedy_decode_cached(model, input_ids, attention_mask, eos_ids, verbose=False):
     """单条、无 padding 输入的 KV 缓存贪心解码。"""
     ids = input_ids.clone()
     mask = attention_mask.clone()
@@ -70,7 +70,7 @@ def greedy_decode_cached(model, input_ids, attention_mask, eos_ids):
             keepdim=True,
         )
 
-        if step < 3:
+        if verbose and step < 3:
             print(
                 f"缓存版第 {step + 1} 步："
                 f"本次输入 {current_input.shape[1]} 个 token，"
