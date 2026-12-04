@@ -19,8 +19,8 @@ from greedy_decode import (
 from validate_decoding import CASES
 
 
-WARMUP_ROUNDS = 2
-REPEATS = 6
+WARMUP_ROUNDS = 10
+REPEATS = 12
 
 
 @torch.inference_mode()
@@ -212,7 +212,7 @@ def main():
         "cases": records,
     }
 
-    path = Path("results/decoding_benchmark.json")
+    path = Path("results/decoding_benchmark_warmup10.json")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(report, ensure_ascii=False, indent=2),

@@ -1,0 +1,239 @@
+{
+  "created_at_utc": "2026-12-04T02:16:28.917893+00:00",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.25.1",
+  "cuda_runtime": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "dtype": "float16",
+  "batch_size": 1,
+  "input_lengths": [
+    128,
+    256,
+    512,
+    1024
+  ],
+  "fixed_new_tokens": 64,
+  "eos_stopping": false,
+  "warmup_rounds": 2,
+  "measurement_rounds": 6,
+  "seed_text": "机器学习通过数据学习规律。GPU能够并行处理矩阵计算。KV缓存可以复用历史注意力中的键和值。",
+  "input_construction": "Repeat seed token IDs, then truncate to exact length; no chat template",
+  "timing_scope": "Full generation call including prefill and decoding; excluding model loading, tokenization and text decoding",
+  "all_outputs_match": true,
+  "cases": [
+    {
+      "input_tokens": 128,
+      "output_tokens": 64,
+      "all_outputs_match": true,
+      "cache_speedup_vs_no_cache": 1.0723701585196546,
+      "methods": {
+        "manual_no_cache": {
+          "raw_seconds": [
+            5.439998000161722,
+            5.98024639999494,
+            5.849466300103813,
+            5.684689400019124,
+            5.658352599944919,
+            5.450129000004381
+          ],
+          "median_seconds": 5.671520999982022,
+          "min_seconds": 5.439998000161722,
+          "max_seconds": 5.98024639999494,
+          "tokens_per_second": 11.284450855458857,
+          "all_outputs_match_hf": true
+        },
+        "manual_cache": {
+          "raw_seconds": [
+            5.259256300050765,
+            5.4988716000225395,
+            5.336645199917257,
+            5.318287200061604,
+            5.113435300067067,
+            5.196401099907234
+          ],
+          "median_seconds": 5.288771750056185,
+          "min_seconds": 5.113435300067067,
+          "max_seconds": 5.4988716000225395,
+          "tokens_per_second": 12.101108352675666,
+          "all_outputs_match_hf": true
+        },
+        "hf_generate_cache": {
+          "raw_seconds": [
+            5.386319699930027,
+            5.694806599989533,
+            5.491863900097087,
+            5.343566299881786,
+            5.239618000108749,
+            4.9942793000955135
+          ],
+          "median_seconds": 5.364942999905907,
+          "min_seconds": 4.9942793000955135,
+          "max_seconds": 5.694806599989533,
+          "tokens_per_second": 11.929297291904586,
+          "all_outputs_match_hf": true
+        }
+      }
+    },
+    {
+      "input_tokens": 256,
+      "output_tokens": 64,
+      "all_outputs_match": true,
+      "cache_speedup_vs_no_cache": 1.0750426546896825,
+      "methods": {
+        "manual_no_cache": {
+          "raw_seconds": [
+            6.215073700062931,
+            5.347678299993277,
+            5.126849399879575,
+            5.493241300107911,
+            5.587612399831414,
+            5.767757199937478
+          ],
+          "median_seconds": 5.540426849969663,
+          "min_seconds": 5.126849399879575,
+          "max_seconds": 6.215073700062931,
+          "tokens_per_second": 11.551456545329254,
+          "all_outputs_match_hf": true
+        },
+        "manual_cache": {
+          "raw_seconds": [
+            5.408601200208068,
+            5.63001580000855,
+            5.073993100086227,
+            4.842317800037563,
+            5.233368800021708,
+            5.0554586998187006
+          ],
+          "median_seconds": 5.1536809500539675,
+          "min_seconds": 4.842317800037563,
+          "max_seconds": 5.63001580000855,
+          "tokens_per_second": 12.418308510023271,
+          "all_outputs_match_hf": true
+        },
+        "hf_generate_cache": {
+          "raw_seconds": [
+            5.557101600104943,
+            5.282637400086969,
+            4.683582599973306,
+            5.08884029998444,
+            5.034466400044039,
+            5.129233099985868
+          ],
+          "median_seconds": 5.109036699985154,
+          "min_seconds": 4.683582599973306,
+          "max_seconds": 5.557101600104943,
+          "tokens_per_second": 12.526823305102893,
+          "all_outputs_match_hf": true
+        }
+      }
+    },
+    {
+      "input_tokens": 512,
+      "output_tokens": 64,
+      "all_outputs_match": true,
+      "cache_speedup_vs_no_cache": 1.1021856008826396,
+      "methods": {
+        "manual_no_cache": {
+          "raw_seconds": [
+            5.785757000092417,
+            5.412424399983138,
+            5.271781500196084,
+            5.30880740005523,
+            5.2415237000677735,
+            5.700889900093898
+          ],
+          "median_seconds": 5.360615900019184,
+          "min_seconds": 5.2415237000677735,
+          "max_seconds": 5.785757000092417,
+          "tokens_per_second": 11.938926644561676,
+          "all_outputs_match_hf": true
+        },
+        "manual_cache": {
+          "raw_seconds": [
+            5.449888399802148,
+            4.906868200050667,
+            4.714962000027299,
+            4.707947100047022,
+            4.820378999924287,
+            5.241694099968299
+          ],
+          "median_seconds": 4.863623599987477,
+          "min_seconds": 4.707947100047022,
+          "max_seconds": 5.449888399802148,
+          "tokens_per_second": 13.158913037629965,
+          "all_outputs_match_hf": true
+        },
+        "hf_generate_cache": {
+          "raw_seconds": [
+            5.414711399935186,
+            4.7417173001449555,
+            4.737338399980217,
+            4.797656500013545,
+            4.7782608000561595,
+            4.989659399958327
+          ],
+          "median_seconds": 4.787958650034852,
+          "min_seconds": 4.737338399980217,
+          "max_seconds": 5.414711399935186,
+          "tokens_per_second": 13.366865647332634,
+          "all_outputs_match_hf": true
+        }
+      }
+    },
+    {
+      "input_tokens": 1024,
+      "output_tokens": 64,
+      "all_outputs_match": true,
+      "cache_speedup_vs_no_cache": 1.917340456066606,
+      "methods": {
+        "manual_no_cache": {
+          "raw_seconds": [
+            10.028222599998116,
+            10.163017200073227,
+            10.064329500077292,
+            10.076267100172117,
+            10.100049000000581,
+            10.047106199897826
+          ],
+          "median_seconds": 10.070298300124705,
+          "min_seconds": 10.028222599998116,
+          "max_seconds": 10.163017200073227,
+          "tokens_per_second": 6.355323158521278,
+          "all_outputs_match_hf": true
+        },
+        "manual_cache": {
+          "raw_seconds": [
+            5.221112000057474,
+            5.188831900013611,
+            5.358215800020844,
+            5.28333260002546,
+            5.386834600009024,
+            4.849764999933541
+          ],
+          "median_seconds": 5.252222300041467,
+          "min_seconds": 4.849764999933541,
+          "max_seconds": 5.386834600009024,
+          "tokens_per_second": 12.185318203209851,
+          "all_outputs_match_hf": true
+        },
+        "hf_generate_cache": {
+          "raw_seconds": [
+            5.2272539001423866,
+            5.180584599962458,
+            5.1903247002046555,
+            5.522031599888578,
+            5.359671700047329,
+            5.465573899913579
+          ],
+          "median_seconds": 5.293462800094858,
+          "min_seconds": 5.180584599962458,
+          "max_seconds": 5.522031599888578,
+          "tokens_per_second": 12.090384388618569,
+          "all_outputs_match_hf": true
+        }
+      }
+    }
+  ]
+}

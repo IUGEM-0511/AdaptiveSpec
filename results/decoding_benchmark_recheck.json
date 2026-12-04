@@ -1,0 +1,287 @@
+{
+  "created_at_utc": "2026-12-04T04:38:36.251676+00:00",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.25.1",
+  "cuda_runtime": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "dtype": "float16",
+  "batch_size": 1,
+  "max_new_tokens": 64,
+  "warmup_rounds_per_method_per_case": 2,
+  "measurement_rounds": 6,
+  "timing_scope": "generation call including prefill and decoding; excluding loading, tokenization and text decoding",
+  "cases": [
+    {
+      "name": "chinese",
+      "prompt": "请用一句话解释什么是机器学习。",
+      "input_tokens": 29,
+      "output_tokens_including_eos": 28,
+      "all_outputs_match": true,
+      "methods": {
+        "manual_no_cache": {
+          "seconds": [
+            1.4999057000968605,
+            1.5173770000692457,
+            1.148803099989891,
+            0.659897199831903,
+            0.6557960000354797,
+            0.6465499999467283
+          ],
+          "median_seconds": 0.904350149910897,
+          "min_seconds": 0.6465499999467283,
+          "max_seconds": 1.5173770000692457,
+          "tokens_per_second": 30.961458902570822,
+          "speedup_vs_hf_generate_cache": 1.0967136458145224
+        },
+        "manual_cache": {
+          "seconds": [
+            1.3927766000851989,
+            1.3831182001158595,
+            0.6275974998716265,
+            0.5990548999980092,
+            0.6055318999569863,
+            0.597635000012815
+          ],
+          "median_seconds": 0.6165646999143064,
+          "min_seconds": 0.597635000012815,
+          "max_seconds": 1.3927766000851989,
+          "tokens_per_second": 45.41291449849723,
+          "speedup_vs_hf_generate_cache": 1.6086116349825696
+        },
+        "hf_generate_cache": {
+          "seconds": [
+            1.450855600181967,
+            1.3780236998572946,
+            1.4214733999688178,
+            0.605602600146085,
+            0.6024297999683768,
+            0.5985546999145299
+          ],
+          "median_seconds": 0.9918131500016898,
+          "min_seconds": 0.5985546999145299,
+          "max_seconds": 1.450855600181967,
+          "tokens_per_second": 28.231123977285737,
+          "speedup_vs_hf_generate_cache": 1.0
+        }
+      }
+    },
+    {
+      "name": "english",
+      "prompt": "Explain what a GPU does in one sentence.",
+      "input_tokens": 31,
+      "output_tokens_including_eos": 33,
+      "all_outputs_match": true,
+      "methods": {
+        "manual_no_cache": {
+          "seconds": [
+            1.2328056001570076,
+            1.647864099824801,
+            2.4983298000879586,
+            1.2253074999898672,
+            1.2316964999772608,
+            1.233773299958557
+          ],
+          "median_seconds": 1.2332894500577822,
+          "min_seconds": 1.2253074999898672,
+          "max_seconds": 2.4983298000879586,
+          "tokens_per_second": 26.757708823710345,
+          "speedup_vs_hf_generate_cache": 0.9393680453080724
+        },
+        "manual_cache": {
+          "seconds": [
+            1.1232300999108702,
+            2.631688999943435,
+            1.3488200998399407,
+            1.1383086000569165,
+            1.1219579000025988,
+            1.1373953998554498
+          ],
+          "median_seconds": 1.1378519999561831,
+          "min_seconds": 1.1219579000025988,
+          "max_seconds": 2.631688999943435,
+          "tokens_per_second": 29.002014322838804,
+          "speedup_vs_hf_generate_cache": 1.0181576338965517
+        },
+        "hf_generate_cache": {
+          "seconds": [
+            1.8906592999119312,
+            2.5516723999753594,
+            1.1730635999701917,
+            1.1385369999334216,
+            1.1405346000101417,
+            1.1439618000295013
+          ],
+          "median_seconds": 1.1585126999998465,
+          "min_seconds": 1.1385369999334216,
+          "max_seconds": 2.5516723999753594,
+          "tokens_per_second": 28.48479779289806,
+          "speedup_vs_hf_generate_cache": 1.0
+        }
+      }
+    },
+    {
+      "name": "code",
+      "prompt": "写一个 Python 函数，返回两个整数的最大值。",
+      "input_tokens": 34,
+      "output_tokens_including_eos": 64,
+      "all_outputs_match": true,
+      "methods": {
+        "manual_no_cache": {
+          "seconds": [
+            2.39801359991543,
+            2.4154856998939067,
+            2.3943250998854637,
+            2.407410900108516,
+            2.413978299824521,
+            2.427305500023067
+          ],
+          "median_seconds": 2.4106945999665186,
+          "min_seconds": 2.3943250998854637,
+          "max_seconds": 2.427305500023067,
+          "tokens_per_second": 26.548364940498427,
+          "speedup_vs_hf_generate_cache": 0.9144910765571372
+        },
+        "manual_cache": {
+          "seconds": [
+            2.1904245000332594,
+            2.2112634000368416,
+            2.198855600086972,
+            2.187366700032726,
+            2.1856905000749975,
+            2.2185911999549717
+          ],
+          "median_seconds": 2.1946400500601158,
+          "min_seconds": 2.1856905000749975,
+          "max_seconds": 2.2185911999549717,
+          "tokens_per_second": 29.161957560305577,
+          "speedup_vs_hf_generate_cache": 1.0045194882475017
+        },
+        "hf_generate_cache": {
+          "seconds": [
+            2.192803699988872,
+            2.21117589995265,
+            2.1979414999950677,
+            2.186693500028923,
+            2.2268405000213534,
+            2.229854599805549
+          ],
+          "median_seconds": 2.204558699973859,
+          "min_seconds": 2.186693500028923,
+          "max_seconds": 2.229854599805549,
+          "tokens_per_second": 29.030753411446426,
+          "speedup_vs_hf_generate_cache": 1.0
+        }
+      }
+    },
+    {
+      "name": "arithmetic",
+      "prompt": "计算 17 + 25，只输出结果。",
+      "input_tokens": 34,
+      "output_tokens_including_eos": 3,
+      "all_outputs_match": true,
+      "methods": {
+        "manual_no_cache": {
+          "seconds": [
+            0.1115039000287652,
+            0.11238690000027418,
+            0.10909710009582341,
+            0.10829159989953041,
+            0.11103089991956949,
+            0.11113570001907647
+          ],
+          "median_seconds": 0.11108329996932298,
+          "min_seconds": 0.10829159989953041,
+          "max_seconds": 0.11238690000027418,
+          "tokens_per_second": 27.00675979943418,
+          "speedup_vs_hf_generate_cache": 0.985702171894816
+        },
+        "manual_cache": {
+          "seconds": [
+            0.10929880011826754,
+            0.10842199996113777,
+            0.10755449999123812,
+            0.10616259998641908,
+            0.10883649997413158,
+            0.10863849986344576
+          ],
+          "median_seconds": 0.10853024991229177,
+          "min_seconds": 0.10616259998641908,
+          "max_seconds": 0.10929880011826754,
+          "tokens_per_second": 27.642062949495063,
+          "speedup_vs_hf_generate_cache": 1.0088896886305243
+        },
+        "hf_generate_cache": {
+          "seconds": [
+            0.10989820002578199,
+            0.10909190005622804,
+            0.11146820010617375,
+            0.10840420005843043,
+            0.10690530017018318,
+            0.1117763000074774
+          ],
+          "median_seconds": 0.10949505004100502,
+          "min_seconds": 0.10690530017018318,
+          "max_seconds": 0.1117763000074774,
+          "tokens_per_second": 27.398498825988245,
+          "speedup_vs_hf_generate_cache": 1.0
+        }
+      }
+    },
+    {
+      "name": "longer_context",
+      "prompt": "项目记录：第一天配置 Python 环境；第二天验证 GPU；第三天加载语言模型；第四天实现贪心解码；第五天加入 KV 缓存。请根据记录回答：第三天和第五天分别完成了什么？",
+      "input_tokens": 72,
+      "output_tokens_including_eos": 19,
+      "all_outputs_match": true,
+      "methods": {
+        "manual_no_cache": {
+          "seconds": [
+            0.7207849000114948,
+            0.7039319998584688,
+            0.7165113999508321,
+            0.7189263999462128,
+            0.7223280998878181,
+            0.73656089999713
+          ],
+          "median_seconds": 0.7198556499788538,
+          "min_seconds": 0.7039319998584688,
+          "max_seconds": 0.73656089999713,
+          "tokens_per_second": 26.394180556279775,
+          "speedup_vs_hf_generate_cache": 0.9225622527276445
+        },
+        "manual_cache": {
+          "seconds": [
+            0.6581091999541968,
+            0.6536830000113696,
+            0.6699647000059485,
+            0.6689640001859516,
+            0.67232930008322,
+            0.6697865000460297
+          ],
+          "median_seconds": 0.6693752501159906,
+          "min_seconds": 0.6536830000113696,
+          "max_seconds": 0.67232930008322,
+          "tokens_per_second": 28.38467660211166,
+          "speedup_vs_hf_generate_cache": 0.9921365481740406
+        },
+        "hf_generate_cache": {
+          "seconds": [
+            0.6578071999829262,
+            0.6497183998581022,
+            0.6619518001098186,
+            0.7007682998664677,
+            0.6662715000566095,
+            0.6693312001880258
+          ],
+          "median_seconds": 0.664111650083214,
+          "min_seconds": 0.6497183998581022,
+          "max_seconds": 0.7007682998664677,
+          "tokens_per_second": 28.609647184504706,
+          "speedup_vs_hf_generate_cache": 1.0
+        }
+      }
+    }
+  ]
+}
