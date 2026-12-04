@@ -225,3 +225,29 @@ tensor([[14., 32.],
 - `results/decoding_benchmark_video_run.json`
 - `results/decoding_benchmark_no_video.json`
 - `results/decoding_benchmark_recheck.json`
+
+## 第一个贪心推测解码原型
+
+运行：
+
+    .\.venv\Scripts\python.exe speculative_decode.py
+
+配置：
+- 起草模型：Qwen2.5-0.5B-Instruct
+- 目标模型：Qwen2.5-1.5B-Instruct
+- FP16，单条输入，每轮最多起草 4 个 token
+- 两个模型均关闭 KV 缓存
+- 检查两个分词器的 token 编号映射一致
+
+在当前中文提示上的结果：
+- 与目标模型独立贪心生成的完整 token 序列一致。
+- 最终生成 20 个 token。
+- 共起草 36 个 token，接受 11 个，接受率约 30.6%。
+- 目标模型前向计算次数从 20 次降至 9 次。
+- 日志覆盖部分接受、零接受、全部接受并补充 token 的情况。
+
+该版本用于理解和验证算法，尚未进行性能评测。
+目标模型调用次数减少不等于实际耗时同比例下降。
+目前只验证了一条提示，不代表边界条件已全部通过。
+
+原始结果：results/speculative_first_run.json
