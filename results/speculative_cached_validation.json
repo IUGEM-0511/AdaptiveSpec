@@ -1,0 +1,3852 @@
+{
+  "created_at_utc": "2026-12-05T00:44:17.164648+00:00",
+  "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "target_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.25.1",
+  "cuda_runtime": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "dtype": "float16",
+  "batch_size": 1,
+  "max_new_tokens": 32,
+  "draft_lengths": [
+    1,
+    2,
+    4
+  ],
+  "reference": "target.generate, greedy, KV cache enabled",
+  "expected_tests": 15,
+  "completed_tests": 15,
+  "passed": 15,
+  "complete": true,
+  "references": [
+    {
+      "name": "chinese",
+      "prompt": "请用一句话解释什么是机器学习。",
+      "input_tokens": 29,
+      "token_ids": [
+        102182,
+        100134,
+        20412,
+        99258,
+        104564,
+        67338,
+        20074,
+        33108,
+        107018,
+        100756,
+        100134,
+        62926,
+        105023,
+        3837,
+        68536,
+        106431,
+        100692,
+        110569,
+        1773,
+        151645
+      ],
+      "answer": "机器学习是让计算机通过数据和算法自动学习并改进，而无需明确编程。"
+    },
+    {
+      "name": "english",
+      "prompt": "Explain what a GPU does in one sentence.",
+      "input_tokens": 31,
+      "token_ids": [
+        32,
+        22670,
+        14177,
+        973,
+        82599,
+        553,
+        34888,
+        1657,
+        8692,
+        35704,
+        311,
+        2736,
+        15279,
+        8692,
+        9079,
+        29720,
+        13,
+        151645
+      ],
+      "answer": "A GPU accelerates computations by utilizing many processing cores to perform parallel processing tasks efficiently."
+    },
+    {
+      "name": "code",
+      "prompt": "写一个 Python 函数，返回两个整数的最大值。",
+      "input_tokens": 34,
+      "token_ids": [
+        103942,
+        6313,
+        105048,
+        37029,
+        13027,
+        43589,
+        115654,
+        32804,
+        1565,
+        2810,
+        54258,
+        60596,
+        98,
+        104261,
+        29490,
+        101958,
+        100369,
+        63431,
+        8863,
+        107819,
+        25511,
+        1773,
+        87752,
+        101909,
+        105172,
+        32804,
+        101884,
+        48443,
+        73594,
+        12669,
+        198,
+        750
+      ],
+      "answer": "当然！你可以使用 Python 的内置函数 `max()` 来轻松地找到两个整数的最大值。以下是一个简单的函数实现：\n\n```python\ndef"
+    },
+    {
+      "name": "arithmetic",
+      "prompt": "计算 17 + 25，只输出结果。",
+      "input_tokens": 34,
+      "token_ids": [
+        59151,
+        20412,
+        220,
+        19,
+        17,
+        1773,
+        151645
+      ],
+      "answer": "结果是 42。"
+    },
+    {
+      "name": "longer_context",
+      "prompt": "项目记录：第一天配置 Python 环境；第二天验证 GPU；第三天加载语言模型；第四天实现贪心解码；第五天加入 KV 缓存。请根据记录回答：第三天和第五天分别完成了什么？",
+      "input_tokens": 72,
+      "token_ids": [
+        99749,
+        35727,
+        105236,
+        58814,
+        102064,
+        104949,
+        108530,
+        8997,
+        102320,
+        35727,
+        105236,
+        101963,
+        84648,
+        84238,
+        241,
+        24360,
+        108530,
+        1773,
+        151645
+      ],
+      "answer": "第三天完成了加载语言模型的任务。\n第五天完成了加入 KV 缓存的任务。"
+    }
+  ],
+  "results": [
+    {
+      "name": "chinese",
+      "draft_length": 1,
+      "comparison": {
+        "match": true
+      },
+      "output_tokens_including_eos": 20,
+      "drafted_tokens": 13,
+      "accepted_tokens": 8,
+      "acceptance_rate": 0.6153846153846154,
+      "target_verification_calls": 13,
+      "token_ids": [
+        102182,
+        100134,
+        20412,
+        99258,
+        104564,
+        67338,
+        20074,
+        33108,
+        107018,
+        100756,
+        100134,
+        62926,
+        105023,
+        3837,
+        68536,
+        106431,
+        100692,
+        110569,
+        1773,
+        151645
+      ],
+      "answer": "机器学习是让计算机通过数据和算法自动学习并改进，而无需明确编程。",
+      "rounds": [
+        {
+          "round": 1,
+          "prefix_length": 29,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 0,
+          "target_cache_start": 0,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 29,
+          "target_cache_end": 30,
+          "confirmed_length": 31,
+          "draft_token_ids": [
+            102182
+          ],
+          "emitted_token_ids": [
+            102182,
+            100134
+          ]
+        },
+        {
+          "round": 2,
+          "prefix_length": 31,
+          "drafted": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 29,
+          "target_cache_start": 30,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 31,
+          "target_cache_end": 31,
+          "confirmed_length": 32,
+          "draft_token_ids": [
+            101158
+          ],
+          "emitted_token_ids": [
+            20412
+          ]
+        },
+        {
+          "round": 3,
+          "prefix_length": 32,
+          "drafted": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 31,
+          "target_cache_start": 31,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 32,
+          "target_cache_end": 32,
+          "confirmed_length": 33,
+          "draft_token_ids": [
+            67338
+          ],
+          "emitted_token_ids": [
+            99258
+          ]
+        },
+        {
+          "round": 4,
+          "prefix_length": 33,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 32,
+          "target_cache_start": 32,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 33,
+          "target_cache_end": 34,
+          "confirmed_length": 35,
+          "draft_token_ids": [
+            104564
+          ],
+          "emitted_token_ids": [
+            104564,
+            67338
+          ]
+        },
+        {
+          "round": 5,
+          "prefix_length": 35,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 33,
+          "target_cache_start": 34,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 35,
+          "target_cache_end": 36,
+          "confirmed_length": 37,
+          "draft_token_ids": [
+            20074
+          ],
+          "emitted_token_ids": [
+            20074,
+            33108
+          ]
+        },
+        {
+          "round": 6,
+          "prefix_length": 37,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 35,
+          "target_cache_start": 36,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 37,
+          "target_cache_end": 38,
+          "confirmed_length": 39,
+          "draft_token_ids": [
+            107018
+          ],
+          "emitted_token_ids": [
+            107018,
+            100756
+          ]
+        },
+        {
+          "round": 7,
+          "prefix_length": 39,
+          "drafted": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 37,
+          "target_cache_start": 38,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 39,
+          "target_cache_end": 39,
+          "confirmed_length": 40,
+          "draft_token_ids": [
+            105023
+          ],
+          "emitted_token_ids": [
+            100134
+          ]
+        },
+        {
+          "round": 8,
+          "prefix_length": 40,
+          "drafted": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 39,
+          "target_cache_start": 39,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 40,
+          "target_cache_end": 40,
+          "confirmed_length": 41,
+          "draft_token_ids": [
+            33108
+          ],
+          "emitted_token_ids": [
+            62926
+          ]
+        },
+        {
+          "round": 9,
+          "prefix_length": 41,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 40,
+          "target_cache_start": 40,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 41,
+          "target_cache_end": 42,
+          "confirmed_length": 43,
+          "draft_token_ids": [
+            105023
+          ],
+          "emitted_token_ids": [
+            105023,
+            3837
+          ]
+        },
+        {
+          "round": 10,
+          "prefix_length": 43,
+          "drafted": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 41,
+          "target_cache_start": 42,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 43,
+          "target_cache_end": 43,
+          "confirmed_length": 44,
+          "draft_token_ids": [
+            101982
+          ],
+          "emitted_token_ids": [
+            68536
+          ]
+        },
+        {
+          "round": 11,
+          "prefix_length": 44,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 43,
+          "target_cache_start": 43,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 44,
+          "target_cache_end": 45,
+          "confirmed_length": 46,
+          "draft_token_ids": [
+            106431
+          ],
+          "emitted_token_ids": [
+            106431,
+            100692
+          ]
+        },
+        {
+          "round": 12,
+          "prefix_length": 46,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 44,
+          "target_cache_start": 45,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 46,
+          "target_cache_end": 47,
+          "confirmed_length": 48,
+          "draft_token_ids": [
+            110569
+          ],
+          "emitted_token_ids": [
+            110569,
+            1773
+          ]
+        },
+        {
+          "round": 13,
+          "prefix_length": 48,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 1,
+          "extra_kind": null,
+          "draft_cache_start": 46,
+          "target_cache_start": 47,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 48,
+          "target_cache_end": 48,
+          "confirmed_length": 49,
+          "draft_token_ids": [
+            151645
+          ],
+          "emitted_token_ids": [
+            151645
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chinese",
+      "draft_length": 2,
+      "comparison": {
+        "match": true
+      },
+      "output_tokens_including_eos": 20,
+      "drafted_tokens": 22,
+      "accepted_tokens": 10,
+      "acceptance_rate": 0.45454545454545453,
+      "target_verification_calls": 11,
+      "token_ids": [
+        102182,
+        100134,
+        20412,
+        99258,
+        104564,
+        67338,
+        20074,
+        33108,
+        107018,
+        100756,
+        100134,
+        62926,
+        105023,
+        3837,
+        68536,
+        106431,
+        100692,
+        110569,
+        1773,
+        151645
+      ],
+      "answer": "机器学习是让计算机通过数据和算法自动学习并改进，而无需明确编程。",
+      "rounds": [
+        {
+          "round": 1,
+          "prefix_length": 29,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 0,
+          "target_cache_start": 0,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 30,
+          "target_cache_end": 31,
+          "confirmed_length": 32,
+          "draft_token_ids": [
+            102182,
+            100134
+          ],
+          "emitted_token_ids": [
+            102182,
+            100134,
+            20412
+          ]
+        },
+        {
+          "round": 2,
+          "prefix_length": 32,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 30,
+          "target_cache_start": 31,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 32,
+          "target_cache_end": 32,
+          "confirmed_length": 33,
+          "draft_token_ids": [
+            67338,
+            107018
+          ],
+          "emitted_token_ids": [
+            99258
+          ]
+        },
+        {
+          "round": 3,
+          "prefix_length": 33,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 32,
+          "target_cache_start": 32,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 34,
+          "target_cache_end": 35,
+          "confirmed_length": 36,
+          "draft_token_ids": [
+            104564,
+            67338
+          ],
+          "emitted_token_ids": [
+            104564,
+            67338,
+            20074
+          ]
+        },
+        {
+          "round": 4,
+          "prefix_length": 36,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 34,
+          "target_cache_start": 35,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 36,
+          "target_cache_end": 36,
+          "confirmed_length": 37,
+          "draft_token_ids": [
+            100134,
+            100144
+          ],
+          "emitted_token_ids": [
+            33108
+          ]
+        },
+        {
+          "round": 5,
+          "prefix_length": 37,
+          "drafted": 2,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "correction",
+          "draft_cache_start": 36,
+          "target_cache_start": 36,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 38,
+          "target_cache_end": 38,
+          "confirmed_length": 39,
+          "draft_token_ids": [
+            107018,
+            100134
+          ],
+          "emitted_token_ids": [
+            107018,
+            100756
+          ]
+        },
+        {
+          "round": 6,
+          "prefix_length": 39,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 38,
+          "target_cache_start": 38,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 39,
+          "target_cache_end": 39,
+          "confirmed_length": 40,
+          "draft_token_ids": [
+            105023,
+            102111
+          ],
+          "emitted_token_ids": [
+            100134
+          ]
+        },
+        {
+          "round": 7,
+          "prefix_length": 40,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 39,
+          "target_cache_start": 39,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 40,
+          "target_cache_end": 40,
+          "confirmed_length": 41,
+          "draft_token_ids": [
+            33108,
+            105023
+          ],
+          "emitted_token_ids": [
+            62926
+          ]
+        },
+        {
+          "round": 8,
+          "prefix_length": 41,
+          "drafted": 2,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "correction",
+          "draft_cache_start": 40,
+          "target_cache_start": 40,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 42,
+          "target_cache_end": 42,
+          "confirmed_length": 43,
+          "draft_token_ids": [
+            105023,
+            102111
+          ],
+          "emitted_token_ids": [
+            105023,
+            3837
+          ]
+        },
+        {
+          "round": 9,
+          "prefix_length": 43,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 42,
+          "target_cache_start": 42,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 43,
+          "target_cache_end": 43,
+          "confirmed_length": 44,
+          "draft_token_ids": [
+            101982,
+            101884
+          ],
+          "emitted_token_ids": [
+            68536
+          ]
+        },
+        {
+          "round": 10,
+          "prefix_length": 44,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 43,
+          "target_cache_start": 43,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 45,
+          "target_cache_end": 46,
+          "confirmed_length": 47,
+          "draft_token_ids": [
+            106431,
+            100692
+          ],
+          "emitted_token_ids": [
+            106431,
+            100692,
+            110569
+          ]
+        },
+        {
+          "round": 11,
+          "prefix_length": 47,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 2,
+          "extra_kind": null,
+          "draft_cache_start": 45,
+          "target_cache_start": 46,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 48,
+          "target_cache_end": 48,
+          "confirmed_length": 49,
+          "draft_token_ids": [
+            1773,
+            151645
+          ],
+          "emitted_token_ids": [
+            1773,
+            151645
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chinese",
+      "draft_length": 4,
+      "comparison": {
+        "match": true
+      },
+      "output_tokens_including_eos": 20,
+      "drafted_tokens": 36,
+      "accepted_tokens": 11,
+      "acceptance_rate": 0.3055555555555556,
+      "target_verification_calls": 9,
+      "token_ids": [
+        102182,
+        100134,
+        20412,
+        99258,
+        104564,
+        67338,
+        20074,
+        33108,
+        107018,
+        100756,
+        100134,
+        62926,
+        105023,
+        3837,
+        68536,
+        106431,
+        100692,
+        110569,
+        1773,
+        151645
+      ],
+      "answer": "机器学习是让计算机通过数据和算法自动学习并改进，而无需明确编程。",
+      "rounds": [
+        {
+          "round": 1,
+          "prefix_length": 29,
+          "drafted": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "correction",
+          "draft_cache_start": 0,
+          "target_cache_start": 0,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 31,
+          "target_cache_end": 31,
+          "confirmed_length": 32,
+          "draft_token_ids": [
+            102182,
+            100134,
+            101158,
+            104455
+          ],
+          "emitted_token_ids": [
+            102182,
+            100134,
+            20412
+          ]
+        },
+        {
+          "round": 2,
+          "prefix_length": 32,
+          "drafted": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 31,
+          "target_cache_start": 31,
+          "draft_removed": 3,
+          "target_removed": 4,
+          "draft_cache_end": 32,
+          "target_cache_end": 32,
+          "confirmed_length": 33,
+          "draft_token_ids": [
+            67338,
+            107018,
+            99258,
+            104564
+          ],
+          "emitted_token_ids": [
+            99258
+          ]
+        },
+        {
+          "round": 3,
+          "prefix_length": 33,
+          "drafted": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "extra_kind": "correction",
+          "draft_cache_start": 32,
+          "target_cache_start": 32,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 36,
+          "target_cache_end": 36,
+          "confirmed_length": 37,
+          "draft_token_ids": [
+            104564,
+            67338,
+            20074,
+            100134
+          ],
+          "emitted_token_ids": [
+            104564,
+            67338,
+            20074,
+            33108
+          ]
+        },
+        {
+          "round": 4,
+          "prefix_length": 37,
+          "drafted": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "correction",
+          "draft_cache_start": 36,
+          "target_cache_start": 36,
+          "draft_removed": 2,
+          "target_removed": 3,
+          "draft_cache_end": 38,
+          "target_cache_end": 38,
+          "confirmed_length": 39,
+          "draft_token_ids": [
+            107018,
+            100134,
+            33108,
+            105023
+          ],
+          "emitted_token_ids": [
+            107018,
+            100756
+          ]
+        },
+        {
+          "round": 5,
+          "prefix_length": 39,
+          "drafted": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 38,
+          "target_cache_start": 38,
+          "draft_removed": 3,
+          "target_removed": 4,
+          "draft_cache_end": 39,
+          "target_cache_end": 39,
+          "confirmed_length": 40,
+          "draft_token_ids": [
+            105023,
+            102111,
+            105080,
+            1773
+          ],
+          "emitted_token_ids": [
+            100134
+          ]
+        },
+        {
+          "round": 6,
+          "prefix_length": 40,
+          "drafted": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 39,
+          "target_cache_start": 39,
+          "draft_removed": 3,
+          "target_removed": 4,
+          "draft_cache_end": 40,
+          "target_cache_end": 40,
+          "confirmed_length": 41,
+          "draft_token_ids": [
+            33108,
+            105023,
+            3837,
+            101982
+          ],
+          "emitted_token_ids": [
+            62926
+          ]
+        },
+        {
+          "round": 7,
+          "prefix_length": 41,
+          "drafted": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "correction",
+          "draft_cache_start": 40,
+          "target_cache_start": 40,
+          "draft_removed": 2,
+          "target_removed": 3,
+          "draft_cache_end": 42,
+          "target_cache_end": 42,
+          "confirmed_length": 43,
+          "draft_token_ids": [
+            105023,
+            102111,
+            105080,
+            1773
+          ],
+          "emitted_token_ids": [
+            105023,
+            3837
+          ]
+        },
+        {
+          "round": 8,
+          "prefix_length": 43,
+          "drafted": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 42,
+          "target_cache_start": 42,
+          "draft_removed": 3,
+          "target_removed": 4,
+          "draft_cache_end": 43,
+          "target_cache_end": 43,
+          "confirmed_length": 44,
+          "draft_token_ids": [
+            101982,
+            101884,
+            104049,
+            103983
+          ],
+          "emitted_token_ids": [
+            68536
+          ]
+        },
+        {
+          "round": 9,
+          "prefix_length": 44,
+          "drafted": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "extra_kind": "bonus",
+          "draft_cache_start": 43,
+          "target_cache_start": 43,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 47,
+          "target_cache_end": 48,
+          "confirmed_length": 49,
+          "draft_token_ids": [
+            106431,
+            100692,
+            110569,
+            1773
+          ],
+          "emitted_token_ids": [
+            106431,
+            100692,
+            110569,
+            1773,
+            151645
+          ]
+        }
+      ]
+    },
+    {
+      "name": "english",
+      "draft_length": 1,
+      "comparison": {
+        "match": true
+      },
+      "output_tokens_including_eos": 18,
+      "drafted_tokens": 12,
+      "accepted_tokens": 6,
+      "acceptance_rate": 0.5,
+      "target_verification_calls": 12,
+      "token_ids": [
+        32,
+        22670,
+        14177,
+        973,
+        82599,
+        553,
+        34888,
+        1657,
+        8692,
+        35704,
+        311,
+        2736,
+        15279,
+        8692,
+        9079,
+        29720,
+        13,
+        151645
+      ],
+      "answer": "A GPU accelerates computations by utilizing many processing cores to perform parallel processing tasks efficiently.",
+      "rounds": [
+        {
+          "round": 1,
+          "prefix_length": 31,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 0,
+          "target_cache_start": 0,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 31,
+          "target_cache_end": 32,
+          "confirmed_length": 33,
+          "draft_token_ids": [
+            32
+          ],
+          "emitted_token_ids": [
+            32,
+            22670
+          ]
+        },
+        {
+          "round": 2,
+          "prefix_length": 33,
+          "drafted": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 31,
+          "target_cache_start": 32,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 33,
+          "target_cache_end": 33,
+          "confirmed_length": 34,
+          "draft_token_ids": [
+            374
+          ],
+          "emitted_token_ids": [
+            14177
+          ]
+        },
+        {
+          "round": 3,
+          "prefix_length": 34,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 33,
+          "target_cache_start": 33,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 34,
+          "target_cache_end": 35,
+          "confirmed_length": 36,
+          "draft_token_ids": [
+            973
+          ],
+          "emitted_token_ids": [
+            973,
+            82599
+          ]
+        },
+        {
+          "round": 4,
+          "prefix_length": 36,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 34,
+          "target_cache_start": 35,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 36,
+          "target_cache_end": 37,
+          "confirmed_length": 38,
+          "draft_token_ids": [
+            553
+          ],
+          "emitted_token_ids": [
+            553,
+            34888
+          ]
+        },
+        {
+          "round": 5,
+          "prefix_length": 38,
+          "drafted": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 36,
+          "target_cache_start": 37,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 38,
+          "target_cache_end": 38,
+          "confirmed_length": 39,
+          "draft_token_ids": [
+            1181
+          ],
+          "emitted_token_ids": [
+            1657
+          ]
+        },
+        {
+          "round": 6,
+          "prefix_length": 39,
+          "drafted": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 38,
+          "target_cache_start": 38,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 39,
+          "target_cache_end": 39,
+          "confirmed_length": 40,
+          "draft_token_ids": [
+            35704
+          ],
+          "emitted_token_ids": [
+            8692
+          ]
+        },
+        {
+          "round": 7,
+          "prefix_length": 40,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 39,
+          "target_cache_start": 39,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 40,
+          "target_cache_end": 41,
+          "confirmed_length": 42,
+          "draft_token_ids": [
+            35704
+          ],
+          "emitted_token_ids": [
+            35704,
+            311
+          ]
+        },
+        {
+          "round": 8,
+          "prefix_length": 42,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 40,
+          "target_cache_start": 41,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 42,
+          "target_cache_end": 43,
+          "confirmed_length": 44,
+          "draft_token_ids": [
+            2736
+          ],
+          "emitted_token_ids": [
+            2736,
+            15279
+          ]
+        },
+        {
+          "round": 9,
+          "prefix_length": 44,
+          "drafted": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 42,
+          "target_cache_start": 43,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 44,
+          "target_cache_end": 44,
+          "confirmed_length": 45,
+          "draft_token_ids": [
+            7525
+          ],
+          "emitted_token_ids": [
+            8692
+          ]
+        },
+        {
+          "round": 10,
+          "prefix_length": 45,
+          "drafted": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 44,
+          "target_cache_start": 44,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 45,
+          "target_cache_end": 45,
+          "confirmed_length": 46,
+          "draft_token_ids": [
+            13
+          ],
+          "emitted_token_ids": [
+            9079
+          ]
+        },
+        {
+          "round": 11,
+          "prefix_length": 46,
+          "drafted": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 45,
+          "target_cache_start": 45,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 46,
+          "target_cache_end": 46,
+          "confirmed_length": 47,
+          "draft_token_ids": [
+            13
+          ],
+          "emitted_token_ids": [
+            29720
+          ]
+        },
+        {
+          "round": 12,
+          "prefix_length": 47,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 46,
+          "target_cache_start": 46,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 47,
+          "target_cache_end": 48,
+          "confirmed_length": 49,
+          "draft_token_ids": [
+            13
+          ],
+          "emitted_token_ids": [
+            13,
+            151645
+          ]
+        }
+      ]
+    },
+    {
+      "name": "english",
+      "draft_length": 2,
+      "comparison": {
+        "match": true
+      },
+      "output_tokens_including_eos": 18,
+      "drafted_tokens": 22,
+      "accepted_tokens": 8,
+      "acceptance_rate": 0.36363636363636365,
+      "target_verification_calls": 11,
+      "token_ids": [
+        32,
+        22670,
+        14177,
+        973,
+        82599,
+        553,
+        34888,
+        1657,
+        8692,
+        35704,
+        311,
+        2736,
+        15279,
+        8692,
+        9079,
+        29720,
+        13,
+        151645
+      ],
+      "answer": "A GPU accelerates computations by utilizing many processing cores to perform parallel processing tasks efficiently.",
+      "rounds": [
+        {
+          "round": 1,
+          "prefix_length": 31,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 0,
+          "target_cache_start": 0,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 32,
+          "target_cache_end": 33,
+          "confirmed_length": 34,
+          "draft_token_ids": [
+            32,
+            22670
+          ],
+          "emitted_token_ids": [
+            32,
+            22670,
+            14177
+          ]
+        },
+        {
+          "round": 2,
+          "prefix_length": 34,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 32,
+          "target_cache_start": 33,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 35,
+          "target_cache_end": 36,
+          "confirmed_length": 37,
+          "draft_token_ids": [
+            973,
+            82599
+          ],
+          "emitted_token_ids": [
+            973,
+            82599,
+            553
+          ]
+        },
+        {
+          "round": 3,
+          "prefix_length": 37,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 35,
+          "target_cache_start": 36,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 37,
+          "target_cache_end": 37,
+          "confirmed_length": 38,
+          "draft_token_ids": [
+            8692,
+            821
+          ],
+          "emitted_token_ids": [
+            34888
+          ]
+        },
+        {
+          "round": 4,
+          "prefix_length": 38,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 37,
+          "target_cache_start": 37,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 38,
+          "target_cache_end": 38,
+          "confirmed_length": 39,
+          "draft_token_ids": [
+            1181,
+            7988
+          ],
+          "emitted_token_ids": [
+            1657
+          ]
+        },
+        {
+          "round": 5,
+          "prefix_length": 39,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 38,
+          "target_cache_start": 38,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 39,
+          "target_cache_end": 39,
+          "confirmed_length": 40,
+          "draft_token_ids": [
+            35704,
+            311
+          ],
+          "emitted_token_ids": [
+            8692
+          ]
+        },
+        {
+          "round": 6,
+          "prefix_length": 40,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 39,
+          "target_cache_start": 39,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 41,
+          "target_cache_end": 42,
+          "confirmed_length": 43,
+          "draft_token_ids": [
+            35704,
+            311
+          ],
+          "emitted_token_ids": [
+            35704,
+            311,
+            2736
+          ]
+        },
+        {
+          "round": 7,
+          "prefix_length": 43,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 41,
+          "target_cache_start": 42,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 43,
+          "target_cache_end": 43,
+          "confirmed_length": 44,
+          "draft_token_ids": [
+            9079,
+            803
+          ],
+          "emitted_token_ids": [
+            15279
+          ]
+        },
+        {
+          "round": 8,
+          "prefix_length": 44,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 43,
+          "target_cache_start": 43,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 44,
+          "target_cache_end": 44,
+          "confirmed_length": 45,
+          "draft_token_ids": [
+            7525,
+            13
+          ],
+          "emitted_token_ids": [
+            8692
+          ]
+        },
+        {
+          "round": 9,
+          "prefix_length": 45,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 44,
+          "target_cache_start": 44,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 45,
+          "target_cache_end": 45,
+          "confirmed_length": 46,
+          "draft_token_ids": [
+            13,
+            151645
+          ],
+          "emitted_token_ids": [
+            9079
+          ]
+        },
+        {
+          "round": 10,
+          "prefix_length": 46,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 45,
+          "target_cache_start": 45,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 46,
+          "target_cache_end": 46,
+          "confirmed_length": 47,
+          "draft_token_ids": [
+            13,
+            151645
+          ],
+          "emitted_token_ids": [
+            29720
+          ]
+        },
+        {
+          "round": 11,
+          "prefix_length": 47,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 2,
+          "extra_kind": null,
+          "draft_cache_start": 46,
+          "target_cache_start": 46,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 48,
+          "target_cache_end": 48,
+          "confirmed_length": 49,
+          "draft_token_ids": [
+            13,
+            151645
+          ],
+          "emitted_token_ids": [
+            13,
+            151645
+          ]
+        }
+      ]
+    },
+    {
+      "name": "english",
+      "draft_length": 4,
+      "comparison": {
+        "match": true
+      },
+      "output_tokens_including_eos": 18,
+      "drafted_tokens": 29,
+      "accepted_tokens": 10,
+      "acceptance_rate": 0.3448275862068966,
+      "target_verification_calls": 9,
+      "token_ids": [
+        32,
+        22670,
+        14177,
+        973,
+        82599,
+        553,
+        34888,
+        1657,
+        8692,
+        35704,
+        311,
+        2736,
+        15279,
+        8692,
+        9079,
+        29720,
+        13,
+        151645
+      ],
+      "answer": "A GPU accelerates computations by utilizing many processing cores to perform parallel processing tasks efficiently.",
+      "rounds": [
+        {
+          "round": 1,
+          "prefix_length": 31,
+          "drafted": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "correction",
+          "draft_cache_start": 0,
+          "target_cache_start": 0,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 33,
+          "target_cache_end": 33,
+          "confirmed_length": 34,
+          "draft_token_ids": [
+            32,
+            22670,
+            374,
+            264
+          ],
+          "emitted_token_ids": [
+            32,
+            22670,
+            14177
+          ]
+        },
+        {
+          "round": 2,
+          "prefix_length": 34,
+          "drafted": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "extra_kind": "correction",
+          "draft_cache_start": 33,
+          "target_cache_start": 33,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 37,
+          "target_cache_end": 37,
+          "confirmed_length": 38,
+          "draft_token_ids": [
+            973,
+            82599,
+            553,
+            8692
+          ],
+          "emitted_token_ids": [
+            973,
+            82599,
+            553,
+            34888
+          ]
+        },
+        {
+          "round": 3,
+          "prefix_length": 38,
+          "drafted": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 37,
+          "target_cache_start": 37,
+          "draft_removed": 3,
+          "target_removed": 4,
+          "draft_cache_end": 38,
+          "target_cache_end": 38,
+          "confirmed_length": 39,
+          "draft_token_ids": [
+            1181,
+            7988,
+            8692,
+            16928
+          ],
+          "emitted_token_ids": [
+            1657
+          ]
+        },
+        {
+          "round": 4,
+          "prefix_length": 39,
+          "drafted": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 38,
+          "target_cache_start": 38,
+          "draft_removed": 3,
+          "target_removed": 4,
+          "draft_cache_end": 39,
+          "target_cache_end": 39,
+          "confirmed_length": 40,
+          "draft_token_ids": [
+            35704,
+            311,
+            2736,
+            7525
+          ],
+          "emitted_token_ids": [
+            8692
+          ]
+        },
+        {
+          "round": 5,
+          "prefix_length": 40,
+          "drafted": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "extra_kind": "correction",
+          "draft_cache_start": 39,
+          "target_cache_start": 39,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 43,
+          "target_cache_end": 43,
+          "confirmed_length": 44,
+          "draft_token_ids": [
+            35704,
+            311,
+            2736,
+            9079
+          ],
+          "emitted_token_ids": [
+            35704,
+            311,
+            2736,
+            15279
+          ]
+        },
+        {
+          "round": 6,
+          "prefix_length": 44,
+          "drafted": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 43,
+          "target_cache_start": 43,
+          "draft_removed": 2,
+          "target_removed": 3,
+          "draft_cache_end": 44,
+          "target_cache_end": 44,
+          "confirmed_length": 45,
+          "draft_token_ids": [
+            7525,
+            13,
+            151645
+          ],
+          "emitted_token_ids": [
+            8692
+          ]
+        },
+        {
+          "round": 7,
+          "prefix_length": 45,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 44,
+          "target_cache_start": 44,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 45,
+          "target_cache_end": 45,
+          "confirmed_length": 46,
+          "draft_token_ids": [
+            13,
+            151645
+          ],
+          "emitted_token_ids": [
+            9079
+          ]
+        },
+        {
+          "round": 8,
+          "prefix_length": 46,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 45,
+          "target_cache_start": 45,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 46,
+          "target_cache_end": 46,
+          "confirmed_length": 47,
+          "draft_token_ids": [
+            13,
+            151645
+          ],
+          "emitted_token_ids": [
+            29720
+          ]
+        },
+        {
+          "round": 9,
+          "prefix_length": 47,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 2,
+          "extra_kind": null,
+          "draft_cache_start": 46,
+          "target_cache_start": 46,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 48,
+          "target_cache_end": 48,
+          "confirmed_length": 49,
+          "draft_token_ids": [
+            13,
+            151645
+          ],
+          "emitted_token_ids": [
+            13,
+            151645
+          ]
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "draft_length": 1,
+      "comparison": {
+        "match": true
+      },
+      "output_tokens_including_eos": 32,
+      "drafted_tokens": 17,
+      "accepted_tokens": 16,
+      "acceptance_rate": 0.9411764705882353,
+      "target_verification_calls": 17,
+      "token_ids": [
+        103942,
+        6313,
+        105048,
+        37029,
+        13027,
+        43589,
+        115654,
+        32804,
+        1565,
+        2810,
+        54258,
+        60596,
+        98,
+        104261,
+        29490,
+        101958,
+        100369,
+        63431,
+        8863,
+        107819,
+        25511,
+        1773,
+        87752,
+        101909,
+        105172,
+        32804,
+        101884,
+        48443,
+        73594,
+        12669,
+        198,
+        750
+      ],
+      "answer": "当然！你可以使用 Python 的内置函数 `max()` 来轻松地找到两个整数的最大值。以下是一个简单的函数实现：\n\n```python\ndef",
+      "rounds": [
+        {
+          "round": 1,
+          "prefix_length": 34,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 0,
+          "target_cache_start": 0,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 34,
+          "target_cache_end": 35,
+          "confirmed_length": 36,
+          "draft_token_ids": [
+            103942
+          ],
+          "emitted_token_ids": [
+            103942,
+            6313
+          ]
+        },
+        {
+          "round": 2,
+          "prefix_length": 36,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 34,
+          "target_cache_start": 35,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 36,
+          "target_cache_end": 37,
+          "confirmed_length": 38,
+          "draft_token_ids": [
+            105048
+          ],
+          "emitted_token_ids": [
+            105048,
+            37029
+          ]
+        },
+        {
+          "round": 3,
+          "prefix_length": 38,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 36,
+          "target_cache_start": 37,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 38,
+          "target_cache_end": 39,
+          "confirmed_length": 40,
+          "draft_token_ids": [
+            13027
+          ],
+          "emitted_token_ids": [
+            13027,
+            43589
+          ]
+        },
+        {
+          "round": 4,
+          "prefix_length": 40,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 38,
+          "target_cache_start": 39,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 40,
+          "target_cache_end": 41,
+          "confirmed_length": 42,
+          "draft_token_ids": [
+            115654
+          ],
+          "emitted_token_ids": [
+            115654,
+            32804
+          ]
+        },
+        {
+          "round": 5,
+          "prefix_length": 42,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 40,
+          "target_cache_start": 41,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 42,
+          "target_cache_end": 43,
+          "confirmed_length": 44,
+          "draft_token_ids": [
+            1565
+          ],
+          "emitted_token_ids": [
+            1565,
+            2810
+          ]
+        },
+        {
+          "round": 6,
+          "prefix_length": 44,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 42,
+          "target_cache_start": 43,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 44,
+          "target_cache_end": 45,
+          "confirmed_length": 46,
+          "draft_token_ids": [
+            54258
+          ],
+          "emitted_token_ids": [
+            54258,
+            60596
+          ]
+        },
+        {
+          "round": 7,
+          "prefix_length": 46,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 44,
+          "target_cache_start": 45,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 46,
+          "target_cache_end": 47,
+          "confirmed_length": 48,
+          "draft_token_ids": [
+            98
+          ],
+          "emitted_token_ids": [
+            98,
+            104261
+          ]
+        },
+        {
+          "round": 8,
+          "prefix_length": 48,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 46,
+          "target_cache_start": 47,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 48,
+          "target_cache_end": 49,
+          "confirmed_length": 50,
+          "draft_token_ids": [
+            29490
+          ],
+          "emitted_token_ids": [
+            29490,
+            101958
+          ]
+        },
+        {
+          "round": 9,
+          "prefix_length": 50,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 48,
+          "target_cache_start": 49,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 50,
+          "target_cache_end": 51,
+          "confirmed_length": 52,
+          "draft_token_ids": [
+            100369
+          ],
+          "emitted_token_ids": [
+            100369,
+            63431
+          ]
+        },
+        {
+          "round": 10,
+          "prefix_length": 52,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 50,
+          "target_cache_start": 51,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 52,
+          "target_cache_end": 53,
+          "confirmed_length": 54,
+          "draft_token_ids": [
+            8863
+          ],
+          "emitted_token_ids": [
+            8863,
+            107819
+          ]
+        },
+        {
+          "round": 11,
+          "prefix_length": 54,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 52,
+          "target_cache_start": 53,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 54,
+          "target_cache_end": 55,
+          "confirmed_length": 56,
+          "draft_token_ids": [
+            25511
+          ],
+          "emitted_token_ids": [
+            25511,
+            1773
+          ]
+        },
+        {
+          "round": 12,
+          "prefix_length": 56,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 54,
+          "target_cache_start": 55,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 56,
+          "target_cache_end": 57,
+          "confirmed_length": 58,
+          "draft_token_ids": [
+            87752
+          ],
+          "emitted_token_ids": [
+            87752,
+            101909
+          ]
+        },
+        {
+          "round": 13,
+          "prefix_length": 58,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 56,
+          "target_cache_start": 57,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 58,
+          "target_cache_end": 59,
+          "confirmed_length": 60,
+          "draft_token_ids": [
+            105172
+          ],
+          "emitted_token_ids": [
+            105172,
+            32804
+          ]
+        },
+        {
+          "round": 14,
+          "prefix_length": 60,
+          "drafted": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 58,
+          "target_cache_start": 59,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 60,
+          "target_cache_end": 60,
+          "confirmed_length": 61,
+          "draft_token_ids": [
+            19793
+          ],
+          "emitted_token_ids": [
+            101884
+          ]
+        },
+        {
+          "round": 15,
+          "prefix_length": 61,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 60,
+          "target_cache_start": 60,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 61,
+          "target_cache_end": 62,
+          "confirmed_length": 63,
+          "draft_token_ids": [
+            48443
+          ],
+          "emitted_token_ids": [
+            48443,
+            73594
+          ]
+        },
+        {
+          "round": 16,
+          "prefix_length": 63,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 61,
+          "target_cache_start": 62,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 63,
+          "target_cache_end": 64,
+          "confirmed_length": 65,
+          "draft_token_ids": [
+            12669
+          ],
+          "emitted_token_ids": [
+            12669,
+            198
+          ]
+        },
+        {
+          "round": 17,
+          "prefix_length": 65,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 1,
+          "extra_kind": null,
+          "draft_cache_start": 63,
+          "target_cache_start": 64,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 65,
+          "target_cache_end": 65,
+          "confirmed_length": 66,
+          "draft_token_ids": [
+            750
+          ],
+          "emitted_token_ids": [
+            750
+          ]
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "draft_length": 2,
+      "comparison": {
+        "match": true
+      },
+      "output_tokens_including_eos": 32,
+      "drafted_tokens": 24,
+      "accepted_tokens": 21,
+      "acceptance_rate": 0.875,
+      "target_verification_calls": 12,
+      "token_ids": [
+        103942,
+        6313,
+        105048,
+        37029,
+        13027,
+        43589,
+        115654,
+        32804,
+        1565,
+        2810,
+        54258,
+        60596,
+        98,
+        104261,
+        29490,
+        101958,
+        100369,
+        63431,
+        8863,
+        107819,
+        25511,
+        1773,
+        87752,
+        101909,
+        105172,
+        32804,
+        101884,
+        48443,
+        73594,
+        12669,
+        198,
+        750
+      ],
+      "answer": "当然！你可以使用 Python 的内置函数 `max()` 来轻松地找到两个整数的最大值。以下是一个简单的函数实现：\n\n```python\ndef",
+      "rounds": [
+        {
+          "round": 1,
+          "prefix_length": 34,
+          "drafted": 2,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "correction",
+          "draft_cache_start": 0,
+          "target_cache_start": 0,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 35,
+          "target_cache_end": 35,
+          "confirmed_length": 36,
+          "draft_token_ids": [
+            103942,
+            73670
+          ],
+          "emitted_token_ids": [
+            103942,
+            6313
+          ]
+        },
+        {
+          "round": 2,
+          "prefix_length": 36,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 35,
+          "target_cache_start": 35,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 37,
+          "target_cache_end": 38,
+          "confirmed_length": 39,
+          "draft_token_ids": [
+            105048,
+            37029
+          ],
+          "emitted_token_ids": [
+            105048,
+            37029,
+            13027
+          ]
+        },
+        {
+          "round": 3,
+          "prefix_length": 39,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 37,
+          "target_cache_start": 38,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 40,
+          "target_cache_end": 41,
+          "confirmed_length": 42,
+          "draft_token_ids": [
+            43589,
+            115654
+          ],
+          "emitted_token_ids": [
+            43589,
+            115654,
+            32804
+          ]
+        },
+        {
+          "round": 4,
+          "prefix_length": 42,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 40,
+          "target_cache_start": 41,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 43,
+          "target_cache_end": 44,
+          "confirmed_length": 45,
+          "draft_token_ids": [
+            1565,
+            2810
+          ],
+          "emitted_token_ids": [
+            1565,
+            2810,
+            54258
+          ]
+        },
+        {
+          "round": 5,
+          "prefix_length": 45,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 43,
+          "target_cache_start": 44,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 46,
+          "target_cache_end": 47,
+          "confirmed_length": 48,
+          "draft_token_ids": [
+            60596,
+            98
+          ],
+          "emitted_token_ids": [
+            60596,
+            98,
+            104261
+          ]
+        },
+        {
+          "round": 6,
+          "prefix_length": 48,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 46,
+          "target_cache_start": 47,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 49,
+          "target_cache_end": 50,
+          "confirmed_length": 51,
+          "draft_token_ids": [
+            29490,
+            101958
+          ],
+          "emitted_token_ids": [
+            29490,
+            101958,
+            100369
+          ]
+        },
+        {
+          "round": 7,
+          "prefix_length": 51,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 49,
+          "target_cache_start": 50,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 52,
+          "target_cache_end": 53,
+          "confirmed_length": 54,
+          "draft_token_ids": [
+            63431,
+            8863
+          ],
+          "emitted_token_ids": [
+            63431,
+            8863,
+            107819
+          ]
+        },
+        {
+          "round": 8,
+          "prefix_length": 54,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 52,
+          "target_cache_start": 53,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 55,
+          "target_cache_end": 56,
+          "confirmed_length": 57,
+          "draft_token_ids": [
+            25511,
+            1773
+          ],
+          "emitted_token_ids": [
+            25511,
+            1773,
+            87752
+          ]
+        },
+        {
+          "round": 9,
+          "prefix_length": 57,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 55,
+          "target_cache_start": 56,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 58,
+          "target_cache_end": 59,
+          "confirmed_length": 60,
+          "draft_token_ids": [
+            101909,
+            105172
+          ],
+          "emitted_token_ids": [
+            101909,
+            105172,
+            32804
+          ]
+        },
+        {
+          "round": 10,
+          "prefix_length": 60,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 58,
+          "target_cache_start": 59,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 60,
+          "target_cache_end": 60,
+          "confirmed_length": 61,
+          "draft_token_ids": [
+            19793,
+            26355
+          ],
+          "emitted_token_ids": [
+            101884
+          ]
+        },
+        {
+          "round": 11,
+          "prefix_length": 61,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 60,
+          "target_cache_start": 60,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 62,
+          "target_cache_end": 63,
+          "confirmed_length": 64,
+          "draft_token_ids": [
+            48443,
+            73594
+          ],
+          "emitted_token_ids": [
+            48443,
+            73594,
+            12669
+          ]
+        },
+        {
+          "round": 12,
+          "prefix_length": 64,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 2,
+          "extra_kind": null,
+          "draft_cache_start": 62,
+          "target_cache_start": 63,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 65,
+          "target_cache_end": 65,
+          "confirmed_length": 66,
+          "draft_token_ids": [
+            198,
+            750
+          ],
+          "emitted_token_ids": [
+            198,
+            750
+          ]
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "draft_length": 4,
+      "comparison": {
+        "match": true
+      },
+      "output_tokens_including_eos": 32,
+      "drafted_tokens": 36,
+      "accepted_tokens": 23,
+      "acceptance_rate": 0.6388888888888888,
+      "target_verification_calls": 9,
+      "token_ids": [
+        103942,
+        6313,
+        105048,
+        37029,
+        13027,
+        43589,
+        115654,
+        32804,
+        1565,
+        2810,
+        54258,
+        60596,
+        98,
+        104261,
+        29490,
+        101958,
+        100369,
+        63431,
+        8863,
+        107819,
+        25511,
+        1773,
+        87752,
+        101909,
+        105172,
+        32804,
+        101884,
+        48443,
+        73594,
+        12669,
+        198,
+        750
+      ],
+      "answer": "当然！你可以使用 Python 的内置函数 `max()` 来轻松地找到两个整数的最大值。以下是一个简单的函数实现：\n\n```python\ndef",
+      "rounds": [
+        {
+          "round": 1,
+          "prefix_length": 34,
+          "drafted": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "correction",
+          "draft_cache_start": 0,
+          "target_cache_start": 0,
+          "draft_removed": 2,
+          "target_removed": 3,
+          "draft_cache_end": 35,
+          "target_cache_end": 35,
+          "confirmed_length": 36,
+          "draft_token_ids": [
+            103942,
+            73670,
+            6313,
+            87752
+          ],
+          "emitted_token_ids": [
+            103942,
+            6313
+          ]
+        },
+        {
+          "round": 2,
+          "prefix_length": 36,
+          "drafted": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "extra_kind": "bonus",
+          "draft_cache_start": 35,
+          "target_cache_start": 35,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 39,
+          "target_cache_end": 40,
+          "confirmed_length": 41,
+          "draft_token_ids": [
+            105048,
+            37029,
+            13027,
+            43589
+          ],
+          "emitted_token_ids": [
+            105048,
+            37029,
+            13027,
+            43589,
+            115654
+          ]
+        },
+        {
+          "round": 3,
+          "prefix_length": 41,
+          "drafted": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "extra_kind": "bonus",
+          "draft_cache_start": 39,
+          "target_cache_start": 40,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 44,
+          "target_cache_end": 45,
+          "confirmed_length": 46,
+          "draft_token_ids": [
+            32804,
+            1565,
+            2810,
+            54258
+          ],
+          "emitted_token_ids": [
+            32804,
+            1565,
+            2810,
+            54258,
+            60596
+          ]
+        },
+        {
+          "round": 4,
+          "prefix_length": 46,
+          "drafted": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "correction",
+          "draft_cache_start": 44,
+          "target_cache_start": 45,
+          "draft_removed": 2,
+          "target_removed": 3,
+          "draft_cache_end": 47,
+          "target_cache_end": 47,
+          "confirmed_length": 48,
+          "draft_token_ids": [
+            98,
+            101884,
+            99487,
+            98380
+          ],
+          "emitted_token_ids": [
+            98,
+            104261
+          ]
+        },
+        {
+          "round": 5,
+          "prefix_length": 48,
+          "drafted": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "extra_kind": "bonus",
+          "draft_cache_start": 47,
+          "target_cache_start": 47,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 51,
+          "target_cache_end": 52,
+          "confirmed_length": 53,
+          "draft_token_ids": [
+            29490,
+            101958,
+            100369,
+            63431
+          ],
+          "emitted_token_ids": [
+            29490,
+            101958,
+            100369,
+            63431,
+            8863
+          ]
+        },
+        {
+          "round": 6,
+          "prefix_length": 53,
+          "drafted": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 51,
+          "target_cache_start": 52,
+          "draft_removed": 3,
+          "target_removed": 4,
+          "draft_cache_end": 53,
+          "target_cache_end": 53,
+          "confirmed_length": 54,
+          "draft_token_ids": [
+            101047,
+            100082,
+            25511,
+            1773
+          ],
+          "emitted_token_ids": [
+            107819
+          ]
+        },
+        {
+          "round": 7,
+          "prefix_length": 54,
+          "drafted": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "extra_kind": "bonus",
+          "draft_cache_start": 53,
+          "target_cache_start": 53,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 57,
+          "target_cache_end": 58,
+          "confirmed_length": 59,
+          "draft_token_ids": [
+            25511,
+            1773,
+            87752,
+            101909
+          ],
+          "emitted_token_ids": [
+            25511,
+            1773,
+            87752,
+            101909,
+            105172
+          ]
+        },
+        {
+          "round": 8,
+          "prefix_length": 59,
+          "drafted": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "correction",
+          "draft_cache_start": 57,
+          "target_cache_start": 58,
+          "draft_removed": 2,
+          "target_removed": 3,
+          "draft_cache_end": 60,
+          "target_cache_end": 60,
+          "confirmed_length": 61,
+          "draft_token_ids": [
+            32804,
+            19793,
+            26355,
+            48443
+          ],
+          "emitted_token_ids": [
+            32804,
+            101884
+          ]
+        },
+        {
+          "round": 9,
+          "prefix_length": 61,
+          "drafted": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "extra_kind": "bonus",
+          "draft_cache_start": 60,
+          "target_cache_start": 60,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 64,
+          "target_cache_end": 65,
+          "confirmed_length": 66,
+          "draft_token_ids": [
+            48443,
+            73594,
+            12669,
+            198
+          ],
+          "emitted_token_ids": [
+            48443,
+            73594,
+            12669,
+            198,
+            750
+          ]
+        }
+      ]
+    },
+    {
+      "name": "arithmetic",
+      "draft_length": 1,
+      "comparison": {
+        "match": true
+      },
+      "output_tokens_including_eos": 7,
+      "drafted_tokens": 4,
+      "accepted_tokens": 3,
+      "acceptance_rate": 0.75,
+      "target_verification_calls": 4,
+      "token_ids": [
+        59151,
+        20412,
+        220,
+        19,
+        17,
+        1773,
+        151645
+      ],
+      "answer": "结果是 42。",
+      "rounds": [
+        {
+          "round": 1,
+          "prefix_length": 34,
+          "drafted": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 0,
+          "target_cache_start": 0,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 34,
+          "target_cache_end": 34,
+          "confirmed_length": 35,
+          "draft_token_ids": [
+            18
+          ],
+          "emitted_token_ids": [
+            59151
+          ]
+        },
+        {
+          "round": 2,
+          "prefix_length": 35,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 34,
+          "target_cache_start": 34,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 35,
+          "target_cache_end": 36,
+          "confirmed_length": 37,
+          "draft_token_ids": [
+            20412
+          ],
+          "emitted_token_ids": [
+            20412,
+            220
+          ]
+        },
+        {
+          "round": 3,
+          "prefix_length": 37,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 35,
+          "target_cache_start": 36,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 37,
+          "target_cache_end": 38,
+          "confirmed_length": 39,
+          "draft_token_ids": [
+            19
+          ],
+          "emitted_token_ids": [
+            19,
+            17
+          ]
+        },
+        {
+          "round": 4,
+          "prefix_length": 39,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 37,
+          "target_cache_start": 38,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 39,
+          "target_cache_end": 40,
+          "confirmed_length": 41,
+          "draft_token_ids": [
+            1773
+          ],
+          "emitted_token_ids": [
+            1773,
+            151645
+          ]
+        }
+      ]
+    },
+    {
+      "name": "arithmetic",
+      "draft_length": 2,
+      "comparison": {
+        "match": true
+      },
+      "output_tokens_including_eos": 7,
+      "drafted_tokens": 7,
+      "accepted_tokens": 4,
+      "acceptance_rate": 0.5714285714285714,
+      "target_verification_calls": 4,
+      "token_ids": [
+        59151,
+        20412,
+        220,
+        19,
+        17,
+        1773,
+        151645
+      ],
+      "answer": "结果是 42。",
+      "rounds": [
+        {
+          "round": 1,
+          "prefix_length": 34,
+          "drafted": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 0,
+          "target_cache_start": 0,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 34,
+          "target_cache_end": 34,
+          "confirmed_length": 35,
+          "draft_token_ids": [
+            18,
+            17
+          ],
+          "emitted_token_ids": [
+            59151
+          ]
+        },
+        {
+          "round": 2,
+          "prefix_length": 35,
+          "drafted": 2,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "correction",
+          "draft_cache_start": 34,
+          "target_cache_start": 34,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 36,
+          "target_cache_end": 36,
+          "confirmed_length": 37,
+          "draft_token_ids": [
+            20412,
+            19
+          ],
+          "emitted_token_ids": [
+            20412,
+            220
+          ]
+        },
+        {
+          "round": 3,
+          "prefix_length": 37,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 36,
+          "target_cache_start": 36,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 38,
+          "target_cache_end": 39,
+          "confirmed_length": 40,
+          "draft_token_ids": [
+            19,
+            17
+          ],
+          "emitted_token_ids": [
+            19,
+            17,
+            1773
+          ]
+        },
+        {
+          "round": 4,
+          "prefix_length": 40,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 1,
+          "extra_kind": null,
+          "draft_cache_start": 38,
+          "target_cache_start": 39,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 40,
+          "target_cache_end": 40,
+          "confirmed_length": 41,
+          "draft_token_ids": [
+            151645
+          ],
+          "emitted_token_ids": [
+            151645
+          ]
+        }
+      ]
+    },
+    {
+      "name": "arithmetic",
+      "draft_length": 4,
+      "comparison": {
+        "match": true
+      },
+      "output_tokens_including_eos": 7,
+      "drafted_tokens": 11,
+      "accepted_tokens": 5,
+      "acceptance_rate": 0.45454545454545453,
+      "target_verification_calls": 3,
+      "token_ids": [
+        59151,
+        20412,
+        220,
+        19,
+        17,
+        1773,
+        151645
+      ],
+      "answer": "结果是 42。",
+      "rounds": [
+        {
+          "round": 1,
+          "prefix_length": 34,
+          "drafted": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "extra_kind": "correction",
+          "draft_cache_start": 0,
+          "target_cache_start": 0,
+          "draft_removed": 2,
+          "target_removed": 3,
+          "draft_cache_end": 34,
+          "target_cache_end": 34,
+          "confirmed_length": 35,
+          "draft_token_ids": [
+            18,
+            17,
+            151645
+          ],
+          "emitted_token_ids": [
+            59151
+          ]
+        },
+        {
+          "round": 2,
+          "prefix_length": 35,
+          "drafted": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "correction",
+          "draft_cache_start": 34,
+          "target_cache_start": 34,
+          "draft_removed": 2,
+          "target_removed": 3,
+          "draft_cache_end": 36,
+          "target_cache_end": 36,
+          "confirmed_length": 37,
+          "draft_token_ids": [
+            20412,
+            19,
+            17,
+            1773
+          ],
+          "emitted_token_ids": [
+            20412,
+            220
+          ]
+        },
+        {
+          "round": 3,
+          "prefix_length": 37,
+          "drafted": 4,
+          "accepted": 4,
+          "emitted": 4,
+          "extra_kind": null,
+          "draft_cache_start": 36,
+          "target_cache_start": 36,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 40,
+          "target_cache_end": 40,
+          "confirmed_length": 41,
+          "draft_token_ids": [
+            19,
+            17,
+            1773,
+            151645
+          ],
+          "emitted_token_ids": [
+            19,
+            17,
+            1773,
+            151645
+          ]
+        }
+      ]
+    },
+    {
+      "name": "longer_context",
+      "draft_length": 1,
+      "comparison": {
+        "match": true
+      },
+      "output_tokens_including_eos": 19,
+      "drafted_tokens": 10,
+      "accepted_tokens": 10,
+      "acceptance_rate": 1.0,
+      "target_verification_calls": 10,
+      "token_ids": [
+        99749,
+        35727,
+        105236,
+        58814,
+        102064,
+        104949,
+        108530,
+        8997,
+        102320,
+        35727,
+        105236,
+        101963,
+        84648,
+        84238,
+        241,
+        24360,
+        108530,
+        1773,
+        151645
+      ],
+      "answer": "第三天完成了加载语言模型的任务。\n第五天完成了加入 KV 缓存的任务。",
+      "rounds": [
+        {
+          "round": 1,
+          "prefix_length": 72,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 0,
+          "target_cache_start": 0,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 72,
+          "target_cache_end": 73,
+          "confirmed_length": 74,
+          "draft_token_ids": [
+            99749
+          ],
+          "emitted_token_ids": [
+            99749,
+            35727
+          ]
+        },
+        {
+          "round": 2,
+          "prefix_length": 74,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 72,
+          "target_cache_start": 73,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 74,
+          "target_cache_end": 75,
+          "confirmed_length": 76,
+          "draft_token_ids": [
+            105236
+          ],
+          "emitted_token_ids": [
+            105236,
+            58814
+          ]
+        },
+        {
+          "round": 3,
+          "prefix_length": 76,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 74,
+          "target_cache_start": 75,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 76,
+          "target_cache_end": 77,
+          "confirmed_length": 78,
+          "draft_token_ids": [
+            102064
+          ],
+          "emitted_token_ids": [
+            102064,
+            104949
+          ]
+        },
+        {
+          "round": 4,
+          "prefix_length": 78,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 76,
+          "target_cache_start": 77,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 78,
+          "target_cache_end": 79,
+          "confirmed_length": 80,
+          "draft_token_ids": [
+            108530
+          ],
+          "emitted_token_ids": [
+            108530,
+            8997
+          ]
+        },
+        {
+          "round": 5,
+          "prefix_length": 80,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 78,
+          "target_cache_start": 79,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 80,
+          "target_cache_end": 81,
+          "confirmed_length": 82,
+          "draft_token_ids": [
+            102320
+          ],
+          "emitted_token_ids": [
+            102320,
+            35727
+          ]
+        },
+        {
+          "round": 6,
+          "prefix_length": 82,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 80,
+          "target_cache_start": 81,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 82,
+          "target_cache_end": 83,
+          "confirmed_length": 84,
+          "draft_token_ids": [
+            105236
+          ],
+          "emitted_token_ids": [
+            105236,
+            101963
+          ]
+        },
+        {
+          "round": 7,
+          "prefix_length": 84,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 82,
+          "target_cache_start": 83,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 84,
+          "target_cache_end": 85,
+          "confirmed_length": 86,
+          "draft_token_ids": [
+            84648
+          ],
+          "emitted_token_ids": [
+            84648,
+            84238
+          ]
+        },
+        {
+          "round": 8,
+          "prefix_length": 86,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 84,
+          "target_cache_start": 85,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 86,
+          "target_cache_end": 87,
+          "confirmed_length": 88,
+          "draft_token_ids": [
+            241
+          ],
+          "emitted_token_ids": [
+            241,
+            24360
+          ]
+        },
+        {
+          "round": 9,
+          "prefix_length": 88,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "bonus",
+          "draft_cache_start": 86,
+          "target_cache_start": 87,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 88,
+          "target_cache_end": 89,
+          "confirmed_length": 90,
+          "draft_token_ids": [
+            108530
+          ],
+          "emitted_token_ids": [
+            108530,
+            1773
+          ]
+        },
+        {
+          "round": 10,
+          "prefix_length": 90,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 1,
+          "extra_kind": null,
+          "draft_cache_start": 88,
+          "target_cache_start": 89,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 90,
+          "target_cache_end": 90,
+          "confirmed_length": 91,
+          "draft_token_ids": [
+            151645
+          ],
+          "emitted_token_ids": [
+            151645
+          ]
+        }
+      ]
+    },
+    {
+      "name": "longer_context",
+      "draft_length": 2,
+      "comparison": {
+        "match": true
+      },
+      "output_tokens_including_eos": 19,
+      "drafted_tokens": 14,
+      "accepted_tokens": 13,
+      "acceptance_rate": 0.9285714285714286,
+      "target_verification_calls": 7,
+      "token_ids": [
+        99749,
+        35727,
+        105236,
+        58814,
+        102064,
+        104949,
+        108530,
+        8997,
+        102320,
+        35727,
+        105236,
+        101963,
+        84648,
+        84238,
+        241,
+        24360,
+        108530,
+        1773,
+        151645
+      ],
+      "answer": "第三天完成了加载语言模型的任务。\n第五天完成了加入 KV 缓存的任务。",
+      "rounds": [
+        {
+          "round": 1,
+          "prefix_length": 72,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 0,
+          "target_cache_start": 0,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 73,
+          "target_cache_end": 74,
+          "confirmed_length": 75,
+          "draft_token_ids": [
+            99749,
+            35727
+          ],
+          "emitted_token_ids": [
+            99749,
+            35727,
+            105236
+          ]
+        },
+        {
+          "round": 2,
+          "prefix_length": 75,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 73,
+          "target_cache_start": 74,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 76,
+          "target_cache_end": 77,
+          "confirmed_length": 78,
+          "draft_token_ids": [
+            58814,
+            102064
+          ],
+          "emitted_token_ids": [
+            58814,
+            102064,
+            104949
+          ]
+        },
+        {
+          "round": 3,
+          "prefix_length": 78,
+          "drafted": 2,
+          "accepted": 1,
+          "emitted": 2,
+          "extra_kind": "correction",
+          "draft_cache_start": 76,
+          "target_cache_start": 77,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 79,
+          "target_cache_end": 79,
+          "confirmed_length": 80,
+          "draft_token_ids": [
+            108530,
+            1773
+          ],
+          "emitted_token_ids": [
+            108530,
+            8997
+          ]
+        },
+        {
+          "round": 4,
+          "prefix_length": 80,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 79,
+          "target_cache_start": 79,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 81,
+          "target_cache_end": 82,
+          "confirmed_length": 83,
+          "draft_token_ids": [
+            102320,
+            35727
+          ],
+          "emitted_token_ids": [
+            102320,
+            35727,
+            105236
+          ]
+        },
+        {
+          "round": 5,
+          "prefix_length": 83,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 81,
+          "target_cache_start": 82,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 84,
+          "target_cache_end": 85,
+          "confirmed_length": 86,
+          "draft_token_ids": [
+            101963,
+            84648
+          ],
+          "emitted_token_ids": [
+            101963,
+            84648,
+            84238
+          ]
+        },
+        {
+          "round": 6,
+          "prefix_length": 86,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "bonus",
+          "draft_cache_start": 84,
+          "target_cache_start": 85,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 87,
+          "target_cache_end": 88,
+          "confirmed_length": 89,
+          "draft_token_ids": [
+            241,
+            24360
+          ],
+          "emitted_token_ids": [
+            241,
+            24360,
+            108530
+          ]
+        },
+        {
+          "round": 7,
+          "prefix_length": 89,
+          "drafted": 2,
+          "accepted": 2,
+          "emitted": 2,
+          "extra_kind": null,
+          "draft_cache_start": 87,
+          "target_cache_start": 88,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 90,
+          "target_cache_end": 90,
+          "confirmed_length": 91,
+          "draft_token_ids": [
+            1773,
+            151645
+          ],
+          "emitted_token_ids": [
+            1773,
+            151645
+          ]
+        }
+      ]
+    },
+    {
+      "name": "longer_context",
+      "draft_length": 4,
+      "comparison": {
+        "match": true
+      },
+      "output_tokens_including_eos": 19,
+      "drafted_tokens": 17,
+      "accepted_tokens": 15,
+      "acceptance_rate": 0.8823529411764706,
+      "target_verification_calls": 5,
+      "token_ids": [
+        99749,
+        35727,
+        105236,
+        58814,
+        102064,
+        104949,
+        108530,
+        8997,
+        102320,
+        35727,
+        105236,
+        101963,
+        84648,
+        84238,
+        241,
+        24360,
+        108530,
+        1773,
+        151645
+      ],
+      "answer": "第三天完成了加载语言模型的任务。\n第五天完成了加入 KV 缓存的任务。",
+      "rounds": [
+        {
+          "round": 1,
+          "prefix_length": 72,
+          "drafted": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "extra_kind": "bonus",
+          "draft_cache_start": 0,
+          "target_cache_start": 0,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 75,
+          "target_cache_end": 76,
+          "confirmed_length": 77,
+          "draft_token_ids": [
+            99749,
+            35727,
+            105236,
+            58814
+          ],
+          "emitted_token_ids": [
+            99749,
+            35727,
+            105236,
+            58814,
+            102064
+          ]
+        },
+        {
+          "round": 2,
+          "prefix_length": 77,
+          "drafted": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "extra_kind": "correction",
+          "draft_cache_start": 75,
+          "target_cache_start": 76,
+          "draft_removed": 1,
+          "target_removed": 2,
+          "draft_cache_end": 79,
+          "target_cache_end": 79,
+          "confirmed_length": 80,
+          "draft_token_ids": [
+            104949,
+            108530,
+            1773,
+            102320
+          ],
+          "emitted_token_ids": [
+            104949,
+            108530,
+            8997
+          ]
+        },
+        {
+          "round": 3,
+          "prefix_length": 80,
+          "drafted": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "extra_kind": "bonus",
+          "draft_cache_start": 79,
+          "target_cache_start": 79,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 83,
+          "target_cache_end": 84,
+          "confirmed_length": 85,
+          "draft_token_ids": [
+            102320,
+            35727,
+            105236,
+            101963
+          ],
+          "emitted_token_ids": [
+            102320,
+            35727,
+            105236,
+            101963,
+            84648
+          ]
+        },
+        {
+          "round": 4,
+          "prefix_length": 85,
+          "drafted": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "extra_kind": "bonus",
+          "draft_cache_start": 83,
+          "target_cache_start": 84,
+          "draft_removed": 0,
+          "target_removed": 0,
+          "draft_cache_end": 88,
+          "target_cache_end": 89,
+          "confirmed_length": 90,
+          "draft_token_ids": [
+            84238,
+            241,
+            24360,
+            108530
+          ],
+          "emitted_token_ids": [
+            84238,
+            241,
+            24360,
+            108530,
+            1773
+          ]
+        },
+        {
+          "round": 5,
+          "prefix_length": 90,
+          "drafted": 1,
+          "accepted": 1,
+          "emitted": 1,
+          "extra_kind": null,
+          "draft_cache_start": 88,
+          "target_cache_start": 89,
+          "draft_removed": 0,
+          "target_removed": 1,
+          "draft_cache_end": 90,
+          "target_cache_end": 90,
+          "confirmed_length": 91,
+          "draft_token_ids": [
+            151645
+          ],
+          "emitted_token_ids": [
+            151645
+          ]
+        }
+      ]
+    }
+  ]
+}
