@@ -10,7 +10,7 @@ import speculative_decode as original
 
 
 def trim_cache(cache, keep_length):
-    """保留指定前缀，使用负数 crop 参数删除末尾 token。"""
+    """使用负数 crop 参数，删除缓存末尾多余的 token。"""
     current = cache.get_seq_length()
 
     if not 0 <= keep_length <= current:
@@ -27,8 +27,8 @@ def trim_cache(cache, keep_length):
 
 
 @torch.inference_mode()
-def forward_pending(model, full_ids, cache):
-    """只计算 full_ids 中尚未缓存的后缀。"""
+def forward_pending(model, full_ids, cache, last_logits_only=False):
+    """补算未缓存后缀，可选择只计算最后位置的词表分数。"""
     cached_length = cache.get_seq_length()
     pending = full_ids[:, cached_length:]
 
@@ -40,11 +40,15 @@ def forward_pending(model, full_ids, cache):
         attention_mask=torch.ones_like(full_ids),
         cache=cache,
         use_cache=True,
+        logits_to_keep=1 if last_logits_only else 0,
     )
 
+    # 所有新输入都进入缓存，不受 logits 保留数量影响。
     assert cache.get_seq_length() == full_ids.shape[1]
 
-    # 返回的预测只对应本次输入的位置。
+    expected_positions = 1 if last_logits_only else pending.shape[1]
+    assert outputs.logits.shape[1] == expected_positions
+
     predictions = outputs.logits.argmax(dim=-1)
     return predictions, cached_length
 
@@ -73,7 +77,6 @@ def speculative_greedy_cached(
     ids = input_ids.clone()
     prompt_length = ids.shape[1]
 
-    # 每次请求使用两份独立的新缓存。
     draft_cache = DynamicCache(config=draft.config)
     target_cache = DynamicCache(config=target.config)
     rounds = []
@@ -83,7 +86,6 @@ def speculative_greedy_cached(
         remaining = max_new_tokens - (prefix_length - prompt_length)
         limit = min(draft_length, remaining)
 
-        # 至少保留一个尚未缓存的位置，以获取下一 token 预测。
         assert draft_cache.get_seq_length() < prefix_length
         assert target_cache.get_seq_length() < prefix_length
 
@@ -99,10 +101,12 @@ def speculative_greedy_cached(
         draft_tokens = []
 
         for _ in range(limit):
+            # 小模型只需要最后一个位置的预测。
             predictions, _ = forward_pending(
                 draft,
                 proposed,
                 draft_cache,
+                last_logits_only=True,
             )
 
             token = predictions[:, -1:]
@@ -120,29 +124,27 @@ def speculative_greedy_cached(
             torch.cuda.synchronize(input_ids.device)
             draft_end = time.perf_counter()
 
-        # 阶段二：目标模型一次验证整段草稿。
+        # 阶段二：目标模型保留所有位置，批量验证草稿。
         predictions, processed_start = forward_pending(
             target,
             proposed,
             target_cache,
+            last_logits_only=False,
         )
 
-        # 绝对位置 prefix_length - 1 预测第一个草稿 token。
-        # 转为本次返回 logits 中的相对位置。
         offset = prefix_length - 1 - processed_start
         assert offset >= 0
 
         target_tokens = predictions[
             0, offset:offset + k + 1
         ].tolist()
-
         assert len(target_tokens) == k + 1
 
         if profile:
             torch.cuda.synchronize(input_ids.device)
             verify_end = time.perf_counter()
 
-        # 阶段三：接受、纠正、拼接输出和裁剪缓存。
+        # 阶段三：接受、纠正和缓存回退。
         accepted = 0
         emitted = []
         stopped = False
@@ -163,10 +165,7 @@ def speculative_greedy_cached(
         if not stopped and len(emitted) < remaining:
             extra_token = target_tokens[accepted]
             emitted.append(extra_token)
-
-            extra_kind = (
-                "bonus" if accepted == k else "correction"
-            )
+            extra_kind = "bonus" if accepted == k else "correction"
             stopped = extra_token in eos_ids
 
         assert 1 <= len(emitted) <= remaining
@@ -178,17 +177,15 @@ def speculative_greedy_cached(
         )
         ids = torch.cat([ids, addition], dim=1)
 
-        # 最后一个输出 token 留待下一轮处理。
+        # 留下最后一个输出 token，供下一轮补算。
         # 小模型可能还少算一个 token，不能凭空扩展缓存。
         keep_at_most = ids.shape[1] - 1
 
         draft_keep = min(
-            draft_cache.get_seq_length(),
-            keep_at_most,
+            draft_cache.get_seq_length(), keep_at_most
         )
         target_keep = min(
-            target_cache.get_seq_length(),
-            keep_at_most,
+            target_cache.get_seq_length(), keep_at_most
         )
 
         draft_removed = trim_cache(draft_cache, draft_keep)
@@ -218,7 +215,6 @@ def speculative_greedy_cached(
         if profile:
             torch.cuda.synchronize(input_ids.device)
             control_end = time.perf_counter()
-
             record["timing_seconds"] = {
                 "draft": draft_end - stage_start,
                 "verify": verify_end - draft_end,
@@ -302,17 +298,12 @@ def main():
 
     print("\n目标模型独立生成……")
     reference = original.target_greedy(
-        target,
-        input_ids,
-        eos_ids,
+        target, input_ids, eos_ids
     )
 
     print("\n无缓存推测解码……")
     uncached, _ = original.speculative_greedy(
-        draft,
-        target,
-        input_ids,
-        eos_ids,
+        draft, target, input_ids, eos_ids
     )
 
     print("\n双模型缓存推测解码……")
@@ -329,12 +320,10 @@ def main():
     match_uncached = torch.equal(cached, uncached)
 
     print("\n缓存版回答:")
-    print(
-        tokenizer.decode(
-            cached[0, prompt_length:],
-            skip_special_tokens=True,
-        )
-    )
+    print(tokenizer.decode(
+        cached[0, prompt_length:],
+        skip_special_tokens=True,
+    ))
     print("\n与目标模型独立生成一致:", match_target)
     print("与无缓存推测解码一致:", match_uncached)
 
@@ -345,6 +334,8 @@ def main():
         "transformers": transformers.__version__,
         "gpu": torch.cuda.get_device_name(0),
         "dtype": "float16",
+        "draft_logits_to_keep": 1,
+        "target_logits_to_keep": 0,
         "prompt": prompt,
         "max_new_tokens": original.MAX_NEW_TOKENS,
         "draft_length": original.DRAFT_LENGTH,
@@ -362,7 +353,6 @@ def main():
         json.dumps(report, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-
     print("报告已保存:", path)
 
     if not (match_target and match_uncached):

@@ -439,3 +439,32 @@ results/speculative_benchmark_20261205T004805_417280Z.json
 
 原始记录：
 results/speculative_profile_20261205T010601_965037Z.json
+
+### 起草模型最后位置 logits 优化
+
+起草模型使用 `logits_to_keep=1`，仅对最后位置计算词表 logits。
+所有待补算 token 仍参与前向计算并更新 KV 缓存。
+目标模型保留多位置 logits，用于验证草稿并预测 correction/bonus token。
+
+验证结果：
+- 14 项模拟测试通过。
+- 5 条提示 × 3 种草稿长度，共 15 组真实模型验证通过。
+- 测速期间全部输出与目标模型独立贪心生成一致。
+
+本次测速使用 batch size 1、最多生成 32 token、10 轮预热和
+12 轮正式测量，以耗时中位数计算相对速度。
+
+| 提示 | k=1 | k=2 | k=4 |
+|---|---:|---:|---:|
+| chinese | 0.85x | 0.67x | 0.50x |
+| english | 0.86x | 0.62x | 0.54x |
+| code | 1.05x | 0.98x | 0.78x |
+| arithmetic | 0.97x | 0.70x | 0.55x |
+| longer_context | 1.06x | 1.01x | 0.96x |
+
+速度以本轮目标模型独立缓存生成为基准，大于 1 表示更快。
+多数案例仍未获得加速；这些短输出实验中的小幅收益不能推广为稳定加速。
+优化前后来自不同运行，尚未通过同次运行的开关对照隔离优化收益。
+
+原始报告：
+`results/speculative_benchmark_20261205T023447_908783Z.json`

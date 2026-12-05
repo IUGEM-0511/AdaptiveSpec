@@ -34,6 +34,7 @@ def main():
         original.DRAFT_ID,
         cache_dir=original.CACHE_DIR,
     )
+
     if tokenizer.get_vocab() != draft_tokenizer.get_vocab():
         raise ValueError("两个分词器的 token 编号映射不同")
 
@@ -48,6 +49,7 @@ def main():
 
     print("加载起草模型……")
     draft = load_model(original.DRAFT_ID)
+
     print("加载目标模型……")
     target = load_model(original.TARGET_ID)
 
@@ -60,6 +62,10 @@ def main():
 
     report = {
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "implementation": "draft_last_logits_v1",
+        "draft_logits_to_keep": 1,
+        "target_logits_to_keep": 0,
+        "profiling_enabled": False,
         "draft_model": original.DRAFT_ID,
         "target_model": original.TARGET_ID,
         "python": platform.python_version(),
@@ -95,6 +101,7 @@ def main():
         )
 
     save_report()
+    print("本次实现:", report["implementation"])
     print("本次结果文件:", output_path)
 
     for case in CASES:
@@ -142,6 +149,7 @@ def main():
                 max_new_tokens=MAX_NEW_TOKENS,
                 draft_length=length,
                 verbose=False,
+                profile=False,
             )
 
         methods = {"target_only": run_target}
@@ -151,6 +159,7 @@ def main():
             )
         names = list(methods)
 
+        # 参考输出的生成与传输不计入测速。
         reference, _ = run_target()
         expected = reference.cpu()
         del reference
@@ -185,6 +194,7 @@ def main():
         for warmup in range(WARMUP_ROUNDS):
             offset = warmup % len(names)
             order = names[offset:] + names[:offset]
+
             for name in order:
                 ids, trace = methods[name]()
                 check_output(name, ids, "warmup")
@@ -192,6 +202,7 @@ def main():
 
         print("正式测量中……")
         for repeat in range(REPEATS):
+            # 轮换执行顺序，减少固定先后顺序带来的偏差。
             offset = repeat % len(names)
             order = names[offset:] + names[:offset]
 
