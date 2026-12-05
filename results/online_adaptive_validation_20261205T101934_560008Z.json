@@ -1,0 +1,2261 @@
+{
+  "created_at_utc": "2026-12-05T10:19:34.560794+00:00",
+  "purpose": "Correctness validation, not a performance benchmark",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.25.1",
+  "cuda_runtime": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "dtype": "float16",
+  "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "target_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "max_new_tokens": 32,
+  "draft_length": 1,
+  "calibration_decode_steps": 3,
+  "source_sha256": {
+    "online_adaptive.py": "e01f870058fd160d0517a0de7b29a9ec2d31d218ba11f45ee4a1a8a57f306a7c",
+    "speculative_decode_cached.py": "60cb05dc22f8675ce64e42d1c6e4ad238d0b6c9fff48e0911af078382dac7521"
+  },
+  "complete": true,
+  "cases": [
+    {
+      "name": "chinese",
+      "prompt": "请用一句话解释什么是机器学习。",
+      "input_tokens": 29,
+      "output_match": true,
+      "reference_token_ids": [
+        102182,
+        100134,
+        20412,
+        99258,
+        104564,
+        67338,
+        20074,
+        33108,
+        107018,
+        100756,
+        100134,
+        62926,
+        105023,
+        3837,
+        68536,
+        106431,
+        100692,
+        110569,
+        1773,
+        151645
+      ],
+      "actual_token_ids": [
+        102182,
+        100134,
+        20412,
+        99258,
+        104564,
+        67338,
+        20074,
+        33108,
+        107018,
+        100756,
+        100134,
+        62926,
+        105023,
+        3837,
+        68536,
+        106431,
+        100692,
+        110569,
+        1773,
+        151645
+      ],
+      "diagnostics": {
+        "prompt_tokens": 29,
+        "max_new_tokens": 32,
+        "requested_calibration_decode_steps": 3,
+        "calibration_steps": [
+          {
+            "step": 1,
+            "kind": "prefill_and_first_token",
+            "seconds": 0.12188809999497607,
+            "token_id": 102182,
+            "cache_before": 0,
+            "cache_after": 29,
+            "confirmed_length": 30
+          },
+          {
+            "step": 2,
+            "kind": "decode",
+            "seconds": 0.0808787000059965,
+            "token_id": 100134,
+            "cache_before": 29,
+            "cache_after": 30,
+            "confirmed_length": 31
+          },
+          {
+            "step": 3,
+            "kind": "decode",
+            "seconds": 0.08246890000009444,
+            "token_id": 20412,
+            "cache_before": 30,
+            "cache_after": 31,
+            "confirmed_length": 32
+          },
+          {
+            "step": 4,
+            "kind": "decode",
+            "seconds": 0.08150439999735681,
+            "token_id": 99258,
+            "cache_before": 31,
+            "cache_after": 32,
+            "confirmed_length": 33
+          }
+        ],
+        "calibration_generated_tokens": 4,
+        "calibration_decode_seconds_per_token": 0.08161733333448258,
+        "calibration_wall_seconds": 0.3668439999964903,
+        "continuation_started": true,
+        "continuation_trace": [
+          {
+            "round": 1,
+            "prefix_length": 33,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 0,
+            "target_cache_start": 32,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 33,
+            "target_cache_end": 34,
+            "confirmed_length": 35,
+            "draft_token_ids": [
+              104564
+            ],
+            "emitted_token_ids": [
+              104564,
+              67338
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.17814090000319993,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "probing",
+              "received_rounds": 1,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 0,
+              "window_rounds": 0,
+              "estimated_speedup": null,
+              "target_seconds_per_token": 0.08161733333448258,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 2,
+            "prefix_length": 35,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 33,
+            "target_cache_start": 34,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 35,
+            "target_cache_end": 36,
+            "confirmed_length": 37,
+            "draft_token_ids": [
+              20074
+            ],
+            "emitted_token_ids": [
+              20074,
+              33108
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.1507266000044183,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "probing",
+              "received_rounds": 2,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 1,
+              "window_rounds": 1,
+              "estimated_speedup": 1.0829851311193925,
+              "target_seconds_per_token": 0.08161733333448258,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 3,
+            "prefix_length": 37,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 35,
+            "target_cache_start": 36,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 37,
+            "target_cache_end": 38,
+            "confirmed_length": 39,
+            "draft_token_ids": [
+              107018
+            ],
+            "emitted_token_ids": [
+              107018,
+              100756
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.1427923000010196,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "probing",
+              "received_rounds": 3,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 2,
+              "window_rounds": 2,
+              "estimated_speedup": 1.1122600055120198,
+              "target_seconds_per_token": 0.08161733333448258,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 4,
+            "prefix_length": 39,
+            "drafted": 1,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "correction",
+            "draft_cache_start": 37,
+            "target_cache_start": 38,
+            "draft_removed": 0,
+            "target_removed": 1,
+            "draft_cache_end": 39,
+            "target_cache_end": 39,
+            "confirmed_length": 40,
+            "draft_token_ids": [
+              105023
+            ],
+            "emitted_token_ids": [
+              100134
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.1399507999958587,
+            "controller_after": {
+              "selected_draft_length": 0,
+              "fallback": true,
+              "reason": "insufficient_estimated_speedup",
+              "received_rounds": 4,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 3,
+              "window_rounds": 3,
+              "estimated_speedup": 0.941442196931394,
+              "target_seconds_per_token": 0.08161733333448258,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 5,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 40,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 39,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 40,
+            "confirmed_length": 41,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              62926
+            ]
+          },
+          {
+            "round": 6,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 41,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 40,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 41,
+            "confirmed_length": 42,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              105023
+            ]
+          },
+          {
+            "round": 7,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 42,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 41,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 42,
+            "confirmed_length": 43,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              3837
+            ]
+          },
+          {
+            "round": 8,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 43,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 42,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 43,
+            "confirmed_length": 44,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              68536
+            ]
+          },
+          {
+            "round": 9,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 44,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 43,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 44,
+            "confirmed_length": 45,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              106431
+            ]
+          },
+          {
+            "round": 10,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 45,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 44,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 45,
+            "confirmed_length": 46,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              100692
+            ]
+          },
+          {
+            "round": 11,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 46,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 45,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 46,
+            "confirmed_length": 47,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              110569
+            ]
+          },
+          {
+            "round": 12,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 47,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 46,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 47,
+            "confirmed_length": 48,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              1773
+            ]
+          },
+          {
+            "round": 13,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 48,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 47,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 48,
+            "confirmed_length": 49,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              151645
+            ]
+          }
+        ],
+        "controller_final": {
+          "selected_draft_length": 0,
+          "fallback": true,
+          "reason": "insufficient_estimated_speedup",
+          "received_rounds": 4,
+          "skipped_rounds": 1,
+          "skip_initial_rounds": 1,
+          "observed_rounds": 3,
+          "window_rounds": 3,
+          "estimated_speedup": 0.941442196931394,
+          "target_seconds_per_token": 0.08161733333448258,
+          "min_speedup": 1.05
+        },
+        "note": "Calibration emits useful output; its time is part of request latency, not an extra cost to add twice.",
+        "calibration_token_ids": [
+          102182,
+          100134,
+          20412,
+          99258
+        ],
+        "handoff_target_cache_length": 32,
+        "handoff_confirmed_length": 33,
+        "final_target_cache_length": 48,
+        "stop_reason": "eos"
+      },
+      "passed": true,
+      "speculative_rounds": 4,
+      "target_only_steps": 9
+    },
+    {
+      "name": "english",
+      "prompt": "Explain what a GPU does in one sentence.",
+      "input_tokens": 31,
+      "output_match": true,
+      "reference_token_ids": [
+        32,
+        22670,
+        14177,
+        973,
+        82599,
+        553,
+        34888,
+        1657,
+        8692,
+        35704,
+        311,
+        2736,
+        15279,
+        8692,
+        9079,
+        29720,
+        13,
+        151645
+      ],
+      "actual_token_ids": [
+        32,
+        22670,
+        14177,
+        973,
+        82599,
+        553,
+        34888,
+        1657,
+        8692,
+        35704,
+        311,
+        2736,
+        15279,
+        8692,
+        9079,
+        29720,
+        13,
+        151645
+      ],
+      "diagnostics": {
+        "prompt_tokens": 31,
+        "max_new_tokens": 32,
+        "requested_calibration_decode_steps": 3,
+        "calibration_steps": [
+          {
+            "step": 1,
+            "kind": "prefill_and_first_token",
+            "seconds": 0.09330190000036964,
+            "token_id": 32,
+            "cache_before": 0,
+            "cache_after": 31,
+            "confirmed_length": 32
+          },
+          {
+            "step": 2,
+            "kind": "decode",
+            "seconds": 0.08510960000421619,
+            "token_id": 22670,
+            "cache_before": 31,
+            "cache_after": 32,
+            "confirmed_length": 33
+          },
+          {
+            "step": 3,
+            "kind": "decode",
+            "seconds": 0.0807483000025968,
+            "token_id": 14177,
+            "cache_before": 32,
+            "cache_after": 33,
+            "confirmed_length": 34
+          },
+          {
+            "step": 4,
+            "kind": "decode",
+            "seconds": 0.07966830000077607,
+            "token_id": 973,
+            "cache_before": 33,
+            "cache_after": 34,
+            "confirmed_length": 35
+          }
+        ],
+        "calibration_generated_tokens": 4,
+        "calibration_decode_seconds_per_token": 0.08184206666919636,
+        "calibration_wall_seconds": 0.3389126000038232,
+        "continuation_started": true,
+        "continuation_trace": [
+          {
+            "round": 1,
+            "prefix_length": 35,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 0,
+            "target_cache_start": 34,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 35,
+            "target_cache_end": 36,
+            "confirmed_length": 37,
+            "draft_token_ids": [
+              82599
+            ],
+            "emitted_token_ids": [
+              82599,
+              553
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.1574064999949769,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "probing",
+              "received_rounds": 1,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 0,
+              "window_rounds": 0,
+              "estimated_speedup": null,
+              "target_seconds_per_token": 0.08184206666919636,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 2,
+            "prefix_length": 37,
+            "drafted": 1,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "correction",
+            "draft_cache_start": 35,
+            "target_cache_start": 36,
+            "draft_removed": 0,
+            "target_removed": 1,
+            "draft_cache_end": 37,
+            "target_cache_end": 37,
+            "confirmed_length": 38,
+            "draft_token_ids": [
+              8692
+            ],
+            "emitted_token_ids": [
+              34888
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.14020119999622693,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "probing",
+              "received_rounds": 2,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 1,
+              "window_rounds": 1,
+              "estimated_speedup": 0.5837472623015986,
+              "target_seconds_per_token": 0.08184206666919636,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 3,
+            "prefix_length": 38,
+            "drafted": 1,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "correction",
+            "draft_cache_start": 37,
+            "target_cache_start": 37,
+            "draft_removed": 0,
+            "target_removed": 1,
+            "draft_cache_end": 38,
+            "target_cache_end": 38,
+            "confirmed_length": 39,
+            "draft_token_ids": [
+              1181
+            ],
+            "emitted_token_ids": [
+              1657
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.1441763999973773,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "probing",
+              "received_rounds": 3,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 2,
+              "window_rounds": 2,
+              "estimated_speedup": 0.5755872942948883,
+              "target_seconds_per_token": 0.08184206666919636,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 4,
+            "prefix_length": 39,
+            "drafted": 1,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "correction",
+            "draft_cache_start": 38,
+            "target_cache_start": 38,
+            "draft_removed": 0,
+            "target_removed": 1,
+            "draft_cache_end": 39,
+            "target_cache_end": 39,
+            "confirmed_length": 40,
+            "draft_token_ids": [
+              35704
+            ],
+            "emitted_token_ids": [
+              8692
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.14116740000463324,
+            "controller_after": {
+              "selected_draft_length": 0,
+              "fallback": true,
+              "reason": "insufficient_estimated_speedup",
+              "received_rounds": 4,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 3,
+              "window_rounds": 3,
+              "estimated_speedup": 0.5769688282287561,
+              "target_seconds_per_token": 0.08184206666919636,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 5,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 40,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 39,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 40,
+            "confirmed_length": 41,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              35704
+            ]
+          },
+          {
+            "round": 6,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 41,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 40,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 41,
+            "confirmed_length": 42,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              311
+            ]
+          },
+          {
+            "round": 7,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 42,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 41,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 42,
+            "confirmed_length": 43,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              2736
+            ]
+          },
+          {
+            "round": 8,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 43,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 42,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 43,
+            "confirmed_length": 44,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              15279
+            ]
+          },
+          {
+            "round": 9,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 44,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 43,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 44,
+            "confirmed_length": 45,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              8692
+            ]
+          },
+          {
+            "round": 10,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 45,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 44,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 45,
+            "confirmed_length": 46,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              9079
+            ]
+          },
+          {
+            "round": 11,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 46,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 45,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 46,
+            "confirmed_length": 47,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              29720
+            ]
+          },
+          {
+            "round": 12,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 47,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 46,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 47,
+            "confirmed_length": 48,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              13
+            ]
+          },
+          {
+            "round": 13,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 48,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 39,
+            "target_cache_start": 47,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 39,
+            "target_cache_end": 48,
+            "confirmed_length": 49,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              151645
+            ]
+          }
+        ],
+        "controller_final": {
+          "selected_draft_length": 0,
+          "fallback": true,
+          "reason": "insufficient_estimated_speedup",
+          "received_rounds": 4,
+          "skipped_rounds": 1,
+          "skip_initial_rounds": 1,
+          "observed_rounds": 3,
+          "window_rounds": 3,
+          "estimated_speedup": 0.5769688282287561,
+          "target_seconds_per_token": 0.08184206666919636,
+          "min_speedup": 1.05
+        },
+        "note": "Calibration emits useful output; its time is part of request latency, not an extra cost to add twice.",
+        "calibration_token_ids": [
+          32,
+          22670,
+          14177,
+          973
+        ],
+        "handoff_target_cache_length": 34,
+        "handoff_confirmed_length": 35,
+        "final_target_cache_length": 48,
+        "stop_reason": "eos"
+      },
+      "passed": true,
+      "speculative_rounds": 4,
+      "target_only_steps": 9
+    },
+    {
+      "name": "code",
+      "prompt": "写一个 Python 函数，返回两个整数的最大值。",
+      "input_tokens": 34,
+      "output_match": true,
+      "reference_token_ids": [
+        103942,
+        6313,
+        105048,
+        37029,
+        13027,
+        43589,
+        115654,
+        32804,
+        1565,
+        2810,
+        54258,
+        60596,
+        98,
+        104261,
+        29490,
+        101958,
+        100369,
+        63431,
+        8863,
+        107819,
+        25511,
+        1773,
+        87752,
+        101909,
+        105172,
+        32804,
+        101884,
+        48443,
+        73594,
+        12669,
+        198,
+        750
+      ],
+      "actual_token_ids": [
+        103942,
+        6313,
+        105048,
+        37029,
+        13027,
+        43589,
+        115654,
+        32804,
+        1565,
+        2810,
+        54258,
+        60596,
+        98,
+        104261,
+        29490,
+        101958,
+        100369,
+        63431,
+        8863,
+        107819,
+        25511,
+        1773,
+        87752,
+        101909,
+        105172,
+        32804,
+        101884,
+        48443,
+        73594,
+        12669,
+        198,
+        750
+      ],
+      "diagnostics": {
+        "prompt_tokens": 34,
+        "max_new_tokens": 32,
+        "requested_calibration_decode_steps": 3,
+        "calibration_steps": [
+          {
+            "step": 1,
+            "kind": "prefill_and_first_token",
+            "seconds": 0.09720000000379514,
+            "token_id": 103942,
+            "cache_before": 0,
+            "cache_after": 34,
+            "confirmed_length": 35
+          },
+          {
+            "step": 2,
+            "kind": "decode",
+            "seconds": 0.08130949999758741,
+            "token_id": 6313,
+            "cache_before": 34,
+            "cache_after": 35,
+            "confirmed_length": 36
+          },
+          {
+            "step": 3,
+            "kind": "decode",
+            "seconds": 0.07888870000169845,
+            "token_id": 105048,
+            "cache_before": 35,
+            "cache_after": 36,
+            "confirmed_length": 37
+          },
+          {
+            "step": 4,
+            "kind": "decode",
+            "seconds": 0.08564990000013495,
+            "token_id": 37029,
+            "cache_before": 36,
+            "cache_after": 37,
+            "confirmed_length": 38
+          }
+        ],
+        "calibration_generated_tokens": 4,
+        "calibration_decode_seconds_per_token": 0.08194936666647361,
+        "calibration_wall_seconds": 0.34313290000136476,
+        "continuation_started": true,
+        "continuation_trace": [
+          {
+            "round": 1,
+            "prefix_length": 38,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 0,
+            "target_cache_start": 37,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 38,
+            "target_cache_end": 39,
+            "confirmed_length": 40,
+            "draft_token_ids": [
+              13027
+            ],
+            "emitted_token_ids": [
+              13027,
+              43589
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.1630719999957364,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "probing",
+              "received_rounds": 1,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 0,
+              "window_rounds": 0,
+              "estimated_speedup": null,
+              "target_seconds_per_token": 0.08194936666647361,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 2,
+            "prefix_length": 40,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 38,
+            "target_cache_start": 39,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 40,
+            "target_cache_end": 41,
+            "confirmed_length": 42,
+            "draft_token_ids": [
+              115654
+            ],
+            "emitted_token_ids": [
+              115654,
+              32804
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.13872200000332668,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "probing",
+              "received_rounds": 2,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 1,
+              "window_rounds": 1,
+              "estimated_speedup": 1.1814905590246447,
+              "target_seconds_per_token": 0.08194936666647361,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 3,
+            "prefix_length": 42,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 40,
+            "target_cache_start": 41,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 42,
+            "target_cache_end": 43,
+            "confirmed_length": 44,
+            "draft_token_ids": [
+              1565
+            ],
+            "emitted_token_ids": [
+              1565,
+              2810
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.14304860000265762,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "probing",
+              "received_rounds": 3,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 2,
+              "window_rounds": 2,
+              "estimated_speedup": 1.1633487193445045,
+              "target_seconds_per_token": 0.08194936666647361,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 4,
+            "prefix_length": 44,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 42,
+            "target_cache_start": 43,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 44,
+            "target_cache_end": 45,
+            "confirmed_length": 46,
+            "draft_token_ids": [
+              54258
+            ],
+            "emitted_token_ids": [
+              54258,
+              60596
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.14837689999694703,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "estimated_speedup_sufficient",
+              "received_rounds": 4,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 3,
+              "window_rounds": 3,
+              "estimated_speedup": 1.1430874293015556,
+              "target_seconds_per_token": 0.08194936666647361,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 5,
+            "prefix_length": 46,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 44,
+            "target_cache_start": 45,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 46,
+            "target_cache_end": 47,
+            "confirmed_length": 48,
+            "draft_token_ids": [
+              98
+            ],
+            "emitted_token_ids": [
+              98,
+              104261
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.14275609999458538,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "estimated_speedup_sufficient",
+              "received_rounds": 5,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 4,
+              "window_rounds": 4,
+              "estimated_speedup": 1.1443372555777807,
+              "target_seconds_per_token": 0.08194936666647361,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 6,
+            "prefix_length": 48,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 46,
+            "target_cache_start": 47,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 48,
+            "target_cache_end": 49,
+            "confirmed_length": 50,
+            "draft_token_ids": [
+              29490
+            ],
+            "emitted_token_ids": [
+              29490,
+              101958
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.1389603999996325,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "estimated_speedup_sufficient",
+              "received_rounds": 6,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 5,
+              "window_rounds": 5,
+              "estimated_speedup": 1.1511941419541063,
+              "target_seconds_per_token": 0.08194936666647361,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 7,
+            "prefix_length": 50,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 48,
+            "target_cache_start": 49,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 50,
+            "target_cache_end": 51,
+            "confirmed_length": 52,
+            "draft_token_ids": [
+              100369
+            ],
+            "emitted_token_ids": [
+              100369,
+              63431
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.13971540000056848,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "estimated_speedup_sufficient",
+              "received_rounds": 7,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 6,
+              "window_rounds": 6,
+              "estimated_speedup": 1.1547865061089064,
+              "target_seconds_per_token": 0.08194936666647361,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 8,
+            "prefix_length": 52,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 50,
+            "target_cache_start": 51,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 52,
+            "target_cache_end": 53,
+            "confirmed_length": 54,
+            "draft_token_ids": [
+              8863
+            ],
+            "emitted_token_ids": [
+              8863,
+              107819
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.14818039999954635,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "estimated_speedup_sufficient",
+              "received_rounds": 8,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 7,
+              "window_rounds": 6,
+              "estimated_speedup": 1.1421013107724276,
+              "target_seconds_per_token": 0.08194936666647361,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 9,
+            "prefix_length": 54,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 52,
+            "target_cache_start": 53,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 54,
+            "target_cache_end": 55,
+            "confirmed_length": 56,
+            "draft_token_ids": [
+              25511
+            ],
+            "emitted_token_ids": [
+              25511,
+              1773
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.14103469999827212,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "estimated_speedup_sufficient",
+              "received_rounds": 9,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 8,
+              "window_rounds": 6,
+              "estimated_speedup": 1.1447788588997863,
+              "target_seconds_per_token": 0.08194936666647361,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 10,
+            "prefix_length": 56,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 54,
+            "target_cache_start": 55,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 56,
+            "target_cache_end": 57,
+            "confirmed_length": 58,
+            "draft_token_ids": [
+              87752
+            ],
+            "emitted_token_ids": [
+              87752,
+              101909
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.14188609999837354,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "estimated_speedup_sufficient",
+              "received_rounds": 10,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 9,
+              "window_rounds": 6,
+              "estimated_speedup": 1.1534946854357793,
+              "target_seconds_per_token": 0.08194936666647361,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 11,
+            "prefix_length": 58,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 56,
+            "target_cache_start": 57,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 58,
+            "target_cache_end": 59,
+            "confirmed_length": 60,
+            "draft_token_ids": [
+              105172
+            ],
+            "emitted_token_ids": [
+              105172,
+              32804
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.15271090000169352,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "estimated_speedup_sufficient",
+              "received_rounds": 11,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 10,
+              "window_rounds": 6,
+              "estimated_speedup": 1.1401810970332047,
+              "target_seconds_per_token": 0.08194936666647361,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 12,
+            "prefix_length": 60,
+            "drafted": 1,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "correction",
+            "draft_cache_start": 58,
+            "target_cache_start": 59,
+            "draft_removed": 0,
+            "target_removed": 1,
+            "draft_cache_end": 60,
+            "target_cache_end": 60,
+            "confirmed_length": 61,
+            "draft_token_ids": [
+              19793
+            ],
+            "emitted_token_ids": [
+              101884
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.14814550000301097,
+            "controller_after": {
+              "selected_draft_length": 0,
+              "fallback": true,
+              "reason": "insufficient_estimated_speedup",
+              "received_rounds": 12,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 11,
+              "window_rounds": 6,
+              "estimated_speedup": 1.0341527537616684,
+              "target_seconds_per_token": 0.08194936666647361,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 13,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 61,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 60,
+            "target_cache_start": 60,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 60,
+            "target_cache_end": 61,
+            "confirmed_length": 62,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              48443
+            ]
+          },
+          {
+            "round": 14,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 62,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 60,
+            "target_cache_start": 61,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 60,
+            "target_cache_end": 62,
+            "confirmed_length": 63,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              73594
+            ]
+          },
+          {
+            "round": 15,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 63,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 60,
+            "target_cache_start": 62,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 60,
+            "target_cache_end": 63,
+            "confirmed_length": 64,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              12669
+            ]
+          },
+          {
+            "round": 16,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 64,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 60,
+            "target_cache_start": 63,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 60,
+            "target_cache_end": 64,
+            "confirmed_length": 65,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              198
+            ]
+          },
+          {
+            "round": 17,
+            "mode": "target_only",
+            "selected_draft_length": 0,
+            "prefix_length": 65,
+            "drafted": 0,
+            "accepted": 0,
+            "emitted": 1,
+            "extra_kind": "target_only",
+            "draft_cache_start": 60,
+            "target_cache_start": 64,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 60,
+            "target_cache_end": 65,
+            "confirmed_length": 66,
+            "draft_token_ids": [],
+            "emitted_token_ids": [
+              750
+            ]
+          }
+        ],
+        "controller_final": {
+          "selected_draft_length": 0,
+          "fallback": true,
+          "reason": "insufficient_estimated_speedup",
+          "received_rounds": 12,
+          "skipped_rounds": 1,
+          "skip_initial_rounds": 1,
+          "observed_rounds": 11,
+          "window_rounds": 6,
+          "estimated_speedup": 1.0341527537616684,
+          "target_seconds_per_token": 0.08194936666647361,
+          "min_speedup": 1.05
+        },
+        "note": "Calibration emits useful output; its time is part of request latency, not an extra cost to add twice.",
+        "calibration_token_ids": [
+          103942,
+          6313,
+          105048,
+          37029
+        ],
+        "handoff_target_cache_length": 37,
+        "handoff_confirmed_length": 38,
+        "final_target_cache_length": 65,
+        "stop_reason": "length_limit"
+      },
+      "passed": true,
+      "speculative_rounds": 12,
+      "target_only_steps": 5
+    },
+    {
+      "name": "arithmetic",
+      "prompt": "计算 17 + 25，只输出结果。",
+      "input_tokens": 34,
+      "output_match": true,
+      "reference_token_ids": [
+        59151,
+        20412,
+        220,
+        19,
+        17,
+        1773,
+        151645
+      ],
+      "actual_token_ids": [
+        59151,
+        20412,
+        220,
+        19,
+        17,
+        1773,
+        151645
+      ],
+      "diagnostics": {
+        "prompt_tokens": 34,
+        "max_new_tokens": 32,
+        "requested_calibration_decode_steps": 3,
+        "calibration_steps": [
+          {
+            "step": 1,
+            "kind": "prefill_and_first_token",
+            "seconds": 0.11595939999824623,
+            "token_id": 59151,
+            "cache_before": 0,
+            "cache_after": 34,
+            "confirmed_length": 35
+          },
+          {
+            "step": 2,
+            "kind": "decode",
+            "seconds": 0.08988079999835463,
+            "token_id": 20412,
+            "cache_before": 34,
+            "cache_after": 35,
+            "confirmed_length": 36
+          },
+          {
+            "step": 3,
+            "kind": "decode",
+            "seconds": 0.08699540000088746,
+            "token_id": 220,
+            "cache_before": 35,
+            "cache_after": 36,
+            "confirmed_length": 37
+          },
+          {
+            "step": 4,
+            "kind": "decode",
+            "seconds": 0.08437769999727607,
+            "token_id": 19,
+            "cache_before": 36,
+            "cache_after": 37,
+            "confirmed_length": 38
+          }
+        ],
+        "calibration_generated_tokens": 4,
+        "calibration_decode_seconds_per_token": 0.08708463333217271,
+        "calibration_wall_seconds": 0.3773150999986683,
+        "continuation_started": true,
+        "continuation_trace": [
+          {
+            "round": 1,
+            "prefix_length": 38,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 0,
+            "target_cache_start": 37,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 38,
+            "target_cache_end": 39,
+            "confirmed_length": 40,
+            "draft_token_ids": [
+              17
+            ],
+            "emitted_token_ids": [
+              17,
+              1773
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.16729960000520805,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "probing",
+              "received_rounds": 1,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 0,
+              "window_rounds": 0,
+              "estimated_speedup": null,
+              "target_seconds_per_token": 0.08708463333217271,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 2,
+            "prefix_length": 40,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 1,
+            "extra_kind": null,
+            "draft_cache_start": 38,
+            "target_cache_start": 39,
+            "draft_removed": 0,
+            "target_removed": 1,
+            "draft_cache_end": 40,
+            "target_cache_end": 40,
+            "confirmed_length": 41,
+            "draft_token_ids": [
+              151645
+            ],
+            "emitted_token_ids": [
+              151645
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.06364289999328321,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "probing",
+              "received_rounds": 2,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 1,
+              "window_rounds": 1,
+              "estimated_speedup": 1.3683322623790481,
+              "target_seconds_per_token": 0.08708463333217271,
+              "min_speedup": 1.05
+            }
+          }
+        ],
+        "controller_final": {
+          "selected_draft_length": 1,
+          "fallback": false,
+          "reason": "probing",
+          "received_rounds": 2,
+          "skipped_rounds": 1,
+          "skip_initial_rounds": 1,
+          "observed_rounds": 1,
+          "window_rounds": 1,
+          "estimated_speedup": 1.3683322623790481,
+          "target_seconds_per_token": 0.08708463333217271,
+          "min_speedup": 1.05
+        },
+        "note": "Calibration emits useful output; its time is part of request latency, not an extra cost to add twice.",
+        "calibration_token_ids": [
+          59151,
+          20412,
+          220,
+          19
+        ],
+        "handoff_target_cache_length": 37,
+        "handoff_confirmed_length": 38,
+        "final_target_cache_length": 40,
+        "stop_reason": "eos"
+      },
+      "passed": true,
+      "speculative_rounds": 2,
+      "target_only_steps": 0
+    },
+    {
+      "name": "longer_context",
+      "prompt": "项目记录：第一天配置 Python 环境；第二天验证 GPU；第三天加载语言模型；第四天实现贪心解码；第五天加入 KV 缓存。请根据记录回答：第三天和第五天分别完成了什么？",
+      "input_tokens": 72,
+      "output_match": true,
+      "reference_token_ids": [
+        99749,
+        35727,
+        105236,
+        58814,
+        102064,
+        104949,
+        108530,
+        8997,
+        102320,
+        35727,
+        105236,
+        101963,
+        84648,
+        84238,
+        241,
+        24360,
+        108530,
+        1773,
+        151645
+      ],
+      "actual_token_ids": [
+        99749,
+        35727,
+        105236,
+        58814,
+        102064,
+        104949,
+        108530,
+        8997,
+        102320,
+        35727,
+        105236,
+        101963,
+        84648,
+        84238,
+        241,
+        24360,
+        108530,
+        1773,
+        151645
+      ],
+      "diagnostics": {
+        "prompt_tokens": 72,
+        "max_new_tokens": 32,
+        "requested_calibration_decode_steps": 3,
+        "calibration_steps": [
+          {
+            "step": 1,
+            "kind": "prefill_and_first_token",
+            "seconds": 0.041971799997554626,
+            "token_id": 99749,
+            "cache_before": 0,
+            "cache_after": 72,
+            "confirmed_length": 73
+          },
+          {
+            "step": 2,
+            "kind": "decode",
+            "seconds": 0.03572559999884106,
+            "token_id": 35727,
+            "cache_before": 72,
+            "cache_after": 73,
+            "confirmed_length": 74
+          },
+          {
+            "step": 3,
+            "kind": "decode",
+            "seconds": 0.03560290000314126,
+            "token_id": 105236,
+            "cache_before": 73,
+            "cache_after": 74,
+            "confirmed_length": 75
+          },
+          {
+            "step": 4,
+            "kind": "decode",
+            "seconds": 0.03536480000184383,
+            "token_id": 58814,
+            "cache_before": 74,
+            "cache_after": 75,
+            "confirmed_length": 76
+          }
+        ],
+        "calibration_generated_tokens": 4,
+        "calibration_decode_seconds_per_token": 0.035564433334608715,
+        "calibration_wall_seconds": 0.1487092000024859,
+        "continuation_started": true,
+        "continuation_trace": [
+          {
+            "round": 1,
+            "prefix_length": 76,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 0,
+            "target_cache_start": 75,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 76,
+            "target_cache_end": 77,
+            "confirmed_length": 78,
+            "draft_token_ids": [
+              102064
+            ],
+            "emitted_token_ids": [
+              102064,
+              104949
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.07099690000177361,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "probing",
+              "received_rounds": 1,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 0,
+              "window_rounds": 0,
+              "estimated_speedup": null,
+              "target_seconds_per_token": 0.035564433334608715,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 2,
+            "prefix_length": 78,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 76,
+            "target_cache_start": 77,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 78,
+            "target_cache_end": 79,
+            "confirmed_length": 80,
+            "draft_token_ids": [
+              108530
+            ],
+            "emitted_token_ids": [
+              108530,
+              8997
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.06332739999925252,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "probing",
+              "received_rounds": 2,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 1,
+              "window_rounds": 1,
+              "estimated_speedup": 1.1231925938860112,
+              "target_seconds_per_token": 0.035564433334608715,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 3,
+            "prefix_length": 80,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 78,
+            "target_cache_start": 79,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 80,
+            "target_cache_end": 81,
+            "confirmed_length": 82,
+            "draft_token_ids": [
+              102320
+            ],
+            "emitted_token_ids": [
+              102320,
+              35727
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.06365290000394452,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "probing",
+              "received_rounds": 3,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 2,
+              "window_rounds": 2,
+              "estimated_speedup": 1.1203134134574668,
+              "target_seconds_per_token": 0.035564433334608715,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 4,
+            "prefix_length": 82,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 80,
+            "target_cache_start": 81,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 82,
+            "target_cache_end": 83,
+            "confirmed_length": 84,
+            "draft_token_ids": [
+              105236
+            ],
+            "emitted_token_ids": [
+              105236,
+              101963
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.0634277999997721,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "estimated_speedup_sufficient",
+              "received_rounds": 4,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 3,
+              "window_rounds": 3,
+              "estimated_speedup": 1.120680265200508,
+              "target_seconds_per_token": 0.035564433334608715,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 5,
+            "prefix_length": 84,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 82,
+            "target_cache_start": 83,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 84,
+            "target_cache_end": 85,
+            "confirmed_length": 86,
+            "draft_token_ids": [
+              84648
+            ],
+            "emitted_token_ids": [
+              84648,
+              84238
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.06355679999978747,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "estimated_speedup_sufficient",
+              "received_rounds": 5,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 4,
+              "window_rounds": 4,
+              "estimated_speedup": 1.1202944449165277,
+              "target_seconds_per_token": 0.035564433334608715,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 6,
+            "prefix_length": 86,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 84,
+            "target_cache_start": 85,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 86,
+            "target_cache_end": 87,
+            "confirmed_length": 88,
+            "draft_token_ids": [
+              241
+            ],
+            "emitted_token_ids": [
+              241,
+              24360
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.06338580000010552,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "estimated_speedup_sufficient",
+              "received_rounds": 6,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 5,
+              "window_rounds": 5,
+              "estimated_speedup": 1.1206666106073806,
+              "target_seconds_per_token": 0.035564433334608715,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 7,
+            "prefix_length": 88,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 2,
+            "extra_kind": "bonus",
+            "draft_cache_start": 86,
+            "target_cache_start": 87,
+            "draft_removed": 0,
+            "target_removed": 0,
+            "draft_cache_end": 88,
+            "target_cache_end": 89,
+            "confirmed_length": 90,
+            "draft_token_ids": [
+              108530
+            ],
+            "emitted_token_ids": [
+              108530,
+              1773
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.061741000004985835,
+            "controller_after": {
+              "selected_draft_length": 1,
+              "fallback": false,
+              "reason": "estimated_speedup_sufficient",
+              "received_rounds": 7,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 6,
+              "window_rounds": 6,
+              "estimated_speedup": 1.125778274772224,
+              "target_seconds_per_token": 0.035564433334608715,
+              "min_speedup": 1.05
+            }
+          },
+          {
+            "round": 8,
+            "prefix_length": 90,
+            "drafted": 1,
+            "accepted": 1,
+            "emitted": 1,
+            "extra_kind": null,
+            "draft_cache_start": 88,
+            "target_cache_start": 89,
+            "draft_removed": 0,
+            "target_removed": 1,
+            "draft_cache_end": 90,
+            "target_cache_end": 90,
+            "confirmed_length": 91,
+            "draft_token_ids": [
+              151645
+            ],
+            "emitted_token_ids": [
+              151645
+            ],
+            "mode": "speculative",
+            "selected_draft_length": 1,
+            "adaptive_round_seconds": 0.06296400000428548,
+            "controller_after": {
+              "selected_draft_length": 0,
+              "fallback": true,
+              "reason": "insufficient_estimated_speedup",
+              "received_rounds": 8,
+              "skipped_rounds": 1,
+              "skip_initial_rounds": 1,
+              "observed_rounds": 7,
+              "window_rounds": 6,
+              "estimated_speedup": 1.03295361521014,
+              "target_seconds_per_token": 0.035564433334608715,
+              "min_speedup": 1.05
+            }
+          }
+        ],
+        "controller_final": {
+          "selected_draft_length": 0,
+          "fallback": true,
+          "reason": "insufficient_estimated_speedup",
+          "received_rounds": 8,
+          "skipped_rounds": 1,
+          "skip_initial_rounds": 1,
+          "observed_rounds": 7,
+          "window_rounds": 6,
+          "estimated_speedup": 1.03295361521014,
+          "target_seconds_per_token": 0.035564433334608715,
+          "min_speedup": 1.05
+        },
+        "note": "Calibration emits useful output; its time is part of request latency, not an extra cost to add twice.",
+        "calibration_token_ids": [
+          99749,
+          35727,
+          105236,
+          58814
+        ],
+        "handoff_target_cache_length": 75,
+        "handoff_confirmed_length": 76,
+        "final_target_cache_length": 90,
+        "stop_reason": "eos"
+      },
+      "passed": true,
+      "speculative_rounds": 8,
+      "target_only_steps": 0
+    }
+  ],
+  "passed_cases": 5
+}

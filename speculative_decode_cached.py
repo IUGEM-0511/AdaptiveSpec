@@ -65,6 +65,7 @@ def speculative_greedy_cached(
     profile=False,
     draft_logits_to_keep=1,
     controller=None,
+    initial_target_cache=None,
 ):
     """单条、无 padding 输入的缓存版贪心推测解码。"""
     if input_ids.shape[0] != 1 or input_ids.shape[1] == 0:
@@ -85,8 +86,15 @@ def speculative_greedy_cached(
     ids = input_ids.clone()
     prompt_length = ids.shape[1]
 
+    if initial_target_cache is not None:
+        if initial_target_cache.get_seq_length() != prompt_length - 1:
+            raise ValueError("接入的目标缓存长度必须等于已确认序列长度减一")
     draft_cache = DynamicCache(config=draft.config)
-    target_cache = DynamicCache(config=target.config)
+    # 调用者保证缓存来自同一目标模型和 input_ids 的正确前缀。
+    target_cache = (
+        DynamicCache(config=target.config)
+        if initial_target_cache is None else initial_target_cache
+    )
     rounds = []
     target_only = False
 
