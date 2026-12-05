@@ -319,3 +319,26 @@ tensor([[14., 32.],
 
 原始记录：
 results/speculative_cached_first_run.json
+
+## 双模型缓存边界测试
+
+运行全部推测解码单元测试：
+
+    .\.venv\Scripts\python.exe -m unittest -v test_speculative_decode test_speculative_cached
+
+当前共 14 项通过：
+- 无缓存推测解码：9 项。
+- 双模型缓存推测解码：5 项。
+
+缓存版测试用 token 列表模拟缓存，直接调用实际的缓存版解码函数，
+检查缓存内容、裁剪操作、下一轮输入及最终输出。
+
+覆盖：
+- 部分拒绝后的双缓存清理。
+- 零接受后补算纠正 token。
+- 全接受并添加 bonus 后，小模型补算两个 token。
+- 接受 EOS 后保留有效缓存前缀。
+- 达到长度上限时不额外输出 bonus。
+
+模拟测试不验证真实模型的浮点数值误差或 GPU 性能。
+真实 DynamicCache 的裁剪与续算另由 check_cache_crop.py 验证。
