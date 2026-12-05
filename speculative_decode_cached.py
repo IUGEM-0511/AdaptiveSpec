@@ -63,6 +63,8 @@ def speculative_greedy_cached(
     draft_length=4,
     verbose=True,
     profile=False,
+    draft_logits_to_keep=1,
+    controller=None,
 ):
     """单条、无 padding 输入的缓存版贪心推测解码。"""
     if input_ids.shape[0] != 1 or input_ids.shape[1] == 0:
@@ -74,23 +76,78 @@ def speculative_greedy_cached(
     if profile and input_ids.device.type != "cuda":
         raise ValueError("当前阶段计时仅支持 CUDA 输入")
 
+    if draft_logits_to_keep not in (0, 1):
+        raise ValueError('draft_logits_to_keep must be 0 or 1')
+
+    if controller is not None and profile:
+        raise ValueError("自适应计时与分阶段 profile 请分开运行")
+
     ids = input_ids.clone()
     prompt_length = ids.shape[1]
 
     draft_cache = DynamicCache(config=draft.config)
     target_cache = DynamicCache(config=target.config)
     rounds = []
+    target_only = False
 
     while ids.shape[1] - prompt_length < max_new_tokens:
         prefix_length = ids.shape[1]
         remaining = max_new_tokens - (prefix_length - prompt_length)
-        limit = min(draft_length, remaining)
+        selected_length = draft_length
+        if controller is not None:
+            selected_length = (
+                0 if target_only else controller.choose_draft_length()
+            )
+            if type(selected_length) is not int or selected_length < 0:
+                raise ValueError("控制器必须返回非负整数草稿长度")
+            target_only = selected_length == 0
+        limit = min(selected_length, remaining)
 
         assert draft_cache.get_seq_length() < prefix_length
         assert target_cache.get_seq_length() < prefix_length
 
         draft_cache_start = draft_cache.get_seq_length()
         target_cache_start = target_cache.get_seq_length()
+
+        # 一旦回退，本请求内只调用目标模型，不再补算小模型缓存。
+        if target_only:
+            predictions, _ = forward_pending(
+                target, ids, target_cache, last_logits_only=True
+            )
+            token = predictions[:, -1:]
+            token_id = token.item()
+            ids = torch.cat([ids, token], dim=1)
+            assert target_cache.get_seq_length() == ids.shape[1] - 1
+            rounds.append({
+                "round": len(rounds) + 1,
+                "mode": "target_only",
+                "selected_draft_length": 0,
+                "prefix_length": prefix_length,
+                "drafted": 0,
+                "accepted": 0,
+                "emitted": 1,
+                "extra_kind": "target_only",
+                "draft_cache_start": draft_cache_start,
+                "target_cache_start": target_cache_start,
+                "draft_removed": 0,
+                "target_removed": 0,
+                "draft_cache_end": draft_cache.get_seq_length(),
+                "target_cache_end": target_cache.get_seq_length(),
+                "confirmed_length": ids.shape[1],
+                "draft_token_ids": [],
+                "emitted_token_ids": [token_id],
+            })
+            if verbose:
+                print(f"第 {len(rounds)} 轮：目标模型续算，输出 1 token")
+            if token_id in eos_ids:
+                break
+            continue
+
+        # 只在启用控制器时计时；固定长度基线保持原有路径。
+        if controller is not None:
+            if input_ids.device.type == "cuda":
+                torch.cuda.synchronize(input_ids.device)
+            adaptive_started = time.perf_counter()
 
         # 阶段一：起草。
         if profile:
@@ -101,12 +158,12 @@ def speculative_greedy_cached(
         draft_tokens = []
 
         for _ in range(limit):
-            # 小模型只需要最后一个位置的预测。
+            # 两种模式均补算整个后缀，仅改变 logits 的位置范围。
             predictions, _ = forward_pending(
                 draft,
                 proposed,
                 draft_cache,
-                last_logits_only=True,
+                last_logits_only=(draft_logits_to_keep == 1),
             )
 
             token = predictions[:, -1:]
@@ -222,6 +279,16 @@ def speculative_greedy_cached(
             }
 
         rounds.append(record)
+
+        if controller is not None:
+            if input_ids.device.type == "cuda":
+                torch.cuda.synchronize(input_ids.device)
+            elapsed = time.perf_counter() - adaptive_started
+            controller.observe(elapsed, len(emitted))
+            record["mode"] = "speculative"
+            record["selected_draft_length"] = selected_length
+            record["adaptive_round_seconds"] = elapsed
+            record["controller_after"] = controller.snapshot()
 
         if verbose:
             print(
