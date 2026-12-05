@@ -63,6 +63,7 @@ def speculative_greedy_cached(
     draft_length=4,
     verbose=True,
     profile=False,
+    draft_logits_to_keep=1,
 ):
     """单条、无 padding 输入的缓存版贪心推测解码。"""
     if input_ids.shape[0] != 1 or input_ids.shape[1] == 0:
@@ -73,6 +74,9 @@ def speculative_greedy_cached(
 
     if profile and input_ids.device.type != "cuda":
         raise ValueError("当前阶段计时仅支持 CUDA 输入")
+
+    if draft_logits_to_keep not in (0, 1):
+        raise ValueError('draft_logits_to_keep must be 0 or 1')
 
     ids = input_ids.clone()
     prompt_length = ids.shape[1]
@@ -101,12 +105,12 @@ def speculative_greedy_cached(
         draft_tokens = []
 
         for _ in range(limit):
-            # 小模型只需要最后一个位置的预测。
+            # 两种模式均补算整个后缀，仅改变 logits 的位置范围。
             predictions, _ = forward_pending(
                 draft,
                 proposed,
                 draft_cache,
-                last_logits_only=True,
+                last_logits_only=(draft_logits_to_keep == 1),
             )
 
             token = predictions[:, -1:]
