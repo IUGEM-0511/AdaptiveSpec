@@ -413,3 +413,29 @@ results/speculative_cached_validation.json
 
 原始测量：
 results/speculative_benchmark_20261205T004805_417280Z.json
+
+## 推测解码阶段耗时诊断
+
+运行：
+
+    .\.venv\Scripts\python.exe profile_speculative.py
+
+选取 chinese 和 longer_context 两条提示，
+测试草稿长度 1、2、4，每组预热 3 次、测量 3 次。
+
+诊断在阶段边界同步 GPU，记录：
+- draft：起草前向计算、token 选择和草稿拼接。
+- verify：目标验证和验证结果提取。
+- accept_and_cache：接受判断、结果拼接、缓存裁剪和本轮记录构造。
+- other：未包含在上述阶段内的调用开销。
+
+观察：
+- 长度 4 时，起草阶段约占诊断总耗时的 75%～79%。
+- 起草长度增加所增加的成本，超过了验证阶段节省的成本。
+- 接受与缓存处理在本次测量中约占 0.1%～0.3%，不是优先优化对象。
+- 这些阶段包含 Python 和同步开销，不能直接解释为纯 GPU 内核耗时。
+- 额外同步改变执行节奏，因此诊断结果不代替正式性能评测。
+- 全部输出检查通过；原有 14 项单元测试通过。
+
+原始记录：
+results/speculative_profile_20261205T010601_965037Z.json
