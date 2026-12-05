@@ -21,6 +21,7 @@ class AdaptiveDraftController:
         min_probe_rounds=3,
         window_size=6,
         min_speedup=1.05,
+        skip_initial_rounds=0,
     ):
         if (
             not math.isfinite(target_seconds_per_token)
@@ -46,6 +47,11 @@ class AdaptiveDraftController:
         if not math.isfinite(min_speedup) or min_speedup < 1.0:
             raise ValueError("最低速度比必须为有限数且不小于 1")
 
+        if type(skip_initial_rounds) is not int or skip_initial_rounds < 0:
+            raise ValueError("跳过轮数必须为非负整数")
+
+        self.skip_initial_rounds = skip_initial_rounds
+        self._received_rounds = 0
         self.target_seconds_per_token = float(
             target_seconds_per_token
         )
@@ -80,6 +86,11 @@ class AdaptiveDraftController:
             or emitted_tokens < 1
         ):
             raise ValueError("实际输出 token 数必须为正整数")
+
+        self._received_rounds += 1
+        # 首轮仍属于实际生成耗时，只是不用于后续解码成本估计。
+        if self._received_rounds <= self.skip_initial_rounds:
+            return
 
         self._samples.append(
             (float(round_seconds), emitted_tokens)
@@ -129,6 +140,8 @@ class AdaptiveDraftController:
         """返回可保存到 JSON 的控制器状态。"""
         if self._fallback:
             reason = "insufficient_estimated_speedup"
+        elif self._received_rounds < self.skip_initial_rounds:
+            reason = "waiting_for_initial_rounds"
         elif self._observed_rounds < self.min_probe_rounds:
             reason = "probing"
         else:
@@ -138,6 +151,9 @@ class AdaptiveDraftController:
             "selected_draft_length": self.choose_draft_length(),
             "fallback": self._fallback,
             "reason": reason,
+            "received_rounds": self._received_rounds,
+            "skipped_rounds": min(self._received_rounds, self.skip_initial_rounds),
+            "skip_initial_rounds": self.skip_initial_rounds,
             "observed_rounds": self._observed_rounds,
             "window_rounds": len(self._samples),
             "estimated_speedup": self.estimated_speedup(),
