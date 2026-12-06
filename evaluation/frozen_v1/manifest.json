@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-06T12:28:11.140326+00:00",
+  "base_git_commit": "70dbb0f056d5a019ae42ff8d2cf925bcad6003d4",
+  "source_hash_format": "SHA256 of UTF-8 text without BOM, LF normalized",
+  "source_sha256": {
+    "adaptive_policy.py": "045d52a13fcb56c30f43869eb1c27982f0b40f71d301975c488e78a4d05baaff",
+    "speculative_decode.py": "184e8cf757c30f542e8db6502f348a55fdd8fafa3fb7e93bf65daee7d53bde77",
+    "speculative_decode_cached.py": "60cb05dc22f8675ce64e42d1c6e4ad238d0b6c9fff48e0911af078382dac7521",
+    "online_adaptive.py": "e01f870058fd160d0517a0de7b29a9ec2d31d218ba11f45ee4a1a8a57f306a7c",
+    "delayed_adaptive.py": "4c8a78f44bf7af6a93900819b20f8bdfb140637e67faee694af96507e9c49ed2",
+    "freeze_evaluation.py": "77e6ce2e83bc20f0621008ed4f276aa2e1f4ef88cf5b2a50379a7cdfd965699d",
+    "validate_frozen_evaluation.py": "5bff50bd6cdac7a6256fe146f85abcf029e9bd8c7e25514247bd7a51e6eaf265",
+    "requirements.txt": "4dd56a80a202af3462346549ee8ef21d6683c76b822819a6d7b07b57af36b305"
+  },
+  "suite_sha256": "1371d9ef2aff10abc40472430202818906eac4d571511d5f0d4e2c644511858c",
+  "environment": {
+    "python": "3.13.16",
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.25.1",
+      "tokenizers": "0.23.3",
+      "huggingface_hub": "2.5.0",
+      "accelerate": "1.16.0",
+      "safetensors": "0.8.0",
+      "numpy": "2.5.5"
+    }
+  },
+  "models": {
+    "draft": {
+      "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    },
+    "target": {
+      "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    }
+  },
+  "system_prompt": "你是一个简洁、友好的助手。",
+  "methods": [
+    "hf_target",
+    "manual_target",
+    "spec_k1",
+    "online4",
+    "delay4_gate",
+    "delay8_gate",
+    "delay12_gate"
+  ],
+  "policy": {
+    "calibration_decode_steps": 3,
+    "draft_length": 1,
+    "min_probe_rounds": 3,
+    "window_size": 6,
+    "min_speedup": 1.05
+  },
+  "delayed_thresholds": {
+    "delay4_gate": 4,
+    "delay8_gate": 8,
+    "delay12_gate": 12
+  },
+  "min_remaining_tokens": 8,
+  "generation": {
+    "batch_size": 1,
+    "dtype": "float16",
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "repetition_penalty": 1.0,
+    "no_repeat_ngram_size": 0
+  },
+  "protocol": {
+    "stage_now": "Correctness only; no speed conclusions from validation",
+    "primary_comparison": "online4 versus manual_target; HF is a second baseline",
+    "secondary_comparisons": "Fixed k=1 and all three delayed variants; report all, do not select best per prompt",
+    "future_timing": {
+      "warmup_rounds_per_method_case": 1,
+      "measurement_rounds_per_method_case": 7,
+      "independent_runs": 3,
+      "order": "Rotate all seven methods; fresh caches and controller for every request"
+    },
+    "aggregation": "Equal weight per prompt; show task and response-intent strata and actual output lengths; include every predefined case and every run",
+    "limits": "Authored evaluation set, not a public benchmark. Intent is not observed length. EOS and cap hits must be reported. Equality is not answer-quality evaluation.",
+    "change_rule": "Do not tune on evaluation results. Preserve failures. Bug fixes require a new version and disclosure; reused prompts are no longer unseen."
+  },
+  "manifest_sha256": "3eab3ff999cfe413285395ee0382a96050a3318d2f1ef4f48bed7900161b7ccb"
+}

@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "suite_id": "independent_v1",
+  "provenance": "Newly authored project evaluation prompts; not a public benchmark or training-contamination guarantee.",
+  "cases": [
+    {
+      "id": "eval_01",
+      "task": "explain",
+      "response_intent": "short",
+      "language": "zh",
+      "max_new_tokens": 32,
+      "prompt": "只用一句话解释为什么金属勺摸起来通常比木勺凉。"
+    },
+    {
+      "id": "eval_02",
+      "task": "explain",
+      "response_intent": "short",
+      "language": "en",
+      "max_new_tokens": 32,
+      "prompt": "In one sentence, explain why a shadow changes length during the day."
+    },
+    {
+      "id": "eval_03",
+      "task": "explain",
+      "response_intent": "medium",
+      "language": "zh",
+      "max_new_tokens": 64,
+      "prompt": "向初学者解释编程中的栈和队列有什么区别，分别给出一个生活例子，写成三个要点。"
+    },
+    {
+      "id": "eval_04",
+      "task": "explain",
+      "response_intent": "medium",
+      "language": "en",
+      "max_new_tokens": 64,
+      "prompt": "Explain the difference between weather and climate to a school student. Include one example of each in a short paragraph."
+    },
+    {
+      "id": "eval_05",
+      "task": "explain",
+      "response_intent": "long",
+      "language": "zh",
+      "max_new_tokens": 128,
+      "prompt": "写一段面向初学者的解释：为什么备份文件不能只保存在同一块硬盘上？请依次说明常见故障、另一份副本的作用、异地保存的价值，以及如何检查备份可用。"
+    },
+    {
+      "id": "eval_06",
+      "task": "explain",
+      "response_intent": "long",
+      "language": "en",
+      "max_new_tokens": 128,
+      "prompt": "Explain how a library book reservation system might work. Discuss available copies, waiting lists, notifications, cancellations, and one fairness issue. Use clearly labeled steps."
+    },
+    {
+      "id": "eval_07",
+      "task": "code",
+      "response_intent": "short",
+      "language": "zh",
+      "max_new_tokens": 32,
+      "prompt": "只输出一行 Python 表达式：从整数列表 nums 中取出所有奇数。"
+    },
+    {
+      "id": "eval_08",
+      "task": "code",
+      "response_intent": "short",
+      "language": "en",
+      "max_new_tokens": 32,
+      "prompt": "Output only a Python expression that joins the strings in parts using a comma."
+    },
+    {
+      "id": "eval_09",
+      "task": "code",
+      "response_intent": "medium",
+      "language": "zh",
+      "max_new_tokens": 64,
+      "prompt": "写一个 Python 函数 count_words(text)，按空白分词并返回每个单词出现次数的字典。只输出函数代码，不需要忽略大小写。"
+    },
+    {
+      "id": "eval_10",
+      "task": "code",
+      "response_intent": "medium",
+      "language": "en",
+      "max_new_tokens": 64,
+      "prompt": "Write a Python function unique_in_order(items) that removes duplicates while preserving first occurrence order. Assume items are hashable. Output only the function."
+    },
+    {
+      "id": "eval_11",
+      "task": "code",
+      "response_intent": "long",
+      "language": "zh",
+      "max_new_tokens": 128,
+      "prompt": "实现 Python 函数 merge_sorted(a, b)，用双指针合并两个升序整数列表，不调用 sorted。给出函数、一个包含重复元素的示例，并简要说明时间复杂度。"
+    },
+    {
+      "id": "eval_12",
+      "task": "code",
+      "response_intent": "long",
+      "language": "en",
+      "max_new_tokens": 128,
+      "prompt": "Implement a Python function is_balanced(text) for parentheses (), ignoring other characters. Include two passing examples, two failing examples, and explain why checking only the total counts is insufficient."
+    },
+    {
+      "id": "eval_13",
+      "task": "reasoning",
+      "response_intent": "short",
+      "language": "zh",
+      "max_new_tokens": 32,
+      "prompt": "一个盒子原有 36 支铅笔，取走 9 支后又放入 5 支。现在有几支？只输出数字。"
+    },
+    {
+      "id": "eval_14",
+      "task": "reasoning",
+      "response_intent": "short",
+      "language": "en",
+      "max_new_tokens": 32,
+      "prompt": "A train leaves at 09:20 and the journey takes 45 minutes. Output only its arrival time in HH:MM format."
+    },
+    {
+      "id": "eval_15",
+      "task": "reasoning",
+      "response_intent": "medium",
+      "language": "zh",
+      "max_new_tokens": 64,
+      "prompt": "三本笔记本每本 8 元，两支笔每支 3 元。用 50 元付款，应找回多少元？用两步列式说明。"
+    },
+    {
+      "id": "eval_16",
+      "task": "reasoning",
+      "response_intent": "medium",
+      "language": "en",
+      "max_new_tokens": 64,
+      "prompt": "A rectangular garden is 12 meters long and 7 meters wide. A fence surrounds it except for a 2-meter gate. Show how many meters of fencing are needed."
+    },
+    {
+      "id": "eval_17",
+      "task": "reasoning",
+      "response_intent": "long",
+      "language": "zh",
+      "max_new_tokens": 128,
+      "prompt": "一个水箱最初有 120 升水，每分钟流入 8 升，同时流出 3 升。请分步骤计算 10 分钟后的水量，并解释为什么不能只计算流入量。最后说明如果流出速度改为每分钟 10 升，水量如何变化。"
+    },
+    {
+      "id": "eval_18",
+      "task": "reasoning",
+      "response_intent": "long",
+      "language": "en",
+      "max_new_tokens": 128,
+      "prompt": "Three people share a bill of 84 dollars equally. One person pays the entire bill, and the other two each transfer 20 dollars to that person. Explain step by step how much each still owes and check that the final payments add up to the bill."
+    },
+    {
+      "id": "eval_19",
+      "task": "extract",
+      "response_intent": "short",
+      "language": "zh",
+      "max_new_tokens": 32,
+      "prompt": "订单记录：编号 A17，收件人林青，配送方式自提，状态已备货。只输出配送方式。"
+    },
+    {
+      "id": "eval_20",
+      "task": "extract",
+      "response_intent": "short",
+      "language": "en",
+      "max_new_tokens": 32,
+      "prompt": "Record: product=desk lamp; color=green; quantity=3; status=packed. Output only the color."
+    },
+    {
+      "id": "eval_21",
+      "task": "extract",
+      "response_intent": "medium",
+      "language": "zh",
+      "max_new_tokens": 64,
+      "prompt": "会议安排：周一上午讨论预算，负责人王岚；周二下午检查设备，负责人赵明；周四上午整理文档，负责人陈雨。请只用 JSON 对象列出检查设备的时间和负责人，键名为 time 和 owner。"
+    },
+    {
+      "id": "eval_22",
+      "task": "extract",
+      "response_intent": "medium",
+      "language": "en",
+      "max_new_tokens": 64,
+      "prompt": "Schedule: Monday—inventory check by Alex; Wednesday—customer survey by Sam; Friday—report review by Jordan. Return only a JSON object with day and owner for the customer survey."
+    },
+    {
+      "id": "eval_23",
+      "task": "extract",
+      "response_intent": "long",
+      "language": "zh",
+      "max_new_tokens": 128,
+      "prompt": "仓库记录：周一收到 40 个蓝色杯子和 25 个白色杯子；周二售出 12 个蓝色杯子；周三收到 10 个白色杯子；周四发现 3 个白色杯子破损并移出库存；周五售出 8 个白色杯子。请分别整理两种颜色的入库、售出、损耗和剩余数量，并说明计算过程。不要补充记录中没有发生的事件。"
+    },
+    {
+      "id": "eval_24",
+      "task": "extract",
+      "response_intent": "long",
+      "language": "en",
+      "max_new_tokens": 128,
+      "prompt": "Project log: On Monday the team drafted a survey. On Tuesday Maya tested it with five volunteers and found two unclear questions. On Wednesday Leo revised those questions. On Thursday Maya tested the revision and reported no unclear questions. On Friday the team approved publication. Summarize the sequence, identify who revised the questions, and distinguish testing from approval."
+    }
+  ]
+}
