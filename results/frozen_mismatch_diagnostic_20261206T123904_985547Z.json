@@ -1,0 +1,274 @@
+{
+  "diagnostic_revision": 2,
+  "planned_capture_round": 32,
+  "created_at_utc": "2026-12-06T12:39:04.986170+00:00",
+  "manifest_sha256": "3eab3ff999cfe413285395ee0382a96050a3318d2f1ef4f48bed7900161b7ccb",
+  "source_report": "frozen_validation_20261206T122957_720399Z.json",
+  "case_id": "eval_03",
+  "difference_new_token_1based": 53,
+  "reference_token": 39165,
+  "previous_spec_token": 113223,
+  "attention_implementation": "sdpa",
+  "note": "Diagnostic only. Changes no frozen strategy and makes no automatic numerical-error conclusion.",
+  "comparisons": {
+    "A_actual_spec_block": {
+      "argmax_token": 113223,
+      "argmax_text": "最后一个",
+      "top1_top2_margin": 0.015625,
+      "reference_token_score": 20.703125,
+      "previous_spec_token_score": 20.71875,
+      "reference_minus_previous_spec": -0.015625,
+      "top5": [
+        {
+          "id": 113223,
+          "text": "最后一个",
+          "logit": 20.71875
+        },
+        {
+          "id": 104044,
+          "text": "最近",
+          "logit": 20.703125
+        },
+        {
+          "id": 39165,
+          "text": "当",
+          "logit": 20.703125
+        },
+        {
+          "id": 100161,
+          "text": "最后",
+          "logit": 20.359375
+        },
+        {
+          "id": 105684,
+          "text": "当你",
+          "logit": 20.3125
+        }
+      ],
+      "max_abs_diff_vs_A": 0.0
+    },
+    "B_same_cache_prefix_all_logits": {
+      "argmax_token": 113223,
+      "argmax_text": "最后一个",
+      "top1_top2_margin": 0.015625,
+      "reference_token_score": 20.71875,
+      "previous_spec_token_score": 20.734375,
+      "reference_minus_previous_spec": -0.015625,
+      "top5": [
+        {
+          "id": 113223,
+          "text": "最后一个",
+          "logit": 20.734375
+        },
+        {
+          "id": 39165,
+          "text": "当",
+          "logit": 20.71875
+        },
+        {
+          "id": 104044,
+          "text": "最近",
+          "logit": 20.703125
+        },
+        {
+          "id": 100161,
+          "text": "最后",
+          "logit": 20.375
+        },
+        {
+          "id": 105684,
+          "text": "当你",
+          "logit": 20.328125
+        }
+      ],
+      "max_abs_diff_vs_A": 0.03125
+    },
+    "C_same_cache_prefix_last_logits": {
+      "argmax_token": 113223,
+      "argmax_text": "最后一个",
+      "top1_top2_margin": 0.015625,
+      "reference_token_score": 20.71875,
+      "previous_spec_token_score": 20.734375,
+      "reference_minus_previous_spec": -0.015625,
+      "top5": [
+        {
+          "id": 113223,
+          "text": "最后一个",
+          "logit": 20.734375
+        },
+        {
+          "id": 39165,
+          "text": "当",
+          "logit": 20.71875
+        },
+        {
+          "id": 104044,
+          "text": "最近",
+          "logit": 20.703125
+        },
+        {
+          "id": 100161,
+          "text": "最后",
+          "logit": 20.375
+        },
+        {
+          "id": 105684,
+          "text": "当你",
+          "logit": 20.328125
+        }
+      ],
+      "max_abs_diff_vs_A": 0.03125
+    },
+    "D_fresh_sequential_reference_prefix": {
+      "argmax_token": 39165,
+      "argmax_text": "当",
+      "top1_top2_margin": 0.0,
+      "reference_token_score": 20.71875,
+      "previous_spec_token_score": 20.71875,
+      "reference_minus_previous_spec": 0.0,
+      "top5": [
+        {
+          "id": 39165,
+          "text": "当",
+          "logit": 20.71875
+        },
+        {
+          "id": 113223,
+          "text": "最后一个",
+          "logit": 20.71875
+        },
+        {
+          "id": 104044,
+          "text": "最近",
+          "logit": 20.703125
+        },
+        {
+          "id": 100161,
+          "text": "最后",
+          "logit": 20.375
+        },
+        {
+          "id": 105684,
+          "text": "当你",
+          "logit": 20.3125
+        }
+      ],
+      "max_abs_diff_vs_A": 0.0234375
+    },
+    "E_fresh_full_reference_prefix": {
+      "argmax_token": 113223,
+      "argmax_text": "最后一个",
+      "top1_top2_margin": 0.015625,
+      "reference_token_score": 20.71875,
+      "previous_spec_token_score": 20.734375,
+      "reference_minus_previous_spec": -0.015625,
+      "top5": [
+        {
+          "id": 113223,
+          "text": "最后一个",
+          "logit": 20.734375
+        },
+        {
+          "id": 104044,
+          "text": "最近",
+          "logit": 20.71875
+        },
+        {
+          "id": 39165,
+          "text": "当",
+          "logit": 20.71875
+        },
+        {
+          "id": 100161,
+          "text": "最后",
+          "logit": 20.375
+        },
+        {
+          "id": 105684,
+          "text": "当你",
+          "logit": 20.328125
+        }
+      ],
+      "max_abs_diff_vs_A": 0.03125
+    }
+  },
+  "complete": true,
+  "replay_token_ids": [
+    103642,
+    33108,
+    82166,
+    31118,
+    100132,
+    20074,
+    100166,
+    3837,
+    104017,
+    18493,
+    110569,
+    15946,
+    101103,
+    100789,
+    106736,
+    3837,
+    77288,
+    104017,
+    9370,
+    37029,
+    102122,
+    33108,
+    40090,
+    75768,
+    115742,
+    3407,
+    16,
+    13,
+    3070,
+    103642,
+    334,
+    5122,
+    103642,
+    101158,
+    33447,
+    41299,
+    60726,
+    20221,
+    9909,
+    43,
+    25997,
+    3837,
+    5842,
+    758,
+    5512,
+    4371,
+    7552,
+    105918,
+    100166,
+    1773,
+    109883,
+    3837,
+    113223,
+    114731,
+    105918,
+    44063,
+    101140,
+    99250,
+    28606,
+    1773,
+    103642,
+    102119,
+    100751,
+    85106
+  ],
+  "reproduced_entire_previous_spec_output": true,
+  "replay_matches_reference": false,
+  "actual_first_difference": 53,
+  "actual_emitting_round": 32,
+  "capture": {
+    "target_call": 32,
+    "cache_before_length": 96,
+    "block_input_tokens": 2,
+    "prefix_matches_reference": true
+  },
+  "captured_argmax_matches_emitted": true,
+  "replay_round_count": 39
+}
