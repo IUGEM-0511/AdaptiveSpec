@@ -1,0 +1,331 @@
+{
+  "dtype": "fp16",
+  "case_id": "eval_03",
+  "complete": true,
+  "created_at_utc": "2026-12-06T12:47:08.433837+00:00",
+  "manifest_sha256": "3eab3ff999cfe413285395ee0382a96050a3318d2f1ef4f48bed7900161b7ccb",
+  "source_report": "frozen_validation_20261206T122957_720399Z.json",
+  "position_1based": 53,
+  "reference_token": 39165,
+  "previous_spec_token": 113223,
+  "trials": [
+    {
+      "repeat": 1,
+      "mode": "sequential",
+      "forward_calls": 53,
+      "cache_length": 97,
+      "argmax_token": 39165,
+      "argmax_text": "当",
+      "top1_top2_margin": 0.0,
+      "reference_score": 20.71875,
+      "spec_score": 20.71875,
+      "reference_minus_spec": 0.0,
+      "top5": [
+        {
+          "id": 39165,
+          "text": "当",
+          "logit": 20.71875
+        },
+        {
+          "id": 113223,
+          "text": "最后一个",
+          "logit": 20.71875
+        },
+        {
+          "id": 104044,
+          "text": "最近",
+          "logit": 20.703125
+        },
+        {
+          "id": 100161,
+          "text": "最后",
+          "logit": 20.375
+        },
+        {
+          "id": 105684,
+          "text": "当你",
+          "logit": 20.3125
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "mode": "full",
+      "forward_calls": 1,
+      "cache_length": 97,
+      "argmax_token": 113223,
+      "argmax_text": "最后一个",
+      "top1_top2_margin": 0.015625,
+      "reference_score": 20.71875,
+      "spec_score": 20.734375,
+      "reference_minus_spec": -0.015625,
+      "top5": [
+        {
+          "id": 113223,
+          "text": "最后一个",
+          "logit": 20.734375
+        },
+        {
+          "id": 39165,
+          "text": "当",
+          "logit": 20.71875
+        },
+        {
+          "id": 104044,
+          "text": "最近",
+          "logit": 20.71875
+        },
+        {
+          "id": 100161,
+          "text": "最后",
+          "logit": 20.375
+        },
+        {
+          "id": 105684,
+          "text": "当你",
+          "logit": 20.328125
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "mode": "full",
+      "forward_calls": 1,
+      "cache_length": 97,
+      "argmax_token": 113223,
+      "argmax_text": "最后一个",
+      "top1_top2_margin": 0.015625,
+      "reference_score": 20.71875,
+      "spec_score": 20.734375,
+      "reference_minus_spec": -0.015625,
+      "top5": [
+        {
+          "id": 113223,
+          "text": "最后一个",
+          "logit": 20.734375
+        },
+        {
+          "id": 39165,
+          "text": "当",
+          "logit": 20.71875
+        },
+        {
+          "id": 104044,
+          "text": "最近",
+          "logit": 20.71875
+        },
+        {
+          "id": 100161,
+          "text": "最后",
+          "logit": 20.375
+        },
+        {
+          "id": 105684,
+          "text": "当你",
+          "logit": 20.328125
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "mode": "sequential",
+      "forward_calls": 53,
+      "cache_length": 97,
+      "argmax_token": 39165,
+      "argmax_text": "当",
+      "top1_top2_margin": 0.0,
+      "reference_score": 20.71875,
+      "spec_score": 20.71875,
+      "reference_minus_spec": 0.0,
+      "top5": [
+        {
+          "id": 39165,
+          "text": "当",
+          "logit": 20.71875
+        },
+        {
+          "id": 113223,
+          "text": "最后一个",
+          "logit": 20.71875
+        },
+        {
+          "id": 104044,
+          "text": "最近",
+          "logit": 20.703125
+        },
+        {
+          "id": 100161,
+          "text": "最后",
+          "logit": 20.375
+        },
+        {
+          "id": 105684,
+          "text": "当你",
+          "logit": 20.3125
+        }
+      ]
+    }
+  ],
+  "scope": "Only target model; teacher-forced identical reference prefix. Diagnostic, not speed benchmark or a new frozen evaluation.",
+  "parameter_dtypes": [
+    "torch.float16"
+  ],
+  "comparison_identity": {
+    "manifest_sha256": "3eab3ff999cfe413285395ee0382a96050a3318d2f1ef4f48bed7900161b7ccb",
+    "model": {
+      "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    },
+    "prefix_token_ids": [
+      151644,
+      8948,
+      198,
+      56568,
+      101909,
+      110485,
+      5373,
+      97815,
+      99692,
+      110498,
+      1773,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      69041,
+      84607,
+      102569,
+      104136,
+      110569,
+      101047,
+      103642,
+      33108,
+      82166,
+      31118,
+      104139,
+      102665,
+      3837,
+      101127,
+      107485,
+      46944,
+      99424,
+      103358,
+      3837,
+      61443,
+      12857,
+      101124,
+      108164,
+      1773,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      103642,
+      33108,
+      82166,
+      31118,
+      100132,
+      20074,
+      100166,
+      3837,
+      104017,
+      18493,
+      110569,
+      15946,
+      101103,
+      100789,
+      106736,
+      3837,
+      77288,
+      104017,
+      9370,
+      37029,
+      102122,
+      33108,
+      40090,
+      75768,
+      115742,
+      3407,
+      16,
+      13,
+      3070,
+      103642,
+      334,
+      5122,
+      103642,
+      101158,
+      33447,
+      41299,
+      60726,
+      20221,
+      9909,
+      43,
+      25997,
+      3837,
+      5842,
+      758,
+      5512,
+      4371,
+      7552,
+      105918,
+      100166,
+      1773,
+      109883,
+      3837
+    ],
+    "prefix_sha256": "d113744b230fb93e0ddc75bddfb46b75b5b2b8a630fe7bd18c1ca836dac05399",
+    "prompt_tokens": 45,
+    "position_1based": 53,
+    "reference_token": 39165,
+    "previous_spec_token": 113223,
+    "environment": {
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu128",
+        "transformers": "5.25.1",
+        "tokenizers": "0.23.3",
+        "huggingface_hub": "2.5.0",
+        "accelerate": "1.16.0",
+        "safetensors": "0.8.0",
+        "numpy": "2.5.5"
+      }
+    },
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "cuda_runtime": "12.8",
+    "float32_matmul_precision": "highest",
+    "attention_implementation": "sdpa",
+    "sdpa_backend_policy": "automatic dispatch; concrete kernels may differ by dtype or input shape",
+    "logits_to_keep": 1,
+    "repeats": 2,
+    "script_sha256": "5d2a2a305cb422a7da7fade66197235e6c4af7880462b81e73e2611e45462a22"
+  },
+  "within_dtype": [
+    {
+      "repeat": 1,
+      "same_argmax": false,
+      "max_abs_logit_difference": 0.025390625,
+      "mean_abs_logit_difference": 0.003852515248581767
+    },
+    {
+      "repeat": 2,
+      "same_argmax": false,
+      "max_abs_logit_difference": 0.025390625,
+      "mean_abs_logit_difference": 0.003852515248581767
+    }
+  ],
+  "repeatability": {
+    "sequential": {
+      "exact_logits_equal": true,
+      "max_abs_difference": 0.0
+    },
+    "full": {
+      "exact_logits_equal": true,
+      "max_abs_difference": 0.0
+    }
+  },
+  "vectors_file": "target_precision_fp16_20261206T124708_433516Z.npz",
+  "vectors_sha256": "1da60274824756c1909661ec87b1e1878a9d5642edd5ba560c5c6fcb61560aa9",
+  "peak_allocated_gib": 2.8929104804992676
+}
