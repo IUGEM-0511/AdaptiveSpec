@@ -19,6 +19,30 @@ def first_difference(left, right):
     return None if len(left) == len(right) else min(len(left), len(right)) + 1
 
 
+def normalize_diagnostics(prompt_length, diagnostics, method):
+    """Adapt spec_k1 without introducing a prefill/calibration model call."""
+    require(type(prompt_length) is int and prompt_length > 0, "提示长度无效")
+    require(isinstance(diagnostics, dict), "诊断字段不是字典")
+    if method == "spec_k1":
+        require("trace" in diagnostics, "spec_k1 缺少原始 trace")
+        require(not any(k in diagnostics for k in ("calibration_steps", "continuation_trace", "calibration_token_ids")), "不能混用无校准和自适应轨迹")
+        trace = diagnostics["trace"]
+        require(isinstance(trace, list) and trace, "spec_k1 轨迹为空或格式错误")
+        require(trace[0]["prefix_length"] == prompt_length and trace[0]["target_cache_start"] == 0, "spec_k1 必须从完整提示和空目标缓存开始")
+        for index, row in enumerate(trace, 1):
+            require(row["round"] == index, "spec_k1 轮次不连续")
+            require(row.get("mode", "speculative") == "speculative", "spec_k1 不应包含校准或回退阶段")
+            require(row["drafted"] == 1, "spec_k1 草稿长度应为 1")
+        return dict(prompt_tokens=prompt_length, calibration_steps=[], calibration_token_ids=[],
+            calibration_generated_tokens=0, continuation_trace=copy.deepcopy(trace))
+    require(method in ("online4", "delay4_gate", "delay8_gate", "delay12_gate"), "不支持的方法")
+    require("trace" not in diagnostics, "自适应方法不能使用无校准 trace")
+    for key in ("prompt_tokens", "calibration_steps", "calibration_token_ids", "calibration_generated_tokens", "continuation_trace"):
+        require(key in diagnostics, f"自适应轨迹缺少字段：{key}")
+    require(diagnostics["calibration_steps"], "自适应轨迹缺少实际校准步骤")
+    return copy.deepcopy(diagnostics)
+
+
 def build_events(prompt_length, diagnostics, output_ids):
     """Normalize calibration + continuation, checking all saved accounting."""
     require(prompt_length > 0, "提示长度无效")
@@ -81,7 +105,7 @@ def main():
     parser.add_argument("--dtype", required=True, choices=["fp16", "fp32"])
     parser.add_argument("--report", required=True)
     parser.add_argument("--case", required=True)
-    parser.add_argument("--method", required=True, choices=["online4", "delay4_gate", "delay8_gate", "delay12_gate"])
+    parser.add_argument("--method", required=True, choices=["spec_k1", "online4", "delay4_gate", "delay8_gate", "delay12_gate"])
     args = parser.parse_args()
     from freeze_evaluation import ROOT, verify_bundle
     manifest, suite = verify_bundle()
@@ -101,14 +125,15 @@ def main():
     require(position == failure["first_difference_new_token_1based"], "首次分歧记录不一致")
     require(position is not None and position <= min(len(reference), len(actual)), "仅长度不一致需另外诊断")
     prompt_length = entry["input_tokens"]
-    events = build_events(prompt_length, failure["diagnostics"], actual)
+    normalized = normalize_diagnostics(prompt_length, failure["diagnostics"], args.method)
+    events = build_events(prompt_length, normalized, actual)
     selected = locate_event(events, position)
     expected_token, actual_token = reference[position - 1], actual[position - 1]
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
     path = ROOT / "results" / f"adaptive_precision_{args.case}_{args.method}_{args.dtype}_{stamp}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     result = dict(
-        schema_version=1, dtype=args.dtype, experiment="fixed_trajectory_precision_v1", created_at_utc=datetime.now(timezone.utc).isoformat(),
+        schema_version=1, trace_adapter_revision=2, dtype=args.dtype, experiment="fixed_trajectory_precision_v1", created_at_utc=datetime.now(timezone.utc).isoformat(),
         manifest_sha256=manifest["manifest_sha256"],
         source_report=str(source), source_report_sha256=hashlib.sha256(source_bytes).hexdigest(),
         script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
