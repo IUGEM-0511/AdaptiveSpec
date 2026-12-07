@@ -1,0 +1,65 @@
+{
+  "experiment": "fixed_trajectory_precision_comparison_v1",
+  "case_id": "eval_06",
+  "method": "online4",
+  "manifest_sha256": "3eab3ff999cfe413285395ee0382a96050a3318d2f1ef4f48bed7900161b7ccb",
+  "source_reports": [
+    "adaptive_precision_eval_06_online4_fp16_20261207T121131_260256Z.json",
+    "adaptive_precision_eval_06_online4_fp32_20261207T121223_038679Z.json"
+  ],
+  "source_report_hashes": [
+    "0ecca1b9224ba96380623eaa3f13439f9c0c8e7cb2f1a6812c96e3428e821afe",
+    "f01699b9fd07f7bc6604aef962e1d15f0cc848b44684db233ab22216605fe93e"
+  ],
+  "difference_new_token_1based": 55,
+  "comparisons": {
+    "A_recorded_path": {
+      "fp16_token": 95518,
+      "fp32_token": 95518,
+      "argmax_equal": true,
+      "max_abs_difference": 0.02872180938720703
+    },
+    "B_same_cache_prefix_all_logits": {
+      "fp16_token": 95518,
+      "fp32_token": 95518,
+      "argmax_equal": true,
+      "max_abs_difference": 0.02872180938720703
+    },
+    "C_same_cache_prefix_last_logits": {
+      "fp16_token": 95518,
+      "fp32_token": 95518,
+      "argmax_equal": true,
+      "max_abs_difference": 0.02872180938720703
+    },
+    "D_fresh_sequential_reference_prefix": {
+      "fp16_token": 4248,
+      "fp32_token": 95518,
+      "argmax_equal": false,
+      "max_abs_difference": 0.021642684936523438
+    },
+    "E_fresh_full_reference_prefix": {
+      "fp16_token": 4248,
+      "fp32_token": 95518,
+      "argmax_equal": false,
+      "max_abs_difference": 0.026152610778808594
+    }
+  },
+  "within_precision": {
+    "fp16": {
+      "recorded_vs_fresh_sequential_argmax_equal": false,
+      "recorded_vs_fresh_sequential_max_abs_diff": 0.0234375,
+      "recorded_vs_fresh_full_argmax_equal": false,
+      "recorded_vs_fresh_full_max_abs_diff": 0.03125,
+      "prediction_drift_calls": 0
+    },
+    "fp32": {
+      "recorded_vs_fresh_sequential_argmax_equal": true,
+      "recorded_vs_fresh_sequential_max_abs_diff": 1.239776611328125e-05,
+      "recorded_vs_fresh_full_argmax_equal": true,
+      "recorded_vs_fresh_full_max_abs_diff": 3.5762786865234375e-05,
+      "prediction_drift_calls": 0
+    }
+  },
+  "complete": true,
+  "note": "Fixed tokens and target-call order. Prediction drift is allowed; no free-generation or speed conclusion."
+}

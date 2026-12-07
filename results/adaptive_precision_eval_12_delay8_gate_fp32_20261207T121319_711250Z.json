@@ -1,0 +1,1939 @@
+{
+  "schema_version": 1,
+  "dtype": "fp32",
+  "experiment": "fixed_trajectory_precision_v1",
+  "created_at_utc": "2026-12-07T12:13:19.711670+00:00",
+  "manifest_sha256": "3eab3ff999cfe413285395ee0382a96050a3318d2f1ef4f48bed7900161b7ccb",
+  "source_report": "C:\\Users\\26018\\Documents\\AdaptiveSpec\\results\\frozen_consistency_audit_20261206T125253_870246Z.json",
+  "source_report_sha256": "0f393fe3a06ca5a1cb6c98ef28e067a7ede92d7e47c9bc8a83c7f6e28bf153b3",
+  "script_sha256": "d62e7fc6cca328ceb12b948f4cb792f0b60491748bd870034c41a85aa4797268",
+  "case_id": "eval_12",
+  "method": "delay8_gate",
+  "difference_new_token_1based": 121,
+  "reference_token": 2422,
+  "recorded_actual_token": 537,
+  "selected_event": {
+    "call": 111,
+    "stage": "target_only",
+    "round": 103,
+    "prefix_length": 177,
+    "cache_before": 176,
+    "cache_after": 177,
+    "draft_token_ids": [],
+    "emitted_token_ids": [
+      537
+    ],
+    "first_new_token": 121,
+    "last_new_token": 121
+  },
+  "verified_calls": [
+    {
+      "call": 1,
+      "stage": "calibration",
+      "round": 1,
+      "first_new_token": 1,
+      "expected": [
+        1249
+      ],
+      "observed": [
+        1249
+      ],
+      "match": true
+    },
+    {
+      "call": 2,
+      "stage": "calibration",
+      "round": 2,
+      "first_new_token": 2,
+      "expected": [
+        4211
+      ],
+      "observed": [
+        4211
+      ],
+      "match": true
+    },
+    {
+      "call": 3,
+      "stage": "calibration",
+      "round": 3,
+      "first_new_token": 3,
+      "expected": [
+        264
+      ],
+      "observed": [
+        264
+      ],
+      "match": true
+    },
+    {
+      "call": 4,
+      "stage": "calibration",
+      "round": 4,
+      "first_new_token": 4,
+      "expected": [
+        729
+      ],
+      "observed": [
+        729
+      ],
+      "match": true
+    },
+    {
+      "call": 5,
+      "stage": "calibration",
+      "round": 5,
+      "first_new_token": 5,
+      "expected": [
+        1565
+      ],
+      "observed": [
+        1565
+      ],
+      "match": true
+    },
+    {
+      "call": 6,
+      "stage": "calibration",
+      "round": 6,
+      "first_new_token": 6,
+      "expected": [
+        285
+      ],
+      "observed": [
+        285
+      ],
+      "match": true
+    },
+    {
+      "call": 7,
+      "stage": "calibration",
+      "round": 7,
+      "first_new_token": 7,
+      "expected": [
+        56441
+      ],
+      "observed": [
+        56441
+      ],
+      "match": true
+    },
+    {
+      "call": 8,
+      "stage": "calibration",
+      "round": 8,
+      "first_new_token": 8,
+      "expected": [
+        4874
+      ],
+      "observed": [
+        4874
+      ],
+      "match": true
+    },
+    {
+      "call": 9,
+      "stage": "speculative",
+      "round": 1,
+      "first_new_token": 9,
+      "expected": [
+        7235,
+        46186
+      ],
+      "observed": [
+        7235,
+        46186
+      ],
+      "match": true
+    },
+    {
+      "call": 10,
+      "stage": "speculative",
+      "round": 2,
+      "first_new_token": 11,
+      "expected": [
+        429,
+        12341
+      ],
+      "observed": [
+        429,
+        12341
+      ],
+      "match": true
+    },
+    {
+      "call": 11,
+      "stage": "speculative",
+      "round": 3,
+      "first_new_token": 13,
+      "expected": [
+        421,
+        264
+      ],
+      "observed": [
+        421,
+        264
+      ],
+      "match": true
+    },
+    {
+      "call": 12,
+      "stage": "speculative",
+      "round": 4,
+      "first_new_token": 15,
+      "expected": [
+        914,
+        315
+      ],
+      "observed": [
+        914,
+        315
+      ],
+      "match": true
+    },
+    {
+      "call": 13,
+      "stage": "speculative",
+      "round": 5,
+      "first_new_token": 17,
+      "expected": [
+        73975,
+        374
+      ],
+      "observed": [
+        73975,
+        374
+      ],
+      "match": true
+    },
+    {
+      "call": 14,
+      "stage": "speculative",
+      "round": 6,
+      "first_new_token": 19,
+      "expected": [
+        23831,
+        11
+      ],
+      "observed": [
+        23831,
+        11
+      ],
+      "match": true
+    },
+    {
+      "call": 15,
+      "stage": "speculative",
+      "round": 7,
+      "first_new_token": 21,
+      "expected": [
+        582,
+        1184
+      ],
+      "observed": [
+        582,
+        1184
+      ],
+      "match": true
+    },
+    {
+      "call": 16,
+      "stage": "speculative",
+      "round": 8,
+      "first_new_token": 23,
+      "expected": [
+        311,
+        5978
+      ],
+      "observed": [
+        311,
+        5978
+      ],
+      "match": true
+    },
+    {
+      "call": 17,
+      "stage": "speculative",
+      "round": 9,
+      "first_new_token": 25,
+      "expected": [
+        429,
+        1449
+      ],
+      "observed": [
+        429,
+        1449
+      ],
+      "match": true
+    },
+    {
+      "call": 18,
+      "stage": "speculative",
+      "round": 10,
+      "first_new_token": 27,
+      "expected": [
+        8568,
+        95356
+      ],
+      "observed": [
+        8568,
+        95356
+      ],
+      "match": true
+    },
+    {
+      "call": 19,
+      "stage": "speculative",
+      "round": 11,
+      "first_new_token": 29,
+      "expected": [
+        1565
+      ],
+      "observed": [
+        1565
+      ],
+      "match": true
+    },
+    {
+      "call": 20,
+      "stage": "target_only",
+      "round": 12,
+      "first_new_token": 30,
+      "expected": [
+        5809
+      ],
+      "observed": [
+        5809
+      ],
+      "match": true
+    },
+    {
+      "call": 21,
+      "stage": "target_only",
+      "round": 13,
+      "first_new_token": 31,
+      "expected": [
+        374
+      ],
+      "observed": [
+        374
+      ],
+      "match": true
+    },
+    {
+      "call": 22,
+      "stage": "target_only",
+      "round": 14,
+      "first_new_token": 32,
+      "expected": [
+        10277
+      ],
+      "observed": [
+        10277
+      ],
+      "match": true
+    },
+    {
+      "call": 23,
+      "stage": "target_only",
+      "round": 15,
+      "first_new_token": 33,
+      "expected": [
+        7877
+      ],
+      "observed": [
+        7877
+      ],
+      "match": true
+    },
+    {
+      "call": 24,
+      "stage": "target_only",
+      "round": 16,
+      "first_new_token": 34,
+      "expected": [
+        553
+      ],
+      "observed": [
+        553
+      ],
+      "match": true
+    },
+    {
+      "call": 25,
+      "stage": "target_only",
+      "round": 17,
+      "first_new_token": 35,
+      "expected": [
+        264
+      ],
+      "observed": [
+        264
+      ],
+      "match": true
+    },
+    {
+      "call": 26,
+      "stage": "target_only",
+      "round": 18,
+      "first_new_token": 36,
+      "expected": [
+        12159
+      ],
+      "observed": [
+        12159
+      ],
+      "match": true
+    },
+    {
+      "call": 27,
+      "stage": "target_only",
+      "round": 19,
+      "first_new_token": 37,
+      "expected": [
+        15316
+      ],
+      "observed": [
+        15316
+      ],
+      "match": true
+    },
+    {
+      "call": 28,
+      "stage": "target_only",
+      "round": 20,
+      "first_new_token": 38,
+      "expected": [
+        95356
+      ],
+      "observed": [
+        95356
+      ],
+      "match": true
+    },
+    {
+      "call": 29,
+      "stage": "target_only",
+      "round": 21,
+      "first_new_token": 39,
+      "expected": [
+        1565
+      ],
+      "observed": [
+        1565
+      ],
+      "match": true
+    },
+    {
+      "call": 30,
+      "stage": "target_only",
+      "round": 22,
+      "first_new_token": 40,
+      "expected": [
+        8
+      ],
+      "observed": [
+        8
+      ],
+      "match": true
+    },
+    {
+      "call": 31,
+      "stage": "target_only",
+      "round": 23,
+      "first_new_token": 41,
+      "expected": [
+        28587
+      ],
+      "observed": [
+        28587
+      ],
+      "match": true
+    },
+    {
+      "call": 32,
+      "stage": "target_only",
+      "round": 24,
+      "first_new_token": 42,
+      "expected": [
+        1205
+      ],
+      "observed": [
+        1205
+      ],
+      "match": true
+    },
+    {
+      "call": 33,
+      "stage": "target_only",
+      "round": 25,
+      "first_new_token": 43,
+      "expected": [
+        646
+      ],
+      "observed": [
+        646
+      ],
+      "match": true
+    },
+    {
+      "call": 34,
+      "stage": "target_only",
+      "round": 26,
+      "first_new_token": 44,
+      "expected": [
+        990
+      ],
+      "observed": [
+        990
+      ],
+      "match": true
+    },
+    {
+      "call": 35,
+      "stage": "target_only",
+      "round": 27,
+      "first_new_token": 45,
+      "expected": [
+        264
+      ],
+      "observed": [
+        264
+      ],
+      "match": true
+    },
+    {
+      "call": 36,
+      "stage": "target_only",
+      "round": 28,
+      "first_new_token": 46,
+      "expected": [
+        5611
+      ],
+      "observed": [
+        5611
+      ],
+      "match": true
+    },
+    {
+      "call": 37,
+      "stage": "target_only",
+      "round": 29,
+      "first_new_token": 47,
+      "expected": [
+        311
+      ],
+      "observed": [
+        311
+      ],
+      "match": true
+    },
+    {
+      "call": 38,
+      "stage": "target_only",
+      "round": 30,
+      "first_new_token": 48,
+      "expected": [
+        2506
+      ],
+      "observed": [
+        2506
+      ],
+      "match": true
+    },
+    {
+      "call": 39,
+      "stage": "target_only",
+      "round": 31,
+      "first_new_token": 49,
+      "expected": [
+        3754
+      ],
+      "observed": [
+        3754
+      ],
+      "match": true
+    },
+    {
+      "call": 40,
+      "stage": "target_only",
+      "round": 32,
+      "first_new_token": 50,
+      "expected": [
+        315
+      ],
+      "observed": [
+        315
+      ],
+      "match": true
+    },
+    {
+      "call": 41,
+      "stage": "target_only",
+      "round": 33,
+      "first_new_token": 51,
+      "expected": [
+        279
+      ],
+      "observed": [
+        279
+      ],
+      "match": true
+    },
+    {
+      "call": 42,
+      "stage": "target_only",
+      "round": 34,
+      "first_new_token": 52,
+      "expected": [
+        8568
+      ],
+      "observed": [
+        8568
+      ],
+      "match": true
+    },
+    {
+      "call": 43,
+      "stage": "target_only",
+      "round": 35,
+      "first_new_token": 53,
+      "expected": [
+        73975
+      ],
+      "observed": [
+        73975
+      ],
+      "match": true
+    },
+    {
+      "call": 44,
+      "stage": "target_only",
+      "round": 36,
+      "first_new_token": 54,
+      "expected": [
+        323
+      ],
+      "observed": [
+        323
+      ],
+      "match": true
+    },
+    {
+      "call": 45,
+      "stage": "target_only",
+      "round": 37,
+      "first_new_token": 55,
+      "expected": [
+        5978
+      ],
+      "observed": [
+        5978
+      ],
+      "match": true
+    },
+    {
+      "call": 46,
+      "stage": "target_only",
+      "round": 38,
+      "first_new_token": 56,
+      "expected": [
+        807
+      ],
+      "observed": [
+        807
+      ],
+      "match": true
+    },
+    {
+      "call": 47,
+      "stage": "target_only",
+      "round": 39,
+      "first_new_token": 57,
+      "expected": [
+        525
+      ],
+      "observed": [
+        525
+      ],
+      "match": true
+    },
+    {
+      "call": 48,
+      "stage": "target_only",
+      "round": 40,
+      "first_new_token": 58,
+      "expected": [
+        7877
+      ],
+      "observed": [
+        7877
+      ],
+      "match": true
+    },
+    {
+      "call": 49,
+      "stage": "target_only",
+      "round": 41,
+      "first_new_token": 59,
+      "expected": [
+        304
+      ],
+      "observed": [
+        304
+      ],
+      "match": true
+    },
+    {
+      "call": 50,
+      "stage": "target_only",
+      "round": 42,
+      "first_new_token": 60,
+      "expected": [
+        279
+      ],
+      "observed": [
+        279
+      ],
+      "match": true
+    },
+    {
+      "call": 51,
+      "stage": "target_only",
+      "round": 43,
+      "first_new_token": 61,
+      "expected": [
+        4396
+      ],
+      "observed": [
+        4396
+      ],
+      "match": true
+    },
+    {
+      "call": 52,
+      "stage": "target_only",
+      "round": 44,
+      "first_new_token": 62,
+      "expected": [
+        1973
+      ],
+      "observed": [
+        1973
+      ],
+      "match": true
+    },
+    {
+      "call": 53,
+      "stage": "target_only",
+      "round": 45,
+      "first_new_token": 63,
+      "expected": [
+        382
+      ],
+      "observed": [
+        382
+      ],
+      "match": true
+    },
+    {
+      "call": 54,
+      "stage": "target_only",
+      "round": 46,
+      "first_new_token": 64,
+      "expected": [
+        8420
+      ],
+      "observed": [
+        8420
+      ],
+      "match": true
+    },
+    {
+      "call": 55,
+      "stage": "target_only",
+      "round": 47,
+      "first_new_token": 65,
+      "expected": [
+        594
+      ],
+      "observed": [
+        594
+      ],
+      "match": true
+    },
+    {
+      "call": 56,
+      "stage": "target_only",
+      "round": 48,
+      "first_new_token": 66,
+      "expected": [
+        264
+      ],
+      "observed": [
+        264
+      ],
+      "match": true
+    },
+    {
+      "call": 57,
+      "stage": "target_only",
+      "round": 49,
+      "first_new_token": 67,
+      "expected": [
+        13027
+      ],
+      "observed": [
+        13027
+      ],
+      "match": true
+    },
+    {
+      "call": 58,
+      "stage": "target_only",
+      "round": 50,
+      "first_new_token": 68,
+      "expected": [
+        8129
+      ],
+      "observed": [
+        8129
+      ],
+      "match": true
+    },
+    {
+      "call": 59,
+      "stage": "target_only",
+      "round": 51,
+      "first_new_token": 69,
+      "expected": [
+        1447
+      ],
+      "observed": [
+        1447
+      ],
+      "match": true
+    },
+    {
+      "call": 60,
+      "stage": "target_only",
+      "round": 52,
+      "first_new_token": 70,
+      "expected": [
+        73594
+      ],
+      "observed": [
+        73594
+      ],
+      "match": true
+    },
+    {
+      "call": 61,
+      "stage": "target_only",
+      "round": 53,
+      "first_new_token": 71,
+      "expected": [
+        12669
+      ],
+      "observed": [
+        12669
+      ],
+      "match": true
+    },
+    {
+      "call": 62,
+      "stage": "target_only",
+      "round": 54,
+      "first_new_token": 72,
+      "expected": [
+        198
+      ],
+      "observed": [
+        198
+      ],
+      "match": true
+    },
+    {
+      "call": 63,
+      "stage": "target_only",
+      "round": 55,
+      "first_new_token": 73,
+      "expected": [
+        750
+      ],
+      "observed": [
+        750
+      ],
+      "match": true
+    },
+    {
+      "call": 64,
+      "stage": "target_only",
+      "round": 56,
+      "first_new_token": 74,
+      "expected": [
+        374
+      ],
+      "observed": [
+        374
+      ],
+      "match": true
+    },
+    {
+      "call": 65,
+      "stage": "target_only",
+      "round": 57,
+      "first_new_token": 75,
+      "expected": [
+        56441
+      ],
+      "observed": [
+        56441
+      ],
+      "match": true
+    },
+    {
+      "call": 66,
+      "stage": "target_only",
+      "round": 58,
+      "first_new_token": 76,
+      "expected": [
+        4874
+      ],
+      "observed": [
+        4874
+      ],
+      "match": true
+    },
+    {
+      "call": 67,
+      "stage": "target_only",
+      "round": 59,
+      "first_new_token": 77,
+      "expected": [
+        7235
+      ],
+      "observed": [
+        7235
+      ],
+      "match": true
+    },
+    {
+      "call": 68,
+      "stage": "target_only",
+      "round": 60,
+      "first_new_token": 78,
+      "expected": [
+        982
+      ],
+      "observed": [
+        982
+      ],
+      "match": true
+    },
+    {
+      "call": 69,
+      "stage": "target_only",
+      "round": 61,
+      "first_new_token": 79,
+      "expected": [
+        262
+      ],
+      "observed": [
+        262
+      ],
+      "match": true
+    },
+    {
+      "call": 70,
+      "stage": "target_only",
+      "round": 62,
+      "first_new_token": 80,
+      "expected": [
+        5611
+      ],
+      "observed": [
+        5611
+      ],
+      "match": true
+    },
+    {
+      "call": 71,
+      "stage": "target_only",
+      "round": 63,
+      "first_new_token": 81,
+      "expected": [
+        284
+      ],
+      "observed": [
+        284
+      ],
+      "match": true
+    },
+    {
+      "call": 72,
+      "stage": "target_only",
+      "round": 64,
+      "first_new_token": 82,
+      "expected": [
+        4167
+      ],
+      "observed": [
+        4167
+      ],
+      "match": true
+    },
+    {
+      "call": 73,
+      "stage": "target_only",
+      "round": 65,
+      "first_new_token": 83,
+      "expected": [
+        262
+      ],
+      "observed": [
+        262
+      ],
+      "match": true
+    },
+    {
+      "call": 74,
+      "stage": "target_only",
+      "round": 66,
+      "first_new_token": 84,
+      "expected": [
+        369
+      ],
+      "observed": [
+        369
+      ],
+      "match": true
+    },
+    {
+      "call": 75,
+      "stage": "target_only",
+      "round": 67,
+      "first_new_token": 85,
+      "expected": [
+        1161
+      ],
+      "observed": [
+        1161
+      ],
+      "match": true
+    },
+    {
+      "call": 76,
+      "stage": "target_only",
+      "round": 68,
+      "first_new_token": 86,
+      "expected": [
+        304
+      ],
+      "observed": [
+        304
+      ],
+      "match": true
+    },
+    {
+      "call": 77,
+      "stage": "target_only",
+      "round": 69,
+      "first_new_token": 87,
+      "expected": [
+        1467
+      ],
+      "observed": [
+        1467
+      ],
+      "match": true
+    },
+    {
+      "call": 78,
+      "stage": "target_only",
+      "round": 70,
+      "first_new_token": 88,
+      "expected": [
+        510
+      ],
+      "observed": [
+        510
+      ],
+      "match": true
+    },
+    {
+      "call": 79,
+      "stage": "target_only",
+      "round": 71,
+      "first_new_token": 89,
+      "expected": [
+        286
+      ],
+      "observed": [
+        286
+      ],
+      "match": true
+    },
+    {
+      "call": 80,
+      "stage": "target_only",
+      "round": 72,
+      "first_new_token": 90,
+      "expected": [
+        421
+      ],
+      "observed": [
+        421
+      ],
+      "match": true
+    },
+    {
+      "call": 81,
+      "stage": "target_only",
+      "round": 73,
+      "first_new_token": 91,
+      "expected": [
+        1161
+      ],
+      "observed": [
+        1161
+      ],
+      "match": true
+    },
+    {
+      "call": 82,
+      "stage": "target_only",
+      "round": 74,
+      "first_new_token": 92,
+      "expected": [
+        621
+      ],
+      "observed": [
+        621
+      ],
+      "match": true
+    },
+    {
+      "call": 83,
+      "stage": "target_only",
+      "round": 75,
+      "first_new_token": 93,
+      "expected": [
+        37880
+      ],
+      "observed": [
+        37880
+      ],
+      "match": true
+    },
+    {
+      "call": 84,
+      "stage": "target_only",
+      "round": 76,
+      "first_new_token": 94,
+      "expected": [
+        510
+      ],
+      "observed": [
+        510
+      ],
+      "match": true
+    },
+    {
+      "call": 85,
+      "stage": "target_only",
+      "round": 77,
+      "first_new_token": 95,
+      "expected": [
+        310
+      ],
+      "observed": [
+        310
+      ],
+      "match": true
+    },
+    {
+      "call": 86,
+      "stage": "target_only",
+      "round": 78,
+      "first_new_token": 96,
+      "expected": [
+        5611
+      ],
+      "observed": [
+        5611
+      ],
+      "match": true
+    },
+    {
+      "call": 87,
+      "stage": "target_only",
+      "round": 79,
+      "first_new_token": 97,
+      "expected": [
+        2057
+      ],
+      "observed": [
+        2057
+      ],
+      "match": true
+    },
+    {
+      "call": 88,
+      "stage": "target_only",
+      "round": 80,
+      "first_new_token": 98,
+      "expected": [
+        6933
+      ],
+      "observed": [
+        6933
+      ],
+      "match": true
+    },
+    {
+      "call": 89,
+      "stage": "target_only",
+      "round": 81,
+      "first_new_token": 99,
+      "expected": [
+        340
+      ],
+      "observed": [
+        340
+      ],
+      "match": true
+    },
+    {
+      "call": 90,
+      "stage": "target_only",
+      "round": 82,
+      "first_new_token": 100,
+      "expected": [
+        286
+      ],
+      "observed": [
+        286
+      ],
+      "match": true
+    },
+    {
+      "call": 91,
+      "stage": "target_only",
+      "round": 83,
+      "first_new_token": 101,
+      "expected": [
+        4409
+      ],
+      "observed": [
+        4409
+      ],
+      "match": true
+    },
+    {
+      "call": 92,
+      "stage": "target_only",
+      "round": 84,
+      "first_new_token": 102,
+      "expected": [
+        1161
+      ],
+      "observed": [
+        1161
+      ],
+      "match": true
+    },
+    {
+      "call": 93,
+      "stage": "target_only",
+      "round": 85,
+      "first_new_token": 103,
+      "expected": [
+        621
+      ],
+      "observed": [
+        621
+      ],
+      "match": true
+    },
+    {
+      "call": 94,
+      "stage": "target_only",
+      "round": 86,
+      "first_new_token": 104,
+      "expected": [
+        16667
+      ],
+      "observed": [
+        16667
+      ],
+      "match": true
+    },
+    {
+      "call": 95,
+      "stage": "target_only",
+      "round": 87,
+      "first_new_token": 105,
+      "expected": [
+        3646
+      ],
+      "observed": [
+        3646
+      ],
+      "match": true
+    },
+    {
+      "call": 96,
+      "stage": "target_only",
+      "round": 88,
+      "first_new_token": 106,
+      "expected": [
+        310
+      ],
+      "observed": [
+        310
+      ],
+      "match": true
+    },
+    {
+      "call": 97,
+      "stage": "target_only",
+      "round": 89,
+      "first_new_token": 107,
+      "expected": [
+        421
+      ],
+      "observed": [
+        421
+      ],
+      "match": true
+    },
+    {
+      "call": 98,
+      "stage": "target_only",
+      "round": 90,
+      "first_new_token": 108,
+      "expected": [
+        537
+      ],
+      "observed": [
+        537
+      ],
+      "match": true
+    },
+    {
+      "call": 99,
+      "stage": "target_only",
+      "round": 91,
+      "first_new_token": 109,
+      "expected": [
+        5611
+      ],
+      "observed": [
+        5611
+      ],
+      "match": true
+    },
+    {
+      "call": 100,
+      "stage": "target_only",
+      "round": 92,
+      "first_new_token": 110,
+      "expected": [
+        510
+      ],
+      "observed": [
+        510
+      ],
+      "match": true
+    },
+    {
+      "call": 101,
+      "stage": "target_only",
+      "round": 93,
+      "first_new_token": 111,
+      "expected": [
+        394
+      ],
+      "observed": [
+        394
+      ],
+      "match": true
+    },
+    {
+      "call": 102,
+      "stage": "target_only",
+      "round": 94,
+      "first_new_token": 112,
+      "expected": [
+        470
+      ],
+      "observed": [
+        470
+      ],
+      "match": true
+    },
+    {
+      "call": 103,
+      "stage": "target_only",
+      "round": 95,
+      "first_new_token": 113,
+      "expected": [
+        3557
+      ],
+      "observed": [
+        3557
+      ],
+      "match": true
+    },
+    {
+      "call": 104,
+      "stage": "target_only",
+      "round": 96,
+      "first_new_token": 114,
+      "expected": [
+        198
+      ],
+      "observed": [
+        198
+      ],
+      "match": true
+    },
+    {
+      "call": 105,
+      "stage": "target_only",
+      "round": 97,
+      "first_new_token": 115,
+      "expected": [
+        310
+      ],
+      "observed": [
+        310
+      ],
+      "match": true
+    },
+    {
+      "call": 106,
+      "stage": "target_only",
+      "round": 98,
+      "first_new_token": 116,
+      "expected": [
+        5611
+      ],
+      "observed": [
+        5611
+      ],
+      "match": true
+    },
+    {
+      "call": 107,
+      "stage": "target_only",
+      "round": 99,
+      "first_new_token": 117,
+      "expected": [
+        8288
+      ],
+      "observed": [
+        8288
+      ],
+      "match": true
+    },
+    {
+      "call": 108,
+      "stage": "target_only",
+      "round": 100,
+      "first_new_token": 118,
+      "expected": [
+        741
+      ],
+      "observed": [
+        741
+      ],
+      "match": true
+    },
+    {
+      "call": 109,
+      "stage": "target_only",
+      "round": 101,
+      "first_new_token": 119,
+      "expected": [
+        262
+      ],
+      "observed": [
+        262
+      ],
+      "match": true
+    },
+    {
+      "call": 110,
+      "stage": "target_only",
+      "round": 102,
+      "first_new_token": 120,
+      "expected": [
+        470
+      ],
+      "observed": [
+        470
+      ],
+      "match": true
+    },
+    {
+      "call": 111,
+      "stage": "target_only",
+      "round": 103,
+      "first_new_token": 121,
+      "expected": [
+        537
+      ],
+      "observed": [
+        2422
+      ],
+      "match": false
+    }
+  ],
+  "comparisons": {
+    "A_recorded_path": {
+      "argmax_token": 2422,
+      "argmax_text": " len",
+      "top1_top2_margin": 0.047908782958984375,
+      "reference_minus_actual": 0.047908782958984375,
+      "top5": [
+        {
+          "id": 2422,
+          "text": " len",
+          "logit": 35.784481048583984
+        },
+        {
+          "id": 537,
+          "text": " not",
+          "logit": 35.736572265625
+        },
+        {
+          "id": 3007,
+          "text": " True",
+          "logit": 31.800935745239258
+        },
+        {
+          "id": 5611,
+          "text": " stack",
+          "logit": 29.896699905395508
+        },
+        {
+          "id": 3557,
+          "text": " False",
+          "logit": 26.97214698791504
+        }
+      ],
+      "max_abs_diff_vs_A": 0.0
+    },
+    "B_same_cache_prefix_all_logits": {
+      "argmax_token": 2422,
+      "argmax_text": " len",
+      "top1_top2_margin": 0.047908782958984375,
+      "reference_minus_actual": 0.047908782958984375,
+      "top5": [
+        {
+          "id": 2422,
+          "text": " len",
+          "logit": 35.784481048583984
+        },
+        {
+          "id": 537,
+          "text": " not",
+          "logit": 35.736572265625
+        },
+        {
+          "id": 3007,
+          "text": " True",
+          "logit": 31.800935745239258
+        },
+        {
+          "id": 5611,
+          "text": " stack",
+          "logit": 29.896699905395508
+        },
+        {
+          "id": 3557,
+          "text": " False",
+          "logit": 26.97214698791504
+        }
+      ],
+      "max_abs_diff_vs_A": 0.0
+    },
+    "C_same_cache_prefix_last_logits": {
+      "argmax_token": 2422,
+      "argmax_text": " len",
+      "top1_top2_margin": 0.047908782958984375,
+      "reference_minus_actual": 0.047908782958984375,
+      "top5": [
+        {
+          "id": 2422,
+          "text": " len",
+          "logit": 35.784481048583984
+        },
+        {
+          "id": 537,
+          "text": " not",
+          "logit": 35.736572265625
+        },
+        {
+          "id": 3007,
+          "text": " True",
+          "logit": 31.800935745239258
+        },
+        {
+          "id": 5611,
+          "text": " stack",
+          "logit": 29.896699905395508
+        },
+        {
+          "id": 3557,
+          "text": " False",
+          "logit": 26.97214698791504
+        }
+      ],
+      "max_abs_diff_vs_A": 0.0
+    },
+    "D_fresh_sequential_reference_prefix": {
+      "argmax_token": 2422,
+      "argmax_text": " len",
+      "top1_top2_margin": 0.047901153564453125,
+      "reference_minus_actual": 0.047901153564453125,
+      "top5": [
+        {
+          "id": 2422,
+          "text": " len",
+          "logit": 35.78447723388672
+        },
+        {
+          "id": 537,
+          "text": " not",
+          "logit": 35.736576080322266
+        },
+        {
+          "id": 3007,
+          "text": " True",
+          "logit": 31.800935745239258
+        },
+        {
+          "id": 5611,
+          "text": " stack",
+          "logit": 29.896699905395508
+        },
+        {
+          "id": 3557,
+          "text": " False",
+          "logit": 26.972150802612305
+        }
+      ],
+      "max_abs_diff_vs_A": 1.71661376953125e-05
+    },
+    "E_fresh_full_reference_prefix": {
+      "argmax_token": 2422,
+      "argmax_text": " len",
+      "top1_top2_margin": 0.047908782958984375,
+      "reference_minus_actual": 0.047908782958984375,
+      "top5": [
+        {
+          "id": 2422,
+          "text": " len",
+          "logit": 35.78446960449219
+        },
+        {
+          "id": 537,
+          "text": " not",
+          "logit": 35.7365608215332
+        },
+        {
+          "id": 3007,
+          "text": " True",
+          "logit": 31.800922393798828
+        },
+        {
+          "id": 5611,
+          "text": " stack",
+          "logit": 29.896705627441406
+        },
+        {
+          "id": 3557,
+          "text": " False",
+          "logit": 26.972135543823242
+        }
+      ],
+      "max_abs_diff_vs_A": 3.600120544433594e-05
+    }
+  },
+  "complete": true,
+  "event_plan_sha256": "f29bbb24fda37a77ac24672f905b0124032d2d63908dfe7384373bd1e3b932ad",
+  "replay_scope": "Teacher-forced saved tokens and target-call schedule through original first divergence; predictions never change the path. Not free generation.",
+  "note": "Diagnostic only; no automatic cause or speed conclusion. Frozen files are not changed.",
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.25.1",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "attention_implementation": "sdpa",
+    "float32_matmul_precision": "highest"
+  },
+  "prompt_token_ids": [
+    151644,
+    8948,
+    198,
+    56568,
+    101909,
+    110485,
+    5373,
+    97815,
+    99692,
+    110498,
+    1773,
+    151645,
+    198,
+    151644,
+    872,
+    198,
+    62980,
+    264,
+    13027,
+    729,
+    374,
+    56441,
+    4874,
+    7235,
+    8,
+    369,
+    73975,
+    38104,
+    30903,
+    1008,
+    5766,
+    13,
+    29734,
+    1378,
+    12299,
+    10295,
+    11,
+    1378,
+    21394,
+    10295,
+    11,
+    323,
+    10339,
+    3170,
+    13295,
+    1172,
+    279,
+    2790,
+    14579,
+    374,
+    38313,
+    13,
+    151645,
+    198,
+    151644,
+    77091,
+    198
+  ],
+  "reference_prefix_token_ids": [
+    151644,
+    8948,
+    198,
+    56568,
+    101909,
+    110485,
+    5373,
+    97815,
+    99692,
+    110498,
+    1773,
+    151645,
+    198,
+    151644,
+    872,
+    198,
+    62980,
+    264,
+    13027,
+    729,
+    374,
+    56441,
+    4874,
+    7235,
+    8,
+    369,
+    73975,
+    38104,
+    30903,
+    1008,
+    5766,
+    13,
+    29734,
+    1378,
+    12299,
+    10295,
+    11,
+    1378,
+    21394,
+    10295,
+    11,
+    323,
+    10339,
+    3170,
+    13295,
+    1172,
+    279,
+    2790,
+    14579,
+    374,
+    38313,
+    13,
+    151645,
+    198,
+    151644,
+    77091,
+    198,
+    1249,
+    4211,
+    264,
+    729,
+    1565,
+    285,
+    56441,
+    4874,
+    7235,
+    46186,
+    429,
+    12341,
+    421,
+    264,
+    914,
+    315,
+    73975,
+    374,
+    23831,
+    11,
+    582,
+    1184,
+    311,
+    5978,
+    429,
+    1449,
+    8568,
+    95356,
+    1565,
+    5809,
+    374,
+    10277,
+    7877,
+    553,
+    264,
+    12159,
+    15316,
+    95356,
+    1565,
+    8,
+    28587,
+    1205,
+    646,
+    990,
+    264,
+    5611,
+    311,
+    2506,
+    3754,
+    315,
+    279,
+    8568,
+    73975,
+    323,
+    5978,
+    807,
+    525,
+    7877,
+    304,
+    279,
+    4396,
+    1973,
+    382,
+    8420,
+    594,
+    264,
+    13027,
+    8129,
+    1447,
+    73594,
+    12669,
+    198,
+    750,
+    374,
+    56441,
+    4874,
+    7235,
+    982,
+    262,
+    5611,
+    284,
+    4167,
+    262,
+    369,
+    1161,
+    304,
+    1467,
+    510,
+    286,
+    421,
+    1161,
+    621,
+    37880,
+    510,
+    310,
+    5611,
+    2057,
+    6933,
+    340,
+    286,
+    4409,
+    1161,
+    621,
+    16667,
+    3646,
+    310,
+    421,
+    537,
+    5611,
+    510,
+    394,
+    470,
+    3557,
+    198,
+    310,
+    5611,
+    8288,
+    741,
+    262,
+    470
+  ],
+  "prefix_matches_reference": true,
+  "first_prediction_drift": {
+    "call": 111,
+    "stage": "target_only",
+    "round": 103,
+    "first_new_token": 121,
+    "expected": [
+      537
+    ],
+    "observed": [
+      2422
+    ],
+    "match": false
+  },
+  "capture": {
+    "cache_before_length": 176,
+    "pending_input_tokens": 1,
+    "logits_to_keep": 1,
+    "logits_slot": 0
+  },
+  "all_observed_predictions_match_saved_tokens": false,
+  "prediction_drift_calls": 1,
+  "D_matches_recorded_reference_token": true,
+  "logits_file": "adaptive_precision_eval_12_delay8_gate_fp32_20261207T121319_711250Z.npz"
+}
