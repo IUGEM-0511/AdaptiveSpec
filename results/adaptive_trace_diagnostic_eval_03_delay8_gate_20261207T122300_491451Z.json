@@ -1,0 +1,1045 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-07T12:23:00.491924+00:00",
+  "manifest_sha256": "3eab3ff999cfe413285395ee0382a96050a3318d2f1ef4f48bed7900161b7ccb",
+  "source_report": "C:\\Users\\26018\\Documents\\AdaptiveSpec\\results\\frozen_consistency_audit_20261206T125253_870246Z.json",
+  "source_report_sha256": "0f393fe3a06ca5a1cb6c98ef28e067a7ede92d7e47c9bc8a83c7f6e28bf153b3",
+  "script_sha256": "13e56aaee2a69a42a61dc2109354f52d499db89c7c8b097a0ce2089a2448c286",
+  "case_id": "eval_03",
+  "method": "delay8_gate",
+  "difference_new_token_1based": 53,
+  "reference_token": 39165,
+  "recorded_actual_token": 113223,
+  "selected_event": {
+    "call": 52,
+    "stage": "target_only",
+    "round": 44,
+    "prefix_length": 97,
+    "cache_before": 96,
+    "cache_after": 97,
+    "draft_token_ids": [],
+    "emitted_token_ids": [
+      113223
+    ],
+    "first_new_token": 53,
+    "last_new_token": 53
+  },
+  "verified_calls": [
+    {
+      "call": 1,
+      "stage": "calibration",
+      "round": 1,
+      "first_new_token": 1,
+      "expected": [
+        103642
+      ],
+      "observed": [
+        103642
+      ],
+      "match": true
+    },
+    {
+      "call": 2,
+      "stage": "calibration",
+      "round": 2,
+      "first_new_token": 2,
+      "expected": [
+        33108
+      ],
+      "observed": [
+        33108
+      ],
+      "match": true
+    },
+    {
+      "call": 3,
+      "stage": "calibration",
+      "round": 3,
+      "first_new_token": 3,
+      "expected": [
+        82166
+      ],
+      "observed": [
+        82166
+      ],
+      "match": true
+    },
+    {
+      "call": 4,
+      "stage": "calibration",
+      "round": 4,
+      "first_new_token": 4,
+      "expected": [
+        31118
+      ],
+      "observed": [
+        31118
+      ],
+      "match": true
+    },
+    {
+      "call": 5,
+      "stage": "calibration",
+      "round": 5,
+      "first_new_token": 5,
+      "expected": [
+        100132
+      ],
+      "observed": [
+        100132
+      ],
+      "match": true
+    },
+    {
+      "call": 6,
+      "stage": "calibration",
+      "round": 6,
+      "first_new_token": 6,
+      "expected": [
+        20074
+      ],
+      "observed": [
+        20074
+      ],
+      "match": true
+    },
+    {
+      "call": 7,
+      "stage": "calibration",
+      "round": 7,
+      "first_new_token": 7,
+      "expected": [
+        100166
+      ],
+      "observed": [
+        100166
+      ],
+      "match": true
+    },
+    {
+      "call": 8,
+      "stage": "calibration",
+      "round": 8,
+      "first_new_token": 8,
+      "expected": [
+        3837
+      ],
+      "observed": [
+        3837
+      ],
+      "match": true
+    },
+    {
+      "call": 9,
+      "stage": "speculative",
+      "round": 1,
+      "first_new_token": 9,
+      "expected": [
+        104017
+      ],
+      "observed": [
+        104017
+      ],
+      "match": true
+    },
+    {
+      "call": 10,
+      "stage": "speculative",
+      "round": 2,
+      "first_new_token": 10,
+      "expected": [
+        18493
+      ],
+      "observed": [
+        18493
+      ],
+      "match": true
+    },
+    {
+      "call": 11,
+      "stage": "speculative",
+      "round": 3,
+      "first_new_token": 11,
+      "expected": [
+        110569,
+        15946
+      ],
+      "observed": [
+        110569,
+        15946
+      ],
+      "match": true
+    },
+    {
+      "call": 12,
+      "stage": "speculative",
+      "round": 4,
+      "first_new_token": 13,
+      "expected": [
+        101103
+      ],
+      "observed": [
+        101103
+      ],
+      "match": true
+    },
+    {
+      "call": 13,
+      "stage": "target_only",
+      "round": 5,
+      "first_new_token": 14,
+      "expected": [
+        100789
+      ],
+      "observed": [
+        100789
+      ],
+      "match": true
+    },
+    {
+      "call": 14,
+      "stage": "target_only",
+      "round": 6,
+      "first_new_token": 15,
+      "expected": [
+        106736
+      ],
+      "observed": [
+        106736
+      ],
+      "match": true
+    },
+    {
+      "call": 15,
+      "stage": "target_only",
+      "round": 7,
+      "first_new_token": 16,
+      "expected": [
+        3837
+      ],
+      "observed": [
+        3837
+      ],
+      "match": true
+    },
+    {
+      "call": 16,
+      "stage": "target_only",
+      "round": 8,
+      "first_new_token": 17,
+      "expected": [
+        77288
+      ],
+      "observed": [
+        77288
+      ],
+      "match": true
+    },
+    {
+      "call": 17,
+      "stage": "target_only",
+      "round": 9,
+      "first_new_token": 18,
+      "expected": [
+        104017
+      ],
+      "observed": [
+        104017
+      ],
+      "match": true
+    },
+    {
+      "call": 18,
+      "stage": "target_only",
+      "round": 10,
+      "first_new_token": 19,
+      "expected": [
+        9370
+      ],
+      "observed": [
+        9370
+      ],
+      "match": true
+    },
+    {
+      "call": 19,
+      "stage": "target_only",
+      "round": 11,
+      "first_new_token": 20,
+      "expected": [
+        37029
+      ],
+      "observed": [
+        37029
+      ],
+      "match": true
+    },
+    {
+      "call": 20,
+      "stage": "target_only",
+      "round": 12,
+      "first_new_token": 21,
+      "expected": [
+        102122
+      ],
+      "observed": [
+        102122
+      ],
+      "match": true
+    },
+    {
+      "call": 21,
+      "stage": "target_only",
+      "round": 13,
+      "first_new_token": 22,
+      "expected": [
+        33108
+      ],
+      "observed": [
+        33108
+      ],
+      "match": true
+    },
+    {
+      "call": 22,
+      "stage": "target_only",
+      "round": 14,
+      "first_new_token": 23,
+      "expected": [
+        40090
+      ],
+      "observed": [
+        40090
+      ],
+      "match": true
+    },
+    {
+      "call": 23,
+      "stage": "target_only",
+      "round": 15,
+      "first_new_token": 24,
+      "expected": [
+        75768
+      ],
+      "observed": [
+        75768
+      ],
+      "match": true
+    },
+    {
+      "call": 24,
+      "stage": "target_only",
+      "round": 16,
+      "first_new_token": 25,
+      "expected": [
+        115742
+      ],
+      "observed": [
+        115742
+      ],
+      "match": true
+    },
+    {
+      "call": 25,
+      "stage": "target_only",
+      "round": 17,
+      "first_new_token": 26,
+      "expected": [
+        3407
+      ],
+      "observed": [
+        3407
+      ],
+      "match": true
+    },
+    {
+      "call": 26,
+      "stage": "target_only",
+      "round": 18,
+      "first_new_token": 27,
+      "expected": [
+        16
+      ],
+      "observed": [
+        16
+      ],
+      "match": true
+    },
+    {
+      "call": 27,
+      "stage": "target_only",
+      "round": 19,
+      "first_new_token": 28,
+      "expected": [
+        13
+      ],
+      "observed": [
+        13
+      ],
+      "match": true
+    },
+    {
+      "call": 28,
+      "stage": "target_only",
+      "round": 20,
+      "first_new_token": 29,
+      "expected": [
+        3070
+      ],
+      "observed": [
+        3070
+      ],
+      "match": true
+    },
+    {
+      "call": 29,
+      "stage": "target_only",
+      "round": 21,
+      "first_new_token": 30,
+      "expected": [
+        103642
+      ],
+      "observed": [
+        103642
+      ],
+      "match": true
+    },
+    {
+      "call": 30,
+      "stage": "target_only",
+      "round": 22,
+      "first_new_token": 31,
+      "expected": [
+        334
+      ],
+      "observed": [
+        334
+      ],
+      "match": true
+    },
+    {
+      "call": 31,
+      "stage": "target_only",
+      "round": 23,
+      "first_new_token": 32,
+      "expected": [
+        5122
+      ],
+      "observed": [
+        5122
+      ],
+      "match": true
+    },
+    {
+      "call": 32,
+      "stage": "target_only",
+      "round": 24,
+      "first_new_token": 33,
+      "expected": [
+        103642
+      ],
+      "observed": [
+        103642
+      ],
+      "match": true
+    },
+    {
+      "call": 33,
+      "stage": "target_only",
+      "round": 25,
+      "first_new_token": 34,
+      "expected": [
+        101158
+      ],
+      "observed": [
+        101158
+      ],
+      "match": true
+    },
+    {
+      "call": 34,
+      "stage": "target_only",
+      "round": 26,
+      "first_new_token": 35,
+      "expected": [
+        33447
+      ],
+      "observed": [
+        33447
+      ],
+      "match": true
+    },
+    {
+      "call": 35,
+      "stage": "target_only",
+      "round": 27,
+      "first_new_token": 36,
+      "expected": [
+        41299
+      ],
+      "observed": [
+        41299
+      ],
+      "match": true
+    },
+    {
+      "call": 36,
+      "stage": "target_only",
+      "round": 28,
+      "first_new_token": 37,
+      "expected": [
+        60726
+      ],
+      "observed": [
+        60726
+      ],
+      "match": true
+    },
+    {
+      "call": 37,
+      "stage": "target_only",
+      "round": 29,
+      "first_new_token": 38,
+      "expected": [
+        20221
+      ],
+      "observed": [
+        20221
+      ],
+      "match": true
+    },
+    {
+      "call": 38,
+      "stage": "target_only",
+      "round": 30,
+      "first_new_token": 39,
+      "expected": [
+        9909
+      ],
+      "observed": [
+        9909
+      ],
+      "match": true
+    },
+    {
+      "call": 39,
+      "stage": "target_only",
+      "round": 31,
+      "first_new_token": 40,
+      "expected": [
+        43
+      ],
+      "observed": [
+        43
+      ],
+      "match": true
+    },
+    {
+      "call": 40,
+      "stage": "target_only",
+      "round": 32,
+      "first_new_token": 41,
+      "expected": [
+        25997
+      ],
+      "observed": [
+        25997
+      ],
+      "match": true
+    },
+    {
+      "call": 41,
+      "stage": "target_only",
+      "round": 33,
+      "first_new_token": 42,
+      "expected": [
+        3837
+      ],
+      "observed": [
+        3837
+      ],
+      "match": true
+    },
+    {
+      "call": 42,
+      "stage": "target_only",
+      "round": 34,
+      "first_new_token": 43,
+      "expected": [
+        5842
+      ],
+      "observed": [
+        5842
+      ],
+      "match": true
+    },
+    {
+      "call": 43,
+      "stage": "target_only",
+      "round": 35,
+      "first_new_token": 44,
+      "expected": [
+        758
+      ],
+      "observed": [
+        758
+      ],
+      "match": true
+    },
+    {
+      "call": 44,
+      "stage": "target_only",
+      "round": 36,
+      "first_new_token": 45,
+      "expected": [
+        5512
+      ],
+      "observed": [
+        5512
+      ],
+      "match": true
+    },
+    {
+      "call": 45,
+      "stage": "target_only",
+      "round": 37,
+      "first_new_token": 46,
+      "expected": [
+        4371
+      ],
+      "observed": [
+        4371
+      ],
+      "match": true
+    },
+    {
+      "call": 46,
+      "stage": "target_only",
+      "round": 38,
+      "first_new_token": 47,
+      "expected": [
+        7552
+      ],
+      "observed": [
+        7552
+      ],
+      "match": true
+    },
+    {
+      "call": 47,
+      "stage": "target_only",
+      "round": 39,
+      "first_new_token": 48,
+      "expected": [
+        105918
+      ],
+      "observed": [
+        105918
+      ],
+      "match": true
+    },
+    {
+      "call": 48,
+      "stage": "target_only",
+      "round": 40,
+      "first_new_token": 49,
+      "expected": [
+        100166
+      ],
+      "observed": [
+        100166
+      ],
+      "match": true
+    },
+    {
+      "call": 49,
+      "stage": "target_only",
+      "round": 41,
+      "first_new_token": 50,
+      "expected": [
+        1773
+      ],
+      "observed": [
+        1773
+      ],
+      "match": true
+    },
+    {
+      "call": 50,
+      "stage": "target_only",
+      "round": 42,
+      "first_new_token": 51,
+      "expected": [
+        109883
+      ],
+      "observed": [
+        109883
+      ],
+      "match": true
+    },
+    {
+      "call": 51,
+      "stage": "target_only",
+      "round": 43,
+      "first_new_token": 52,
+      "expected": [
+        3837
+      ],
+      "observed": [
+        3837
+      ],
+      "match": true
+    },
+    {
+      "call": 52,
+      "stage": "target_only",
+      "round": 44,
+      "first_new_token": 53,
+      "expected": [
+        113223
+      ],
+      "observed": [
+        113223
+      ],
+      "match": true
+    }
+  ],
+  "comparisons": {
+    "A_recorded_path": {
+      "argmax_token": 113223,
+      "argmax_text": "最后一个",
+      "top1_top2_margin": 0.015625,
+      "reference_minus_actual": -0.015625,
+      "top5": [
+        {
+          "id": 113223,
+          "text": "最后一个",
+          "logit": 20.734375
+        },
+        {
+          "id": 39165,
+          "text": "当",
+          "logit": 20.71875
+        },
+        {
+          "id": 104044,
+          "text": "最近",
+          "logit": 20.703125
+        },
+        {
+          "id": 100161,
+          "text": "最后",
+          "logit": 20.375
+        },
+        {
+          "id": 105684,
+          "text": "当你",
+          "logit": 20.3125
+        }
+      ],
+      "max_abs_diff_vs_A": 0.0
+    },
+    "B_same_cache_prefix_all_logits": {
+      "argmax_token": 113223,
+      "argmax_text": "最后一个",
+      "top1_top2_margin": 0.015625,
+      "reference_minus_actual": -0.015625,
+      "top5": [
+        {
+          "id": 113223,
+          "text": "最后一个",
+          "logit": 20.734375
+        },
+        {
+          "id": 39165,
+          "text": "当",
+          "logit": 20.71875
+        },
+        {
+          "id": 104044,
+          "text": "最近",
+          "logit": 20.703125
+        },
+        {
+          "id": 100161,
+          "text": "最后",
+          "logit": 20.375
+        },
+        {
+          "id": 105684,
+          "text": "当你",
+          "logit": 20.3125
+        }
+      ],
+      "max_abs_diff_vs_A": 0.0
+    },
+    "C_same_cache_prefix_last_logits": {
+      "argmax_token": 113223,
+      "argmax_text": "最后一个",
+      "top1_top2_margin": 0.015625,
+      "reference_minus_actual": -0.015625,
+      "top5": [
+        {
+          "id": 113223,
+          "text": "最后一个",
+          "logit": 20.734375
+        },
+        {
+          "id": 39165,
+          "text": "当",
+          "logit": 20.71875
+        },
+        {
+          "id": 104044,
+          "text": "最近",
+          "logit": 20.703125
+        },
+        {
+          "id": 100161,
+          "text": "最后",
+          "logit": 20.375
+        },
+        {
+          "id": 105684,
+          "text": "当你",
+          "logit": 20.3125
+        }
+      ],
+      "max_abs_diff_vs_A": 0.0
+    },
+    "D_fresh_sequential_reference_prefix": {
+      "argmax_token": 39165,
+      "argmax_text": "当",
+      "top1_top2_margin": 0.0,
+      "reference_minus_actual": 0.0,
+      "top5": [
+        {
+          "id": 39165,
+          "text": "当",
+          "logit": 20.71875
+        },
+        {
+          "id": 113223,
+          "text": "最后一个",
+          "logit": 20.71875
+        },
+        {
+          "id": 104044,
+          "text": "最近",
+          "logit": 20.703125
+        },
+        {
+          "id": 100161,
+          "text": "最后",
+          "logit": 20.375
+        },
+        {
+          "id": 105684,
+          "text": "当你",
+          "logit": 20.3125
+        }
+      ],
+      "max_abs_diff_vs_A": 0.02734375
+    },
+    "E_fresh_full_reference_prefix": {
+      "argmax_token": 113223,
+      "argmax_text": "最后一个",
+      "top1_top2_margin": 0.015625,
+      "reference_minus_actual": -0.015625,
+      "top5": [
+        {
+          "id": 113223,
+          "text": "最后一个",
+          "logit": 20.734375
+        },
+        {
+          "id": 104044,
+          "text": "最近",
+          "logit": 20.71875
+        },
+        {
+          "id": 39165,
+          "text": "当",
+          "logit": 20.71875
+        },
+        {
+          "id": 100161,
+          "text": "最后",
+          "logit": 20.375
+        },
+        {
+          "id": 105684,
+          "text": "当你",
+          "logit": 20.328125
+        }
+      ],
+      "max_abs_diff_vs_A": 0.02734375
+    }
+  },
+  "complete": true,
+  "replay_scope": "Saved target-call schedule through first divergence only; draft proposals and controller decisions are replayed, not recomputed.",
+  "note": "Diagnostic only; no automatic cause or speed conclusion. Frozen files are not changed.",
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.25.1",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "attention_implementation": "sdpa",
+    "float32_matmul_precision": "highest"
+  },
+  "prompt_token_ids": [
+    151644,
+    8948,
+    198,
+    56568,
+    101909,
+    110485,
+    5373,
+    97815,
+    99692,
+    110498,
+    1773,
+    151645,
+    198,
+    151644,
+    872,
+    198,
+    69041,
+    84607,
+    102569,
+    104136,
+    110569,
+    101047,
+    103642,
+    33108,
+    82166,
+    31118,
+    104139,
+    102665,
+    3837,
+    101127,
+    107485,
+    46944,
+    99424,
+    103358,
+    3837,
+    61443,
+    12857,
+    101124,
+    108164,
+    1773,
+    151645,
+    198,
+    151644,
+    77091,
+    198
+  ],
+  "reference_prefix_token_ids": [
+    151644,
+    8948,
+    198,
+    56568,
+    101909,
+    110485,
+    5373,
+    97815,
+    99692,
+    110498,
+    1773,
+    151645,
+    198,
+    151644,
+    872,
+    198,
+    69041,
+    84607,
+    102569,
+    104136,
+    110569,
+    101047,
+    103642,
+    33108,
+    82166,
+    31118,
+    104139,
+    102665,
+    3837,
+    101127,
+    107485,
+    46944,
+    99424,
+    103358,
+    3837,
+    61443,
+    12857,
+    101124,
+    108164,
+    1773,
+    151645,
+    198,
+    151644,
+    77091,
+    198,
+    103642,
+    33108,
+    82166,
+    31118,
+    100132,
+    20074,
+    100166,
+    3837,
+    104017,
+    18493,
+    110569,
+    15946,
+    101103,
+    100789,
+    106736,
+    3837,
+    77288,
+    104017,
+    9370,
+    37029,
+    102122,
+    33108,
+    40090,
+    75768,
+    115742,
+    3407,
+    16,
+    13,
+    3070,
+    103642,
+    334,
+    5122,
+    103642,
+    101158,
+    33447,
+    41299,
+    60726,
+    20221,
+    9909,
+    43,
+    25997,
+    3837,
+    5842,
+    758,
+    5512,
+    4371,
+    7552,
+    105918,
+    100166,
+    1773,
+    109883,
+    3837
+  ],
+  "prefix_matches_reference": true,
+  "capture": {
+    "cache_before_length": 96,
+    "pending_input_tokens": 1,
+    "logits_to_keep": 1,
+    "logits_slot": 0
+  },
+  "reproduced_recorded_tokens_through_difference": true,
+  "D_matches_recorded_reference_token": true,
+  "logits_file": "adaptive_trace_diagnostic_eval_03_delay8_gate_20261207T122300_491451Z.npz"
+}
