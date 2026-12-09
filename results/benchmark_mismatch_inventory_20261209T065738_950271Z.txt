@@ -1,0 +1,46 @@
+测速不一致离线清单
+{"measured_requests": 3528, "warmup_requests": 504, "measured_mismatches": 167, "warmup_mismatches": 23, "measured_mismatch_groups": 12, "original_audit_mismatch_groups": 8, "new_measured_mismatch_groups": 4, "new_measured_mismatches": 12}
+
+正式测量中的新增组合：
+eval_04/delay4_gate: 6/21，首次位置=[35]
+eval_04/delay8_gate: 3/21，首次位置=[35]
+eval_04/online4: 2/21，首次位置=[35]
+eval_12/delay4_gate: 1/21，首次位置=[121]
+
+新增组合的每次正式不一致：轮次和执行位置均为从 1 开始
+run1 | eval_04/online4 | 测量轮次=3 | 执行位置=6 | 分歧token=35 | 阶段=target_only | 续算轮次=22 | 推定目标调用=26
+  路径：calibration[1..4] -> speculative[5..26] -> target_only[27..64]
+  参考token=1075，实际token=1741；来源=frozen_benchmark_run1_20261208T005324_178437Z.json
+run1 | eval_04/delay4_gate | 测量轮次=3 | 执行位置=7 | 分歧token=35 | 阶段=target_only | 续算轮次=28 | 推定目标调用=32
+  路径：calibration[1..4] -> speculative[5..11] -> target_only[12..64]
+  参考token=1075，实际token=1741；来源=frozen_benchmark_run1_20261208T005324_178437Z.json
+run1 | eval_04/delay4_gate | 测量轮次=4 | 执行位置=6 | 分歧token=35 | 阶段=target_only | 续算轮次=28 | 推定目标调用=32
+  路径：calibration[1..4] -> speculative[5..11] -> target_only[12..64]
+  参考token=1075，实际token=1741；来源=frozen_benchmark_run1_20261208T005324_178437Z.json
+run1 | eval_04/delay8_gate | 测量轮次=4 | 执行位置=7 | 分歧token=35 | 阶段=target_only | 续算轮次=23 | 推定目标调用=31
+  路径：calibration[1..8] -> speculative[9..16] -> target_only[17..64]
+  参考token=1075，实际token=1741；来源=frozen_benchmark_run1_20261208T005324_178437Z.json
+run2 | eval_04/delay8_gate | 测量轮次=2 | 执行位置=1 | 分歧token=35 | 阶段=target_only | 续算轮次=23 | 推定目标调用=31
+  路径：calibration[1..8] -> speculative[9..16] -> target_only[17..64]
+  参考token=1075，实际token=1741；来源=frozen_benchmark_run2_20261208T032039_733066Z.json
+run2 | eval_04/delay4_gate | 测量轮次=2 | 执行位置=7 | 分歧token=35 | 阶段=target_only | 续算轮次=28 | 推定目标调用=32
+  路径：calibration[1..4] -> speculative[5..11] -> target_only[12..64]
+  参考token=1075，实际token=1741；来源=frozen_benchmark_run2_20261208T032039_733066Z.json
+run2 | eval_04/delay4_gate | 测量轮次=5 | 执行位置=4 | 分歧token=35 | 阶段=target_only | 续算轮次=28 | 推定目标调用=32
+  路径：calibration[1..4] -> speculative[5..11] -> target_only[12..64]
+  参考token=1075，实际token=1741；来源=frozen_benchmark_run2_20261208T032039_733066Z.json
+run2 | eval_12/delay4_gate | 测量轮次=4 | 执行位置=4 | 分歧token=121 | 阶段=target_only | 续算轮次=106 | 推定目标调用=110
+  路径：calibration[1..4] -> speculative[5..26] -> target_only[27..128]
+  参考token=2422，实际token=537；来源=frozen_benchmark_run2_20261208T032039_733066Z.json
+run3 | eval_04/delay4_gate | 测量轮次=1 | 执行位置=7 | 分歧token=35 | 阶段=target_only | 续算轮次=22 | 推定目标调用=26
+  路径：calibration[1..4] -> speculative[5..26] -> target_only[27..64]
+  参考token=1075，实际token=1741；来源=frozen_benchmark_run3_20261208T041640_923993Z.json
+run3 | eval_04/delay4_gate | 测量轮次=2 | 执行位置=6 | 分歧token=35 | 阶段=target_only | 续算轮次=28 | 推定目标调用=32
+  路径：calibration[1..4] -> speculative[5..11] -> target_only[12..64]
+  参考token=1075，实际token=1741；来源=frozen_benchmark_run3_20261208T041640_923993Z.json
+run3 | eval_04/delay8_gate | 测量轮次=2 | 执行位置=7 | 分歧token=35 | 阶段=target_only | 续算轮次=23 | 推定目标调用=31
+  路径：calibration[1..8] -> speculative[9..16] -> target_only[17..64]
+  参考token=1075，实际token=1741；来源=frozen_benchmark_run3_20261208T041640_923993Z.json
+run3 | eval_04/online4 | 测量轮次=5 | 执行位置=2 | 分歧token=35 | 阶段=target_only | 续算轮次=22 | 推定目标调用=26
+  路径：calibration[1..4] -> speculative[5..26] -> target_only[27..64]
+  参考token=1075，实际token=1741；来源=frozen_benchmark_run3_20261208T041640_923993Z.json
