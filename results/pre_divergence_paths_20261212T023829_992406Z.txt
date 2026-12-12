@@ -1,0 +1,79 @@
+首次分歧前的已完成轮次路径对照
+{"source_measured_records": 3528, "source_measured_mismatches": 167, "case_method_position_comparisons": 13, "eligible_record_comparison_pairs": 272, "pre_path_groups": 36, "mixed_pre_path_groups": 0, "comparisons_with_mixed_pre_paths": 0, "skipped_length_mismatch_records": 0}
+
+一致/不一致均指指定位置的 token，不代表完整回答。
+
+eval_03/delay12_gate | 位置=53 | 纳入=21/21 | 路径数=1 | 混合组数=0
+  排除：{"earlier_prefix_mismatch": 0, "output_ended_before_position": 0}
+  签名=4d1e6b2913f3 | 已完成历史至 token=52 | 该位置一致=0 | 该位置不一致=21 | 单次运行内混合=[]
+
+eval_03/delay4_gate | 位置=53 | 纳入=21/21 | 路径数=1 | 混合组数=0
+  排除：{"earlier_prefix_mismatch": 0, "output_ended_before_position": 0}
+  签名=4b3a5ca7d8c5 | 已完成历史至 token=52 | 该位置一致=0 | 该位置不一致=21 | 单次运行内混合=[]
+
+eval_03/delay8_gate | 位置=53 | 纳入=21/21 | 路径数=1 | 混合组数=0
+  排除：{"earlier_prefix_mismatch": 0, "output_ended_before_position": 0}
+  签名=de9e8ec9d5e5 | 已完成历史至 token=52 | 该位置一致=0 | 该位置不一致=21 | 单次运行内混合=[]
+
+eval_03/online4 | 位置=53 | 纳入=21/21 | 路径数=1 | 混合组数=0
+  排除：{"earlier_prefix_mismatch": 0, "output_ended_before_position": 0}
+  签名=4b3a5ca7d8c5 | 已完成历史至 token=52 | 该位置一致=0 | 该位置不一致=21 | 单次运行内混合=[]
+
+eval_03/spec_k1 | 位置=53 | 纳入=21/21 | 路径数=1 | 混合组数=0
+  排除：{"earlier_prefix_mismatch": 0, "output_ended_before_position": 0}
+  签名=cfbd41c295b4 | 已完成历史至 token=52 | 该位置一致=0 | 该位置不一致=21 | 单次运行内混合=[]
+
+eval_04/delay4_gate | 位置=35 | 纳入=21/21 | 路径数=4 | 混合组数=0
+  排除：{"earlier_prefix_mismatch": 0, "output_ended_before_position": 0}
+  签名=e87e1300842c | 已完成历史至 token=34 | 该位置一致=14 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=6bb381c87c7a | 已完成历史至 token=34 | 该位置一致=0 | 该位置不一致=5 | 单次运行内混合=[]
+  签名=27a77e364b61 | 已完成历史至 token=34 | 该位置一致=1 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=46ac1bc96cbf | 已完成历史至 token=34 | 该位置一致=0 | 该位置不一致=1 | 单次运行内混合=[]
+
+eval_04/delay8_gate | 位置=35 | 纳入=21/21 | 路径数=3 | 混合组数=0
+  排除：{"earlier_prefix_mismatch": 0, "output_ended_before_position": 0}
+  签名=9e6e4579fe86 | 已完成历史至 token=34 | 该位置一致=14 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=d9c204231579 | 已完成历史至 token=34 | 该位置一致=0 | 该位置不一致=3 | 单次运行内混合=[]
+  签名=1df1a451ee5c | 已完成历史至 token=34 | 该位置一致=4 | 该位置不一致=0 | 单次运行内混合=[]
+
+eval_04/online4 | 位置=35 | 纳入=21/21 | 路径数=4 | 混合组数=0
+  排除：{"earlier_prefix_mismatch": 0, "output_ended_before_position": 0}
+  签名=e87e1300842c | 已完成历史至 token=34 | 该位置一致=17 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=46ac1bc96cbf | 已完成历史至 token=34 | 该位置一致=0 | 该位置不一致=2 | 单次运行内混合=[]
+  签名=d5d0b38b2373 | 已完成历史至 token=34 | 该位置一致=1 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=9db94a4a32df | 已完成历史至 token=33 | 该位置一致=1 | 该位置不一致=0 | 单次运行内混合=[]
+
+eval_06/delay4_gate | 位置=55 | 纳入=21/21 | 路径数=2 | 混合组数=0
+  排除：{"earlier_prefix_mismatch": 0, "output_ended_before_position": 0}
+  签名=8e6ad965f439 | 已完成历史至 token=54 | 该位置一致=0 | 该位置不一致=20 | 单次运行内混合=[]
+  签名=21da721130b2 | 已完成历史至 token=54 | 该位置一致=1 | 该位置不一致=0 | 单次运行内混合=[]
+
+eval_06/online4 | 位置=54 | 纳入=21/21 | 路径数=3 | 混合组数=0
+  排除：{"earlier_prefix_mismatch": 0, "output_ended_before_position": 0}
+  签名=d9cd37781f37 | 已完成历史至 token=53 | 该位置一致=19 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=72f5300d4fd4 | 已完成历史至 token=53 | 该位置一致=1 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=1fa644d59aff | 已完成历史至 token=53 | 该位置一致=0 | 该位置不一致=1 | 单次运行内混合=[]
+
+eval_06/online4 | 位置=55 | 纳入=20/21 | 路径数=2 | 混合组数=0
+  排除：{"earlier_prefix_mismatch": 1, "output_ended_before_position": 0}
+  签名=8e6ad965f439 | 已完成历史至 token=54 | 该位置一致=0 | 该位置不一致=19 | 单次运行内混合=[]
+  签名=682320316c90 | 已完成历史至 token=54 | 该位置一致=1 | 该位置不一致=0 | 单次运行内混合=[]
+
+eval_12/delay4_gate | 位置=121 | 纳入=21/21 | 路径数=7 | 混合组数=0
+  排除：{"earlier_prefix_mismatch": 0, "output_ended_before_position": 0}
+  签名=a2d24cc31ac4 | 已完成历史至 token=120 | 该位置一致=10 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=2e481095ec92 | 已完成历史至 token=120 | 该位置一致=1 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=e59bf64a6c94 | 已完成历史至 token=120 | 该位置一致=2 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=1d7af8cd43c1 | 已完成历史至 token=120 | 该位置一致=4 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=5d4b29112c42 | 已完成历史至 token=120 | 该位置一致=2 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=953b1671f3e7 | 已完成历史至 token=120 | 该位置一致=0 | 该位置不一致=1 | 单次运行内混合=[]
+  签名=2114a7b7e4c3 | 已完成历史至 token=120 | 该位置一致=1 | 该位置不一致=0 | 单次运行内混合=[]
+
+eval_12/delay8_gate | 位置=121 | 纳入=21/21 | 路径数=6 | 混合组数=0
+  排除：{"earlier_prefix_mismatch": 0, "output_ended_before_position": 0}
+  签名=4ba2feea3791 | 已完成历史至 token=120 | 该位置一致=0 | 该位置不一致=10 | 单次运行内混合=[]
+  签名=19c0bbb33d8e | 已完成历史至 token=120 | 该位置一致=1 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=7cafd7cd7927 | 已完成历史至 token=120 | 该位置一致=5 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=6f92cf10ed3a | 已完成历史至 token=120 | 该位置一致=2 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=5a50e69dfe2f | 已完成历史至 token=120 | 该位置一致=1 | 该位置不一致=0 | 单次运行内混合=[]
+  签名=703db8106777 | 已完成历史至 token=120 | 该位置一致=2 | 该位置不一致=0 | 单次运行内混合=[]
