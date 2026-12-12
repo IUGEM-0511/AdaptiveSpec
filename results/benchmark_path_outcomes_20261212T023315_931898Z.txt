@@ -1,0 +1,48 @@
+同案例、同方法的精简策略路径对照
+{"case_method_groups": 168, "measured_samples": 3528, "measured_mismatches": 167, "compact_path_groups": 360, "mixed_path_groups": 0, "case_method_groups_with_mixed_paths": 0, "newly_mismatching_combinations": 4, "new_combinations_with_mixed_paths": 0}
+
+新增不一致组合：
+
+eval_04/delay4_gate | 一致=15/21 | 路径数=4 | 同路径混合结果组数=0
+  路径=fdd3817f4bbb | 一致=14 | 不一致=0 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..4] -> speculative[5..12] -> target_only[13..64]
+  路径=d2e2ecedb330 | 一致=0 | 不一致=5 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..4] -> speculative[5..11] -> target_only[12..64]
+  路径=0d48bf316d4a | 一致=1 | 不一致=0 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..4] -> speculative[5..30] -> target_only[31..64]
+  路径=138f1b8a1e65 | 一致=0 | 不一致=1 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..4] -> speculative[5..26] -> target_only[27..64]
+
+eval_04/delay8_gate | 一致=18/21 | 路径数=3 | 同路径混合结果组数=0
+  路径=1e33e929cf9d | 一致=14 | 不一致=0 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..8] -> speculative[9..23] -> target_only[24..64]
+  路径=d780f963fd5e | 一致=0 | 不一致=3 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..8] -> speculative[9..16] -> target_only[17..64]
+  路径=9a009bd000c6 | 一致=4 | 不一致=0 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..8] -> speculative[9..26] -> target_only[27..64]
+
+eval_04/online4 | 一致=19/21 | 路径数=4 | 同路径混合结果组数=0
+  路径=fdd3817f4bbb | 一致=17 | 不一致=0 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..4] -> speculative[5..12] -> target_only[13..64]
+  路径=138f1b8a1e65 | 一致=0 | 不一致=2 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..4] -> speculative[5..26] -> target_only[27..64]
+  路径=4887c369e586 | 一致=1 | 不一致=0 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..4] -> speculative[5..16] -> target_only[17..64]
+  路径=2676bfe54922 | 一致=1 | 不一致=0 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..4] -> speculative[5..64]
+
+eval_12/delay4_gate | 一致=20/21 | 路径数=7 | 同路径混合结果组数=0
+  路径=3f518bfbbe08 | 一致=10 | 不一致=0 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..4] -> speculative[5..29] -> target_only[30..128]
+  路径=312ecadd01a2 | 一致=1 | 不一致=0 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..4] -> speculative[5..128]
+  路径=4edad3f9570f | 一致=2 | 不一致=0 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..4] -> speculative[5..12] -> target_only[13..128]
+  路径=53258d640bfc | 一致=4 | 不一致=0 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..4] -> speculative[5..32] -> target_only[33..128]
+  路径=1d8e45d4079c | 一致=2 | 不一致=0 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..4] -> speculative[5..31] -> target_only[32..128]
+  路径=14b25e279f45 | 一致=0 | 不一致=1 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..4] -> speculative[5..26] -> target_only[27..128]
+  路径=3769892f4444 | 一致=1 | 不一致=0 | 不同输出数=1 | 同一次运行内出现混合结果的编号=[]
+    calibration[1..4] -> speculative[5..38] -> target_only[39..128]
